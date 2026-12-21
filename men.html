@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Men's Studio | Party, casual, bridal and loafers | Miss Fashion Boutique</title>
+<meta name="description" content="The Men's Studio at Miss Fashion Boutique, Mississauga: kurta shalwar and thobes, waistcoats and prince coats, sherwani, and loafers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%235a0e22'/%3E%3Ctext x='16' y='24' font-family='serif' font-size='21' text-anchor='middle' fill='%23e7b84a'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;600&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Men's Studio: on bottle green. The shop's waistcoat rail opens the page,
+   then each category is a rack: its name in a big numeral-free heading on the left, pieces on the right. */
+.open{position:relative;height:calc(100dvh - var(--navh,3.6rem));min-height:32rem;display:grid;align-items:end}
+.open img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.open::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--green) 6%,rgba(14,58,44,.15) 62%)}
+.open div{position:relative;z-index:1;padding:0 4vw 2.6rem;display:flex;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.open h1{font-size:7.5rem}
+.open [lang=ur]{font-size:2.6rem;line-height:1.7;color:var(--gold)}
+.open p{margin-left:auto;max-width:25rem;padding-bottom:1.2rem;font-size:1.05rem}
+.index{display:flex;flex-wrap:wrap;gap:.4rem 2.2rem;padding:1rem 4vw 1.6rem}
+.index a{font-family:var(--serif);font-size:1.6rem;text-decoration:none;border-bottom:2px solid transparent}
+.index a:hover{color:var(--gold);border-color:var(--gold)}
+.rack{display:grid;grid-template-columns:15rem 1fr;gap:4vw;padding:5.5rem 4vw 5rem;scroll-margin-top:var(--navh,3.6rem)}
+.rack:nth-child(even){background:#0a2e22}
+.rack .about{align-self:start;position:sticky;top:calc(var(--navh,3.6rem) + 1.5rem)}
+.rack h2{font-size:3rem;margin-bottom:1rem;color:var(--gold)}
+.rack .about p{font-size:1rem;opacity:.88}
+.rack .row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}
+.rack .card .cat{display:none}
+.rack .card .ph{aspect-ratio:4/5}
+@media (max-width:820px){
+  .open{height:70dvh}
+  .open h1{font-size:3.8rem}
+  .open [lang=ur]{font-size:1.6rem}
+  .open p{margin:0;padding:0}
+  .index{flex-wrap:nowrap;overflow-x:auto}
+  .index a{font-size:1.3rem;white-space:nowrap}
+  .rack{grid-template-columns:1fr;gap:1.4rem;padding-block:3.5rem}
+  .rack .about{position:static}
+  .rack h2{font-size:2.3rem;margin-bottom:.4rem}
+  .rack .row{grid-template-columns:1fr 1fr;gap:1.4rem 1rem}
+}
+</style>
+</head>
+<body class="t-green">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <a class="mark" href="index.html">Miss <b>Fashion</b></a>
+  <div class="links">
+    <a class="go" href="women.html">Women</a>
+    <a class="go" href="men.html" aria-current="page">Men's Studio</a>
+    <a class="go" href="kids.html">Kids</a>
+    <a class="go" href="jewellery.html">Jewellery</a>
+    <a class="go" href="index.html#visit">Visit</a>
+  </div>
+  <button class="bagbtn">Bag (0)</button>
+</nav>
+
+<main id="main">
+  <header class="open">
+    <img src="img/shop-waistcoats.webp" alt="The waistcoat rail in the shop: brocade, velvet and embroidered waistcoats in two dozen colours" fetchpriority="high" width="1400" height="590">
+    <div>
+      <h1>Men's Studio</h1>
+      <span lang="ur">مردانہ</span>
+      <p>That is our own waistcoat rail. Below it: kurta shalwar for Friday, a prince coat for the nikah, and loafers to finish either.</p>
+    </div>
+  </header>
+  <nav class="index" aria-label="Categories"></nav>
+  <div id="racks"></div>
+</main>
+
+<footer class="t-indigo gota" style="--prev:var(--green)">
+  <p>Miss Fashion Boutique, Unit 15, 2275 Britannia Rd W, Mississauga</p>
+  <p><a href="tel:+19058219886">905-821-9886</a></p>
+  <p><a href="https://wa.me/16477816969">WhatsApp 647-781-6969</a></p>
+  <p>&copy; 2026. Sample site by <a href="https://www.stohrx.ca/">STOHRX</a>.</p>
+</footer>
+<script src="site.js"></script>
+<script>
+const THOBE = ['52', '54', '56', '58', '60'], SHOE = ['7', '8', '9', '10', '11', '12'];
+// Sample pieces. Names and prices are placeholders until the real catalogue goes in.
+const RACKS = [
+  { id: 'casual', name: 'Casual', about: 'Kurta shalwar in wash-and-wear and cotton, sized small to extra large, and full-length thobes. Most come in six colours.', items: [
+    { name: 'Black kurta shalwar', price: 85, img: 40366351, note: 'Wash-and-wear two-piece with a band collar and tonal buttons.' },
+    { name: 'White cotton kurta shalwar', price: 78, img: 8621978, note: 'Crisp cotton two-piece, the one to have ready for Eid morning.' },
+    { name: 'Rust kurta shalwar', price: 82, img: 9768729, note: 'Soft-finish two-piece with contrast piping on the placket.' },
+    { name: 'White thobe', price: 65, img: 7129582, sizes: THOBE, note: 'Classic white thobe with a round neckline and concealed placket.' } ] },
+  { id: 'party', name: 'Party', about: 'Waistcoats and prince coats to wear over a plain kurta. The rail in the shop carries far more colours than we can show here.', items: [
+    { name: 'Ivory embroidered waistcoat', price: 95, img: 38776933, note: 'Ivory waistcoat with tonal embroidery, worn over a white kurta.' },
+    { name: 'Black embroidered waistcoat', price: 110, img: 5465927, note: 'Black waistcoat with tonal embroidery and gold buttons.' },
+    { name: 'Brown wool-blend waistcoat', price: 98, img: 35491620, note: 'Plain brown waistcoat in a warm wool blend for autumn and winter.' },
+    { name: 'Maroon velvet prince coat', price: 260, img: 3998101, note: 'Velvet prince coat with gold handwork at the collar and cuff. Larger sizes on request.' } ] },
+  { id: 'bridal', name: 'Bridal', about: 'Sherwani for grooms and the men standing beside them. These are fitted and priced in person, so message us first.', items: [
+    { name: 'Ivory embroidered sherwani', img: 12730010, ask: true, note: 'Ivory sherwani with tonal embroidery, worn with a matching stole.' },
+    { name: 'Plain ivory sherwani', img: 3998093, ask: true, note: 'Clean ivory sherwani with covered buttons, for a quieter look.' },
+    { name: 'Gold sherwani with turban', img: 12713395, ask: true, note: 'Gold-on-ivory sherwani with a red lining, shown with a kulla and turban.' } ] },
+  { id: 'loafers', name: 'Loafers', about: 'Leather loafers and embroidered khussa to wear with a kurta or a sherwani. Sized 7 to 12.', items: [
+    { name: 'Burgundy tassel loafer', price: 85, img: 8193568, sizes: SHOE, note: 'Soft burgundy leather with a tassel tie. Shown with a white kurta shalwar.' },
+    { name: 'Black tassel loafer', price: 89, img: 7608463, sizes: SHOE, note: 'Polished black leather with a brogued apron and tassel.' },
+    { name: 'Brown penny loafer', price: 82, img: 11985344, sizes: SHOE, note: 'Tan leather penny loafer with a stitched apron.' },
+    { name: 'Embroidered groom\'s khussa', price: 75, img: 27164016, sizes: SHOE, note: 'Ivory khussa with tilla embroidery and a red heel, made to go with a sherwani.' } ] },
+];
+const all = RACKS.flatMap(r => r.items.map(p => ({ ...p, cat: r.name })));
+let n = 0;
+$('.index').innerHTML = RACKS.map(r => `<a href="#${r.id}">${r.name}</a>`).join('');
+$('#racks').innerHTML = RACKS.map(r => `<section class="rack" id="${r.id}" aria-labelledby="${r.id}-h">
+  <div class="about"><h2 id="${r.id}-h">${r.name}</h2><p>${r.about}</p></div>
+  <div class="row">${r.items.map(() => cardHTML(all[n], n++)).join('')}</div></section>`).join('');
+$('#racks').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openProduct(all[c.dataset.i]); });
+if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+</script>
+</body>
+</html>

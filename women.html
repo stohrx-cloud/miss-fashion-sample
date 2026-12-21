@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Women's Pakistani clothing | Miss Fashion Boutique, Mississauga</title>
+<meta name="description" content="Women's Pakistani clothing from Miss Fashion Boutique in Mississauga: party wear, casual lawn suits, abayas and shawls, and bridal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%235a0e22'/%3E%3Ctext x='16' y='24' font-family='serif' font-size='21' text-anchor='middle' fill='%23e7b84a'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;600&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Women: on wine. A split opening (title and tabs beside the mehndi dress from the shop floor),
+   then a mosaic where every seventh piece is shown twice the size. */
+.open{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100dvh - var(--navh,3.6rem))}
+.open .txt{display:flex;flex-direction:column;justify-content:flex-end;padding:3rem 4vw 3.5rem}
+.open h1{font-size:9rem;letter-spacing:-.01em;display:flex;align-items:baseline;gap:1.4rem}
+.open h1 [lang=ur]{font-size:3rem;color:var(--gold)}
+.open p{max-width:26rem;font-size:1.1rem;margin:.6rem 0 2.4rem;opacity:.92}
+.open img{width:100%;height:100%;object-fit:cover}
+.tabs{display:flex;flex-wrap:wrap;gap:.3rem 2rem}
+.tabs button{font-family:var(--serif);font-size:1.7rem;line-height:1.2;border-bottom:2px solid transparent;opacity:.7}
+.tabs button:hover{opacity:1;border-color:var(--line)}
+.tabs button[aria-pressed=true]{opacity:1;border-color:var(--gold);color:var(--gold)}
+.wall{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:3rem 1.6rem;padding:5rem 4vw 7rem}
+.wall .card.big{grid-column:span 2;grid-row:span 2}
+.wall .card.big .nm{font-size:1.2rem}
+@media (max-width:820px){
+  .open{grid-template-columns:1fr;min-height:0}
+  .open img{height:60vw;order:-1}
+  .open .txt{padding:1.6rem 4vw 2rem}
+  .open h1{font-size:4.6rem}
+  .open h1 [lang=ur]{font-size:2rem}
+  .tabs button{font-size:1.4rem}
+  .wall{grid-template-columns:1fr 1fr;gap:2rem 1rem;padding-block:3rem 4rem}
+  .wall .card.big{grid-row:auto}
+}
+</style>
+</head>
+<body class="t-wine">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <a class="mark" href="index.html">Miss <b>Fashion</b></a>
+  <div class="links">
+    <a class="go" href="women.html" aria-current="page">Women</a>
+    <a class="go" href="men.html">Men's Studio</a>
+    <a class="go" href="kids.html">Kids</a>
+    <a class="go" href="jewellery.html">Jewellery</a>
+    <a class="go" href="index.html#visit">Visit</a>
+  </div>
+  <button class="bagbtn">Bag (0)</button>
+</nav>
+
+<main id="main">
+  <header class="open">
+    <div class="txt">
+      <h1>Women <span lang="ur">زنانہ</span></h1>
+      <p>Stitched and ready to wear, from lawn suits for the week to the dress for the walima.</p>
+      <div class="tabs" role="group" aria-label="Filter by category"></div>
+    </div>
+    <img src="img/shop-haldi.webp" alt="Mehndi-yellow organza dress with pearl, sequin and gold thread work, on a mannequin in the shop" fetchpriority="high" width="1324" height="1400">
+  </header>
+  <div class="wall gota t-wine" style="--prev:var(--wine)" aria-live="polite"></div>
+</main>
+
+<footer class="t-indigo gota" style="--prev:var(--wine)">
+  <p>Miss Fashion Boutique, Unit 15, 2275 Britannia Rd W, Mississauga</p>
+  <p><a href="tel:+19058219886">905-821-9886</a></p>
+  <p><a href="https://wa.me/16477816969">WhatsApp 647-781-6969</a></p>
+  <p>&copy; 2026. Sample site by <a href="https://www.stohrx.ca/">STOHRX</a>.</p>
+</footer>
+<script src="site.js"></script>
+<script>
+const CATS = { party: 'Party', casual: 'Casual', bridal: 'Bridal' };
+const ABAYA = ['52', '54', '56', '58'], ONE = ['One size'];
+// Sample pieces. Names and prices are placeholders until the real catalogue goes in.
+const PIECES = [
+  { k: 'bridal', name: 'Red bridal with gold handwork', img: 30167011, ask: true, note: 'Heavy bridal with zardozi handwork and a net dupatta. Semi-bridal versions are available.' },
+  { k: 'casual', name: 'Ivory printed lawn suit', price: 78, img: 25184951, note: 'Three-piece lawn suit with a printed dupatta and straight trousers.' },
+  { k: 'party', name: 'Aqua chiffon suit', price: 245, img: 29460601, note: 'Chiffon kameez with gold thread embroidery, matching dupatta and trousers.' },
+  { k: 'party', name: 'Crimson embroidered kameez', price: 310, img: 20593514, note: 'Fully embroidered front with a hand-finished neckline and a contrast organza dupatta.' },
+  { k: 'casual', name: 'Rose lawn suit', price: 72, img: 20614162, note: 'Soft lawn with tonal embroidery on the front panel and a printed chiffon dupatta.' },
+  { k: 'casual', name: 'Black abaya, embroidered sleeve', price: 95, img: 35150035, sizes: ABAYA, note: 'Flowing black abaya with antique gold embroidery on the sleeves and yoke.' },
+  { k: 'party', name: 'Mustard kameez, silver beadwork', price: 285, img: 'shop-mustard.webp', note: 'Photographed in the shop. Silver bead and cutdana work with a beaded dupatta border.' },
+  { k: 'party', name: 'Plum anarkali with gold butti', price: 230, img: 30106354, note: 'Floor-length anarkali with gold butti and a tissue dupatta.' },
+  { k: 'bridal', name: 'Ice-blue bridal, silver handwork', img: 'shop-silver.webp', ask: true, note: 'Photographed in the shop. Silver handwork from neckline to hem with a matching net dupatta.' },
+  { k: 'casual', name: 'Woven paisley shawl', price: 68, img: 30232364, sizes: ONE, note: 'Soft woven shawl with a paisley border, generous enough to drape twice.' },
+  { k: 'casual', name: 'Teal embroidered lawn suit', price: 84, img: 31874445, note: 'Embroidered lawn with a printed dupatta. A good weight for spring and summer.' },
+  { k: 'bridal', name: 'Emerald net, tilla border', img: 'shop-emerald.webp', ask: true, note: 'Photographed in the shop. Emerald net with a gold and pink tilla border, for the nikah or walima.' },
+  { k: 'party', name: 'Mehndi-yellow organza dress', price: 265, img: 'shop-haldi.webp', note: 'Photographed in the shop. Organza with pearl, sequin and gold thread work, made for the mehndi.' },
+  { k: 'casual', name: 'Chiffon hijab, haldi', price: 18, img: 2689682, sizes: ONE, note: 'Lightweight chiffon hijab. Comes in more than twenty colours in the shop.' },
+  { k: 'bridal', name: 'Gold net bridal', img: 'shop-goldnet.webp', ask: true, note: 'Photographed in the shop. Champagne net worked all over in gold, pearls and crystal.' },
+  { k: 'casual', name: 'Charcoal open abaya', price: 88, img: 32208656, sizes: ABAYA, note: 'Open-front abaya with wide chiffon sleeves and corded detail.' },
+].map(p => ({ ...p, cat: CATS[p.k] }));
+
+const wall = $('.wall'), tabs = $('.tabs');
+tabs.innerHTML = [['all', 'All'], ...Object.entries(CATS)].map(([k, v]) => `<button data-k="${k}">${v}</button>`).join('');
+let shown = PIECES;
+function show(k) {
+  if (k !== 'all' && !CATS[k]) k = 'all';
+  shown = PIECES.filter(p => k === 'all' || p.k === k);
+  // Some pieces show at double size; pick how many so the four-column grid ends on a full row.
+  const n = shown.length, b = [1, 2, 3, 4].find(b => (3 * b + n) % 4 === 0 && b <= n / 2) || 0;
+  const bigs = new Set(Array.from({ length: b }, (_, j) => Math.floor(j * n / b)));
+  wall.innerHTML = shown.map((p, i) => cardHTML(p, i).replace('class="card"', bigs.has(i) ? 'class="card big"' : 'class="card"')).join('');
+  tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+}
+tabs.addEventListener('click', e => { const k = e.target.dataset.k; if (k) { show(k); history.replaceState(null, '', '#' + k); } });
+wall.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openProduct(shown[c.dataset.i]); });
+show(location.hash.slice(1) || 'all');
+</script>
+</body>
+</html>
