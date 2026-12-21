@@ -1,4 +1,4 @@
-// Shared by all three pages: photo URLs, the bag, the product dialog, shop hours.
+// Shared by every page: photo URLs, the bag, the quick-view dialog, shop hours.
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const money = n => '$' + n.toLocaleString('en-CA');
@@ -16,10 +16,12 @@ document.body.insertAdjacentHTML('beforeend', `
     <p class="cat"></p>
     <h2 id="pd-name"></h2>
     <p class="price"></p>
+    <dl class="meta"></dl>
     <p class="note"></p>
-    <fieldset><legend>Size</legend></fieldset>
-    <small></small>
+    <fieldset><legend>Size <button type="button" class="sg-link" hidden>Size guide</button></legend><div class="opts"></div></fieldset>
     <button class="btn" value="add"></button>
+    <small></small>
+    <details><summary>Pickup and delivery</summary><p>Pick up from the shop in Mississauga, or have it delivered anywhere in Canada. Bridal and custom pieces are fitted in the shop.</p></details>
   </form>
 </dialog>
 <dialog id="bag" aria-labelledby="bag-h">
@@ -58,39 +60,50 @@ bagEl.addEventListener('click', e => {
 document.addEventListener('click', e => { if (e.target.closest('.bagbtn')) bagEl.showModal(); });
 drawBag();
 
-/* Product dialog. p = {name, cat, price, img, note, sizes, ask} ; ask = priced in person, enquire on WhatsApp */
+/* Product dialog (quick view).
+   p = {name, cat, price, was, img, note, sizes, code, fabric, pieces, colour, ask}; ask = priced in person, enquire on WhatsApp */
 let current;
+const priceHTML = p => p.ask ? esc(p.askTag || 'Price on request')
+  : (p.was ? `<s>${money(p.was)}</s> ` : '') + `<b>${money(p.price)}</b>`;
+function addToBag(p, size) {
+  bag.push({ name: p.name, price: p.price, img: p.img, size });
+  drawBag();
+  bagEl.showModal();
+}
+const askWhatsApp = p => window.open(waLink(`Hello, I am interested in the ${p.name} (${p.code}). Could you send price and sizes?`), '_blank', 'noopener');
 function openProduct(p) {
   current = p;
   $('img', pd).src = photo(p.img, 800, 1067);
   $('img', pd).alt = p.name;
   $('.cat', pd).textContent = p.cat;
   $('h2', pd).textContent = p.name;
-  $('.price', pd).textContent = p.ask ? (p.askPrice || 'Price on request') : money(p.price);
+  $('.price', pd).innerHTML = p.ask ? esc(p.askPrice || 'Price on request') : priceHTML(p);
+  $('.meta', pd).innerHTML = [['Code', p.code], ['Fabric', p.fabric], ['Finish', p.material], ['Pieces', p.pieces], ['Colour', p.colour]]
+    .filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
   $('.note', pd).textContent = p.note;
   const sizes = p.sizes || ['S', 'M', 'L', 'XL'];
-  $('fieldset', pd).innerHTML = '<legend>Size</legend>' + sizes.map((s, i) =>
+  $('.opts', pd).innerHTML = sizes.map((s, i) =>
     `<label><input type="radio" name="size" value="${esc(s)}"${i ? '' : ' checked'}><span>${esc(s)}</span></label>`).join('');
   $('fieldset', pd).hidden = !!p.ask;
+  $('.sg-link', pd).hidden = !document.getElementById('sg');
   $('small', pd).textContent = p.ask
     ? (p.askNote || 'Bridal pieces are fitted and priced in person. Message us and we will send photos, sizes and a price.')
     : 'Larger sizes and custom orders can be arranged. Ask us on WhatsApp.';
   $('.btn', pd).textContent = p.ask ? 'Ask on WhatsApp' : 'Add to bag';
   pd.showModal();
 }
-pd.addEventListener('click', e => { if (e.target === pd) pd.close('x'); });
+pd.addEventListener('click', e => {
+  if (e.target === pd) pd.close('x');
+  if (e.target.closest('.sg-link')) document.getElementById('sg').showModal();
+});
 pd.addEventListener('close', () => {
   if (pd.returnValue !== 'add') return;
   pd.returnValue = '';
-  if (current.ask) return void window.open(waLink(`Hello, I am interested in the ${current.name}. Could you send price and sizes?`), '_blank', 'noopener');
-  bag.push({ name: current.name, price: current.price, img: current.img, size: new FormData($('form', pd)).get('size') });
-  drawBag();
-  bagEl.showModal();
+  if (current.ask) return void askWhatsApp(current);
+  addToBag(current, new FormData($('form', pd)).get('size'));
 });
-const cardHTML = (p, i) => `<button class="card" data-i="${i}" aria-haspopup="dialog">
-  <span class="ph"><img src="${esc(photo(p.img, 600, 800))}" alt="${esc(p.name)}" loading="lazy" width="600" height="800"></span>
-  <span class="nm"><span>${esc(p.name)}</span><span>${p.ask ? (p.askTag || 'On request') : money(p.price)}</span></span>
-  <span class="cat">${esc(p.cat)}</span></button>`;
+const sg = document.getElementById('sg');
+if (sg) sg.addEventListener('click', e => { if (e.target === sg || e.target.closest('.x')) sg.close(); });
 
 /* Shop hours, as [open, close] in 24h Toronto time, Sunday first. null = closed. */
 const HOURS = [[12, 20], null, [12, 20], [12, 20], [12, 20], [14, 20], [12, 20]];

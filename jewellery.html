@@ -10,45 +10,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;600&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
-<style>
-/* Jewellery: on indigo, lit gold. A mosaic of the shop's own jewellery photos opens the page,
-   each tile a category; below, each category is a band of square pieces. */
-.mosaic{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:.5rem;padding:1.6rem 4vw 2.6rem;height:calc(100dvh - var(--navh,3.6rem));min-height:32rem}
-.mosaic .title{grid-column:1/3;display:flex;flex-direction:column;justify-content:flex-end;padding:0 2rem 1.2rem 0}
-.mosaic h1{font-size:7rem;line-height:.95;display:flex;align-items:baseline;gap:1.2rem;color:var(--gold)}
-.mosaic h1 [lang=ur]{font-size:2.4rem}
-.mosaic .title p{max-width:28rem;margin:.8rem 0 1.4rem;font-size:1.08rem}
-.mosaic .btn{align-self:flex-start}
-.tile{position:relative;overflow:hidden;display:block;text-decoration:none}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.tile:hover img{transform:scale(1.04)}
-.tile::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(to top,rgba(14,14,40,.9),transparent)}
-.tile span{position:absolute;left:.9rem;bottom:.6rem;z-index:1;font-family:var(--serif);font-size:1.45rem;color:var(--cream)}
-.tile.tall{grid-row:1/3;grid-column:3}
-.band{display:grid;grid-template-columns:15rem 1fr;gap:4vw;padding:4.5rem 4vw;scroll-margin-top:var(--navh,3.6rem);border-top:1px solid var(--line)}
-.band h2{font-size:2.6rem;color:var(--gold);margin-bottom:.8rem}
-.band header p{font-size:.98rem;opacity:.88}
-.band .row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
-.band .card .ph{aspect-ratio:1/1}
-.band .card .cat{display:none}
-.note{padding:4.5rem 4vw 5.5rem;display:flex;flex-wrap:wrap;gap:1.2rem 3rem;align-items:center;justify-content:space-between}
-.note p{font-family:var(--serif);font-size:2rem;max-width:42rem;line-height:1.15}
-@media (max-width:820px){
-  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto 12rem 12rem 12rem;height:auto;min-height:0}
-  .mosaic .title{grid-column:1/-1;padding:.6rem 0 1.2rem}
-  .mosaic h1{font-size:3.8rem}
-  .mosaic h1 [lang=ur]{font-size:1.7rem}
-  .tile.tall{grid-row:auto;grid-column:auto}
-  .tile.last{grid-column:1/-1}
-  .band{grid-template-columns:1fr;gap:1.2rem;padding-block:3rem}
-  .band h2{font-size:2.1rem;margin-bottom:.2rem}
-  .band .row{grid-template-columns:1fr 1fr;gap:1.6rem 1rem}
-  .note p{font-size:1.5rem}
-}
-</style>
 </head>
 <body class="t-indigo">
 <a class="skip" href="#main">Skip to content</a>
+<p class="announce">Jewellery is sold in the shop. Browse here, then message us to see a piece or put it aside.</p>
 <nav class="nav" aria-label="Main">
   <a class="mark" href="index.html">Miss <b>Fashion</b></a>
   <div class="links">
@@ -61,23 +26,16 @@
   <button class="bagbtn">Bag (0)</button>
 </nav>
 
-<main id="main">
-  <div class="mosaic">
-    <div class="title">
-      <h1>Jewellery <span lang="ur">زیور</span></h1>
-      <p>Look through it here, then come and try it on. Jewellery is sold in the shop, and we can put a piece aside for you.</p>
-      <a class="btn" href="https://wa.me/16477816969" target="_blank" rel="noopener">Ask about a piece</a>
-    </div>
-    <a class="tile tall" href="#necklaces"><img src="img/shop-necklaces.webp" alt="Rows of gold, silver and kundan necklaces on velvet busts in the shop" fetchpriority="high"><span>Necklaces</span></a>
-    <a class="tile" href="#earrings"><img src="img/shop-earrings.webp" alt="Jhumka and chandbali earrings on clear stands in the shop"><span>Earrings</span></a>
-    <a class="tile" href="#bangles"><img src="img/shop-bangles.webp" alt="Stacks of gold, glass and enamel bangles on the shop counter"><span>Bangles and bracelets</span></a>
-    <a class="tile" href="#bridal-sets"><img src="https://images.pexels.com/photos/28347073/pexels-photo-28347073.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700&amp;h=700&amp;fit=crop" alt="Layered gold bridal necklace set on a stand"><span>Bridal sets</span></a>
-    <a class="tile last" href="#rings"><img src="https://images.pexels.com/photos/15460658/pexels-photo-15460658.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700&amp;h=700&amp;fit=crop" alt="Gold flower ring on a hennaed hand"><span>Rings</span></a>
-  </div>
-  <div id="bands"></div>
-  <div class="note t-wine gota" style="--prev:var(--indigo)">
-    <p>Every piece here is in the shop now. Send us a screenshot and we will hold it until you come in.</p>
-    <a class="btn" href="https://wa.me/16477816969" target="_blank" rel="noopener">Message us on WhatsApp</a>
+<main id="main" class="shop">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Jewellery</nav>
+  <header class="shead"><h1>Jewellery</h1><span lang="ur">زیور</span><p class="count" aria-live="polite"></p></header>
+  <div class="chips" role="group" aria-label="Category"></div>
+  <div class="sbody">
+    <aside class="facets" aria-label="Filters"></aside>
+    <section aria-label="Products">
+      <div class="tools"><button type="button" class="fbtn">Filter <span></span></button><label>Sort by <select id="sort"></select></label></div>
+      <div class="grid"></div>
+    </section>
   </div>
 </main>
 
@@ -88,42 +46,35 @@
   <p>&copy; 2026. Sample site by <a href="https://www.stohrx.ca/">STOHRX</a>.</p>
 </footer>
 <script src="site.js"></script>
+<script src="shop.js"></script>
 <script>
-// Browse only: jewellery is bought in the shop, so each piece opens with "Ask on WhatsApp", not "Add to bag".
-// Names are placeholders until the real pieces are photographed.
-const BANDS = [
-  { id: 'bangles', name: 'Bangles and bracelets', about: 'Glass choriyan by the dozen, gold kangan in pairs, and bracelets for every day.', items: [
-    { name: 'Choriyan, mixed dozen', img: 'shop-bangles.webp', note: 'Photographed on our counter. Glass, gold and enamel bangles in every colour, sold by the dozen.' },
-    { name: 'Engraved gold kangan, pair', img: 20493839, note: 'Wide gold-tone kangan with engraved bands and green stones.' },
-    { name: 'Green and gold glass set', img: 39335345, note: 'Green glass bangles with gold spacers, matched for mehndi.' },
-    { name: 'Plain gold bangle, pair', img: 38765152, note: 'Smooth gold-tone bangles to wear alone or with a stack.' } ] },
-  { id: 'bridal-sets', name: 'Bridal sets', about: 'Necklace, earrings and tikka made to go together. Come in with your dress and we will match one.', items: [
-    { name: 'Layered rani haar set', img: 28347073, note: 'Layered gold-tone rani haar with matching jhumka.' },
-    { name: 'Kundan set with emerald drops', img: 33154729, note: 'Kundan necklace, earrings and tikka with emerald glass drops.' },
-    { name: 'Kundan choker with jade beads', img: 13595451, note: 'Large kundan choker finished with jade-green beads.' },
-    { name: 'Gold choker and tikka', img: 7123306, note: 'Wide gold-tone choker with a matching tikka and earrings.' } ] },
-  { id: 'necklaces', name: 'Necklaces', about: 'From a fine chain with a pendant to a statement choker for the walima.', items: [
-    { name: 'Antique gold pendant necklace', img: 20768279, note: 'Long antique-finish chain with a round pendant and pearl drops.' },
-    { name: 'Rose-gold long haar', img: 32077584, note: 'Long rose-gold-tone haar with matching earrings.' },
-    { name: 'Ruby and pearl choker', img: 36650259, note: 'Ruby-red stones and pearls set in a gold-tone choker.' },
-    { name: 'Kundan choker on green thread', img: 13595690, note: 'Kundan choker on an adjustable green silk cord.' } ] },
-  { id: 'rings', name: 'Rings', about: 'Statement rings for the bride and quieter bands for every day. Adjustable sizes are marked in the shop.', items: [
-    { name: 'Gold flower ring', img: 15460658, note: 'Large gold-tone flower ring with a stone centre.' },
-    { name: 'Crystal cluster ring', img: 10799227, note: 'Silver-tone ring set with clustered crystals.' },
-    { name: 'Gold band', img: 39335405, note: 'Simple gold-tone band, nice stacked in twos.' } ] },
-  { id: 'earrings', name: 'Earrings', about: 'Jhumka, chandbali and studs in gold, silver and kundan.', items: [
-    { name: 'Gold jhumka', img: 37601638, note: 'Classic bell jhumka in antique gold-tone.' },
-    { name: 'Silver jhumka', img: 36841599, note: 'Oxidised silver-tone jhumka with small bead drops.' },
-    { name: 'Rose-gold chandbali', img: 2733490, note: 'Crescent chandbali with layered pearl strings.' } ] },
-];
-const SHOP = { ask: true, askTag: 'In store', askPrice: 'Sold in the shop', askNote: 'Jewellery is sold in the shop. Message us and we will send more photos and a price, or put the piece aside for you.' };
-const pieces = BANDS.flatMap(b => b.items.map(p => ({ ...SHOP, ...p, cat: b.name })));
-let n = 0;
-$('#bands').innerHTML = BANDS.map(b => `<section class="band" id="${b.id}" aria-labelledby="${b.id}-h">
-  <header><h2 id="${b.id}-h">${b.name}</h2><p>${b.about}</p></header>
-  <div class="row">${b.items.map(() => cardHTML(pieces[n], n++)).join('')}</div></section>`).join('');
-$('#bands').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openProduct(pieces[c.dataset.i]); });
-if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+// Jewellery is sold in the shop only, so every piece is an enquiry.
+const SHOP = { ask: true, askTag: 'In store', askPrice: 'Sold in the shop', askCta: 'Ask about this piece', askNote: 'Jewellery is sold in the shop. Message us and we will send more photos and a price, or put the piece aside for you.' };
+shop({
+  unit: 'pieces',
+  cats: { bangles: 'Bangles and bracelets', 'bridal-sets': 'Bridal sets', necklaces: 'Necklaces', rings: 'Rings', earrings: 'Earrings' },
+  facets: [{ key: 'material', label: 'Finish' }, { key: 'colour', label: 'Stone colour' }],
+  items: [
+    { k: 'bridal-sets', code: 'MF-J-2601', name: 'Layered rani haar set', img: 28347073, isNew: true, material: 'Gold-tone', colour: 'Gold', note: 'Layered gold-tone rani haar with matching jhumka.' },
+    { k: 'bangles', code: 'MF-J-2602', name: 'Choriyan, mixed dozen', img: 'shop-bangles.webp', material: 'Glass', colour: 'Multi', note: 'Photographed on our counter. Glass, gold and enamel bangles in every colour, sold by the dozen.' },
+    { k: 'necklaces', code: 'MF-J-2603', name: 'Ruby and pearl choker', img: 36650259, material: 'Gold-tone', colour: 'Red', note: 'Ruby-red stones and pearls set in a gold-tone choker.' },
+    { k: 'earrings', code: 'MF-J-2604', name: 'Gold jhumka', img: 37601638, material: 'Gold-tone', colour: 'Gold', note: 'Classic bell jhumka in antique gold-tone.' },
+    { k: 'bridal-sets', code: 'MF-J-2605', name: 'Kundan set with emerald drops', img: 33154729, isNew: true, material: 'Kundan', colour: 'Green', note: 'Kundan necklace, earrings and tikka with emerald glass drops.' },
+    { k: 'rings', code: 'MF-J-2606', name: 'Gold flower ring', img: 15460658, material: 'Gold-tone', colour: 'Gold', note: 'Large gold-tone flower ring with a stone centre.' },
+    { k: 'bangles', code: 'MF-J-2607', name: 'Engraved gold kangan, pair', img: 20493839, material: 'Gold-tone', colour: 'Green', note: 'Wide gold-tone kangan with engraved bands and green stones.' },
+    { k: 'necklaces', code: 'MF-J-2608', name: 'Antique gold pendant necklace', img: 20768279, material: 'Gold-tone', colour: 'White', note: 'Long antique-finish chain with a round pendant and pearl drops.' },
+    { k: 'earrings', code: 'MF-J-2609', name: 'Silver jhumka', img: 36841599, material: 'Silver-tone', colour: 'Silver', note: 'Oxidised silver-tone jhumka with small bead drops.' },
+    { k: 'bridal-sets', code: 'MF-J-2610', name: 'Kundan choker with jade beads', img: 13595451, material: 'Kundan', colour: 'Green', note: 'Large kundan choker finished with jade-green beads.' },
+    { k: 'bangles', code: 'MF-J-2611', name: 'Green and gold glass set', img: 39335345, isNew: true, material: 'Glass', colour: 'Green', note: 'Green glass bangles with gold spacers, matched for mehndi.' },
+    { k: 'rings', code: 'MF-J-2612', name: 'Crystal cluster ring', img: 10799227, material: 'Silver-tone', colour: 'White', note: 'Silver-tone ring set with clustered crystals.' },
+    { k: 'necklaces', code: 'MF-J-2613', name: 'Rose-gold long haar', img: 32077584, material: 'Rose gold-tone', colour: 'Rose gold', note: 'Long rose-gold-tone haar with matching earrings.' },
+    { k: 'bridal-sets', code: 'MF-J-2614', name: 'Gold choker and tikka', img: 7123306, material: 'Gold-tone', colour: 'Gold', note: 'Wide gold-tone choker with a matching tikka and earrings.' },
+    { k: 'earrings', code: 'MF-J-2615', name: 'Rose-gold chandbali', img: 2733490, material: 'Rose gold-tone', colour: 'White', note: 'Crescent chandbali with layered pearl strings.' },
+    { k: 'bangles', code: 'MF-J-2616', name: 'Plain gold bangle, pair', img: 38765152, material: 'Gold-tone', colour: 'Gold', note: 'Smooth gold-tone bangles to wear alone or with a stack.' },
+    { k: 'necklaces', code: 'MF-J-2617', name: 'Kundan choker on green thread', img: 13595690, material: 'Kundan', colour: 'Green', note: 'Kundan choker on an adjustable green silk cord.' },
+    { k: 'rings', code: 'MF-J-2618', name: 'Gold band', img: 39335405, material: 'Gold-tone', colour: 'Gold', note: 'Simple gold-tone band, nice stacked in twos.' },
+  ].map(p => ({ ...SHOP, ...p })),
+});
 </script>
 </body>
 </html>
