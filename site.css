@@ -15,6 +15,12 @@
 
 *{box-sizing:border-box;margin:0}
 html{font-size:max(15px,1.11vw);scroll-behavior:smooth}
+/* Scrollbars in the brand colours: a gold thumb on the page's own ground */
+*{scrollbar-color:var(--gold) var(--bg);scrollbar-width:thin}
+dialog *{scrollbar-color:var(--plum) var(--cream)}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold);border:2px solid var(--bg);border-radius:6px}
 body{font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -46,7 +52,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02}
 /* Announcement bar */
 .announce{background:var(--gold);color:var(--plum);text-align:center;font-size:.88rem;font-weight:500;padding:.4rem 4vw}
 
-/* Collection pages: breadcrumb, title and count, category chips, filters on the left, grid on the right */
+/* Collection pages: breadcrumb, title and count, category tabs, then the grid. Filters wait in a drawer. */
 .shop{padding:0 4vw 6rem}
 .crumbs{font-size:.88rem;padding:1.2rem 0 .4rem;opacity:.8}
 .crumbs a{text-decoration:none}
@@ -55,17 +61,20 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02}
 .shead h1{font-size:3.4rem}
 .shead [lang=ur]{font-size:1.6rem;color:var(--accent)}
 .shead .count{font-size:.95rem;opacity:.8}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:1.1rem 0 1.4rem;border-bottom:1px solid var(--line)}
-.chips button{border:1px solid var(--line);padding:.45rem 1rem;font-size:.95rem;border-radius:999px}
-.chips button span{opacity:.6;margin-left:.2rem}
-.chips button:hover{border-color:var(--ink)}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.sbody{display:grid;grid-template-columns:14rem 1fr;gap:3vw;padding-top:1.4rem}
-.facets{align-self:start;position:sticky;top:calc(var(--navh,3.6rem) + 1rem);max-height:calc(100dvh - var(--navh,3.6rem) - 2rem);overflow:auto;padding-right:.4rem}
-.fhead{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
-.fhead h2{font-family:var(--sans);font-weight:600;font-size:1rem}
-.fhead .clear{font-size:.85rem;text-decoration:underline}
-.fhead .x,.facets .show{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem 2.2rem;padding:1rem 0 0;border-bottom:1px solid var(--line)}
+.chips button{font-size:1.05rem;padding:.4rem 0 .55rem;border-bottom:2px solid transparent;margin-bottom:-1px;opacity:.75}
+.chips button span{font-size:.8rem;opacity:.7;margin-left:.25rem;vertical-align:.1em}
+.chips button:hover{opacity:1;border-color:var(--line)}
+.chips button[aria-pressed=true]{opacity:1;border-color:var(--gold);color:var(--gold)}
+.sbody{padding-top:1.4rem}
+.facets{width:24rem;margin-left:0;height:100dvh;max-height:100dvh;padding:1.4rem 1.6rem 0}
+.facets[open]{display:flex;flex-direction:column}
+.facets .fbody{flex:1;overflow:auto;padding-bottom:1rem}
+.fhead{display:flex;align-items:baseline;gap:1.2rem;padding:0 2.4rem .8rem 0;border-bottom:1px solid var(--line)}
+.fhead h2{font-size:1.6rem}
+.fhead .clear{font-size:.88rem;text-decoration:underline}
+.fhead .x{top:1rem}
+.facets .show{margin:0 -1.6rem;padding:1rem;width:calc(100% + 3.2rem)}
 .facets details{border-bottom:1px solid var(--line);padding:.7rem 0}
 .facets summary{cursor:pointer;font-weight:600;font-size:.95rem;list-style:none;display:flex;justify-content:space-between}
 .facets summary::after{content:"+"}
@@ -84,10 +93,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02}
 .fo.sz label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .fo.sz label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 .tools{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;font-size:.95rem}
-.tools .fbtn{display:none;border:1px solid currentColor;padding:.4rem .9rem;font-weight:600}
+.tools .fbtn{border:1px solid currentColor;padding:.4rem 1.1rem;font-weight:600}
+.tools .fbtn:hover{background:var(--ink);color:var(--bg)}
 .tools label{margin-left:auto;display:flex;align-items:center;gap:.5rem}
 .tools select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:.35rem .6rem}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem 1.4rem}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4rem 1.2rem}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
 .empty{grid-column:1/-1;padding:3rem 0}
 .empty .clear{text-decoration:underline;font-weight:600}
 
@@ -172,15 +183,11 @@ footer p:first-child{margin-right:auto}
   #pd img{min-height:0;height:44dvh}
   #pd .info{padding:1.6rem 1.3rem}
   #bag{width:100vw;max-width:100vw}
-  .sbody{grid-template-columns:1fr}
   .shead h1{font-size:2.5rem}
   .chips{flex-wrap:nowrap;overflow-x:auto}
+  .chips{gap:1.6rem}
   .chips button{white-space:nowrap}
-  .tools .fbtn{display:inline-block}
-  .facets{display:none}
-  .facets.open{display:block;position:fixed;inset:0;z-index:40;max-height:none;background:var(--bg);padding:1.2rem 5vw 6rem}
-  .facets.open .x{display:block;font-size:1.6rem;position:static}
-  .facets.open .show{display:block;position:fixed;left:5vw;right:5vw;bottom:1rem}
+  .facets{width:100vw;max-width:100vw}
   .grid{grid-template-columns:1fr 1fr;gap:1.8rem .9rem}
   .pc h3{font-size:.92rem}
   #sg{width:92vw;padding:1.4rem}

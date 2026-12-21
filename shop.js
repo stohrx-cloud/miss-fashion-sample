@@ -23,10 +23,10 @@ function shop({ items, cats, facets, sizes = ['S', 'M', 'L', 'XL'], sizeOrder, u
     const order = f.key === 'band' ? PRICE_BANDS : f.key === 'sizes' ? sizeOrder : f.order;
     f.opts = order ? order.filter(o => seen.includes(o)) : seen.sort();
   });
-  aside.innerHTML = `<div class="fhead"><h2>Filter</h2><button type="button" class="clear">Clear all</button><button type="button" class="x" aria-label="Close filters">&times;</button></div>` +
+  aside.innerHTML = `<div class="fhead"><h2>Filter</h2><button type="button" class="clear">Clear all</button><button type="button" class="x" aria-label="Close filters">&times;</button></div><div class="fbody">` +
     facets.map(f => `<details open><summary>${f.label}</summary><div class="fo${f.key === 'sizes' ? ' sz' : ''}">${f.opts.map(o =>
       `<label><input type="checkbox" data-f="${f.key}" value="${esc(o)}">${f.key === 'colour' ? `<i style="background:${SWATCH[o] || '#999'}"></i>` : ''}<span>${esc(o)}</span><em></em></label>`).join('')}</div></details>`).join('') +
-    `<button type="button" class="btn show"></button>`;
+    `</div><button type="button" class="btn show"></button>`;
   $('#sort').innerHTML = sorts.map(s => `<option>${s}</option>`).join('');
 
   function draw() {
@@ -82,8 +82,8 @@ function shop({ items, cats, facets, sizes = ['S', 'M', 'L', 'XL'], sizeOrder, u
   });
   document.addEventListener('click', e => {
     if (e.target.closest('.clear')) { facets.forEach(f => state.f[f.key].clear()); draw(); }
-    if (e.target.closest('.fbtn')) aside.classList.add('open');
-    if (e.target.closest('.facets .x, .facets .show')) aside.classList.remove('open');
+    if (e.target.closest('.fbtn')) aside.showModal();
+    if (e.target === aside || e.target.closest('.facets .x, .facets .show')) aside.close();
   });
   $('#sort').addEventListener('change', e => { state.sort = e.target.value; draw(); });
   grid.addEventListener('click', e => {
