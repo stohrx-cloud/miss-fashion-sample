@@ -34,8 +34,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02}
 
 /* Nav */
 .nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:2.4rem;padding:.8rem 4vw;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
-.mark{font-family:var(--serif);font-size:1.75rem;line-height:1;text-decoration:none;margin-right:auto}
-.mark b{font-weight:400;color:var(--accent)}
+/* The shop's own logo (from its Facebook page), cut out of its black ground */
+.mark{margin-right:auto;display:block;line-height:0}
+.mark img{height:2.6rem;width:auto}
 .links{display:flex;gap:2.2rem}
 .nav a.go{text-decoration:none;font-size:1rem;padding-block:.3rem;border-bottom:1px solid transparent}
 .nav a.go:hover,.nav a.go[aria-current]{border-color:currentColor}
@@ -66,6 +67,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02}
 .chips button span{font-size:.8rem;opacity:.7;margin-left:.25rem;vertical-align:.1em}
 .chips button:hover{opacity:1;border-color:var(--line)}
 .chips button[aria-pressed=true]{opacity:1;border-color:var(--gold);color:var(--gold)}
+.t-haldi .chips button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 .sbody{padding-top:1.4rem}
 .facets{width:24rem;margin-left:0;height:100dvh;max-height:100dvh;padding:1.4rem 1.6rem 0}
 .facets[open]{display:flex;flex-direction:column}
@@ -177,7 +179,7 @@ footer p:first-child{margin-right:auto}
 
 @media (max-width:820px){
   .nav{flex-wrap:wrap;gap:.4rem 1rem;padding-bottom:.4rem}
-  .mark{font-size:1.4rem}
+  .mark img{height:1.9rem}
   .links{order:3;width:100%;gap:1.4rem;overflow-x:auto;white-space:nowrap;padding-bottom:.2rem}
   #pd[open]{grid-template-columns:1fr;width:92vw;overflow:auto}
   #pd img{min-height:0;height:44dvh}
