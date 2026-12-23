@@ -2,12 +2,14 @@
    A theme is four grounds and what sits on them:
      --bg     the page            --tint   a deeper step of the page, for alternate sections
      --paper  dialogs and the Visit section (same light or dark side as the page)
-     --deep   the contrast band: the announcement strip and the custom-orders section
+     --deep   the contrast band: the custom-orders section, the tile inside each product grid, the "New in" tags
+     --pop    the theme's loudest colour, for the top of each collection page (same as --deep unless a theme says otherwise)
    The menu bar and footer are always black, so the shop's white and pink logo stands out. */
 :root{
   --pink:#fc1c8c;   /* the pink in the shop's logo */
   --line:rgba(0,0,0,.16); --on-accent:#fff; --deep-line:rgba(255,255,255,.26);
   --btn:#000; --btn-ink:#fff; --btn-hover:var(--accent); --btn-hover-ink:var(--on-accent);
+  --pop:var(--deep); --pop-ink:var(--deep-ink); --pop-accent:var(--deep-accent); --pop-line:var(--deep-line);
   --serif:"Marcellus","Times New Roman",serif;
   --sans:"Jost",system-ui,sans-serif;
 }
@@ -21,26 +23,34 @@
 [data-scheme=sky]{--bg:#dcebfa;--tint:#bfd9f3;--paper:#fdf5e6;--ink:#0d1b2a;--accent:#1b5690;--deep:#0f2a4c;--deep-ink:#e8f1fb;--deep-accent:#ffd27a}
 [data-scheme=noir]{--bg:#000;--tint:#141414;--paper:#1c1c1c;--ink:#fff;--accent:var(--pink);--on-accent:#000;--line:rgba(255,255,255,.2);
   --deep:var(--pink);--deep-ink:#000;--deep-accent:#000;--deep-line:rgba(0,0,0,.3);--btn:var(--pink);--btn-ink:#000;--btn-hover:#fff;--btn-hover-ink:#000}
-[data-scheme=classic]{--bg:#fff;--tint:#ffe4ef;--paper:#f4f4f4;--ink:#000;--accent:#c80066;--deep:#000;--deep-ink:#fff;--deep-accent:var(--pink)}
+[data-scheme=classic]{--bg:#fff;--tint:#ffe4ef;--paper:#f4f4f4;--ink:#000;--accent:#c80066;--deep:#000;--deep-ink:#fff;--deep-accent:var(--pink);
+  --pop:var(--pink);--pop-ink:#000;--pop-accent:#000;--pop-line:rgba(0,0,0,.3)}
 [data-scheme=fuchsia]{--bg:#b80f5f;--tint:#9c0a4f;--paper:#7d0840;--ink:#fff;--accent:#ffd1e6;--on-accent:#7d0840;--line:rgba(255,255,255,.28);
-  --deep:#000;--deep-ink:#fff;--deep-accent:#ff5aa8;--btn:#fff;--btn-ink:#000;--btn-hover:#000;--btn-hover-ink:#fff}
-[data-scheme=champagne]{--bg:#efe2d3;--tint:#e2ceb8;--paper:#faf5ee;--ink:#17100c;--accent:#a80055;--deep:#000;--deep-ink:#fff;--deep-accent:var(--pink)}
+  --deep:#000;--deep-ink:#fff;--deep-accent:#ff5aa8;--btn:#fff;--btn-ink:#000;--btn-hover:#000;--btn-hover-ink:#fff;
+  --pop:#ffd1e6;--pop-ink:#4a0526;--pop-accent:#b80f5f;--pop-line:rgba(0,0,0,.22)}
+[data-scheme=champagne]{--bg:#efe2d3;--tint:#e2ceb8;--paper:#faf5ee;--ink:#17100c;--accent:#a80055;--deep:#000;--deep-ink:#fff;--deep-accent:var(--pink);
+  --pop:#a80055;--pop-ink:#fff;--pop-accent:#f6dcbd;--pop-line:rgba(255,255,255,.3)}
 [data-scheme=plum]{--bg:#24102a;--tint:#32173a;--paper:#3c1d46;--ink:#fbeef6;--accent:#ff7dbb;--on-accent:#24102a;--line:rgba(255,255,255,.2);
   --deep:#f7d6e8;--deep-ink:#24102a;--deep-accent:#9c0f58;--deep-line:rgba(0,0,0,.25);--btn:#ff7dbb;--btn-ink:#24102a;--btn-hover:#fff;--btn-hover-ink:#24102a}
 .tint{--bg:var(--tint)}
 .paper{--bg:var(--paper)}
 .deep{--bg:var(--deep);--ink:var(--deep-ink);--accent:var(--deep-accent);--on-accent:var(--deep);--line:var(--deep-line);
   --btn:var(--deep-accent);--btn-ink:var(--deep);--btn-hover:#fff;--btn-hover-ink:#000}
-body,.tint,.paper,.deep{background:var(--bg);color:var(--ink)}
+.pop{--bg:var(--pop);--ink:var(--pop-ink);--accent:var(--pop-accent);--on-accent:var(--pop);--line:var(--pop-line);
+  --btn:var(--pop-accent);--btn-ink:var(--pop);--btn-hover:#fff;--btn-hover-ink:#000}
+body,.tint,.paper,.deep,.pop{background:var(--bg);color:var(--ink)}
 .nav,footer{--bg:#000;--ink:#fff;--accent:#fff;--line:rgba(255,255,255,.24)}
 
 *{box-sizing:border-box;margin:0}
-html{font-size:max(15px,1.11vw);scroll-behavior:smooth}
-/* Scrollbars in the scheme's colours: an accent thumb on the page's own ground */
-*{scrollbar-color:var(--accent) var(--bg);scrollbar-width:thin}
-::-webkit-scrollbar{width:10px;height:8px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--accent);border:2px solid var(--bg);border-radius:6px}
+html{font-size:max(15px,1.11vw);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+a,button,label,summary{-webkit-tap-highlight-color:transparent}
+/* Scrollbars in the scheme's colours: an accent thumb on the page's own ground. Only where there is a mouse; phones keep their own. */
+@media (hover:hover) and (pointer:fine){
+  *{scrollbar-color:var(--accent) var(--bg);scrollbar-width:thin}
+  ::-webkit-scrollbar{width:10px;height:8px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:var(--accent);border:2px solid var(--bg);border-radius:6px}
+}
 body{font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -61,39 +71,43 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacin
 .nav a.go:hover{border-color:currentColor}
 .nav a.go[aria-current]{border-color:var(--pink)}
 .bagbtn{font-size:.95rem;font-weight:600;border:1px solid currentColor;padding:.45rem 1rem}
-.bagbtn:hover{background:var(--ink);color:var(--bg)}
+@media (hover:hover){.bagbtn:hover{background:var(--ink);color:var(--bg)}}
 
 /* Buttons */
 .btn{display:inline-block;background:var(--btn);color:var(--btn-ink);font-weight:600;text-decoration:none;padding:.8rem 1.5rem;text-align:center}
-.btn:hover{background:var(--btn-hover);color:var(--btn-hover-ink)}
+/* Hover colours only where there is a mouse: on a phone they would stick after a tap */
+@media (hover:hover){.btn:hover{background:var(--btn-hover);color:var(--btn-hover-ink)}}
 .btn:active{transform:translateY(1px)}
 .btn.line{background:none;color:inherit;border:1px solid currentColor}
-.btn.line:hover{background:var(--ink);color:var(--bg)}
+@media (hover:hover){.btn.line:hover{background:var(--ink);color:var(--bg)}}
 
-/* Announcement bar */
-.announce{background:var(--deep);color:var(--deep-ink);text-align:center;font-size:.88rem;font-weight:500;padding:.4rem 4vw}
-
-/* Collection pages: breadcrumb, title and count, category tabs, then the grid. Filters wait in a drawer. */
-.shop{padding:0 4vw 6rem}
-.crumbs{font-size:.88rem;padding:1.2rem 0 .4rem;opacity:.8}
+/* Collection pages. The top is a band in the theme's loudest colour: where you are, the page title, one line about it,
+   and the categories as arch-topped photo tiles (they are the tabs). Then types, filter and sort, and the grid. */
+.shop{padding:0}
+.band{display:grid;grid-template-columns:minmax(17rem,1fr) minmax(0,auto);gap:1.6rem 3.4rem;align-items:end;padding:1.1rem 4vw 2.4rem}
+.crumbs{font-size:.88rem;padding-bottom:1.6rem;opacity:.85}
 .crumbs a{text-decoration:none}
 .crumbs a:hover{text-decoration:underline}
-.shead{display:flex;align-items:baseline;gap:1.2rem;flex-wrap:wrap}
-.shead h1{font-size:3.4rem}
-.shead .count{font-size:.95rem;opacity:.8}
-.chips{display:flex;flex-wrap:wrap;gap:.4rem 2.2rem;padding:1rem 0 0;border-bottom:1px solid var(--line)}
-.chips button{font-size:1.05rem;padding:.4rem 0 .55rem;border-bottom:2px solid transparent;margin-bottom:-1px;opacity:.75}
-.chips button span{font-size:.8rem;opacity:.7;margin-left:.25rem;vertical-align:.1em}
-.chips button:hover{opacity:1;border-color:var(--line)}
-.chips button[aria-pressed=true]{opacity:1;border-color:var(--accent);color:var(--accent)}
-/* The types inside a category (Accessories: clutches, shoes, shawls), one step quieter than the tabs */
-.subs{display:flex;flex-wrap:wrap;gap:.2rem 1.7rem;padding:.75rem 0 0}
+.band h1{font-size:4.6rem}
+.band .lede{max-width:27rem;margin-top:.9rem;font-size:1.02rem;line-height:1.5}
+.chips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(4.4rem,6.6rem);gap:1.1rem;align-items:start;padding:.4rem;margin:-.4rem}
+.chips button{display:grid;justify-items:center;gap:.6rem;text-align:center;font-size:.92rem;line-height:1.25}
+.chips i{display:block;width:100%;aspect-ratio:3/4;border-radius:99rem 99rem 0 0;overflow:hidden;background:var(--line);font-style:normal}
+.chips i img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.chips button:hover img{transform:scale(1.06)}}
+.chips i.all{display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font-family:var(--serif);font-size:2rem;padding-top:.4rem}
+.chips b{font-weight:500}
+.chips span{display:block;font-size:.8rem;opacity:.8}
+.chips button[aria-pressed=true] i{outline:2px solid var(--accent);outline-offset:3px}
+.chips button[aria-pressed=true] b{font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:.25em}
+/* The types inside a category (Accessories: clutches, shoes, shawls) */
+.subs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.3rem}
 .subs[hidden]{display:none}
-.subs button{font-size:.93rem;padding:.2rem 0;opacity:.72;border-bottom:1px solid transparent}
-.subs button span{font-size:.76rem;opacity:.7;margin-left:.2rem}
-.subs button:hover{opacity:1}
-.subs button[aria-pressed=true]{opacity:1;color:var(--accent);border-color:currentColor}
-.sbody{padding-top:1.4rem}
+.subs button{font-size:.92rem;padding:.32rem .95rem;border:1px solid var(--line);border-radius:99rem}
+.subs button span{font-size:.78rem;opacity:.7;margin-left:.2rem}
+@media (hover:hover){.subs button:hover{border-color:currentColor}}
+.subs button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.sbody{padding:1.6rem 4vw 5.5rem}
 .facets{width:24rem;margin-left:0;height:100dvh;max-height:100dvh;padding:1.4rem 1.6rem 0}
 .facets[open]{display:flex;flex-direction:column}
 .facets .fbody{flex:1;overflow:auto;padding-bottom:1rem}
@@ -121,11 +135,18 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacin
 .fo.sz label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 .tools{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;font-size:.95rem}
 .tools .fbtn{border:1px solid currentColor;padding:.4rem 1.1rem;font-weight:600}
-.tools .fbtn:hover{background:var(--ink);color:var(--bg)}
+@media (hover:hover){.tools .fbtn:hover{background:var(--ink);color:var(--bg)}}
+.tools .count{opacity:.8}
 .tools label{margin-left:auto;display:flex;align-items:center;gap:.5rem}
 .tools select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:.35rem .6rem}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4rem 1.2rem}
 @media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+/* One tile in the theme's deep colour sits among the products */
+.promo{grid-column:span 2;display:grid;grid-template-columns:1fr auto;gap:1.8rem;align-items:center;padding:2.2rem 2.4rem}
+.promo h2{font-size:2.3rem;margin-bottom:.8rem}
+.promo p{max-width:21rem;margin-bottom:1.5rem}
+.promo img{width:11.5rem;aspect-ratio:3/4;object-fit:cover;border-radius:99rem 99rem 0 0}
+@media (max-width:1100px){.promo{grid-column:1/-1}}
 .empty{grid-column:1/-1;padding:3rem 0}
 .empty .clear{text-decoration:underline;font-weight:600}
 
@@ -139,7 +160,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacin
 .pi .qv{display:block;width:100%;height:100%}
 .pi img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .pc:hover .pi img{transform:scale(1.04)}
-.badge{position:absolute;left:.6rem;top:.6rem;background:#fff;color:#111;font-size:.75rem;font-weight:600;padding:.2rem .5rem}
+.badge{position:absolute;left:.6rem;top:.6rem;background:var(--deep);color:var(--deep-accent);font-size:.75rem;font-weight:600;padding:.2rem .5rem}
 .badge.sale{background:var(--accent);color:var(--on-accent)}
 .wish{position:absolute;right:.5rem;top:.5rem;width:2.2rem;height:2.2rem;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
 .wish svg{width:1.1rem;height:1.1rem;fill:none;stroke:#111;stroke-width:1.8}
@@ -196,6 +217,18 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 #bag .sum{display:flex;justify-content:space-between;font-weight:600;font-size:1.05rem}
 #bag .btn[disabled]{opacity:.55;cursor:not-allowed}
 
+/* The other departments, at the foot of a collection page */
+.more{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:end;padding:4.6rem 4vw}
+.more h2{font-size:3rem;margin-bottom:1rem}
+.more p{max-width:24rem}
+.more p a{color:var(--accent);font-weight:600}
+.mtiles{display:flex;gap:1.4rem}
+.mtiles a{display:block;width:13rem;text-decoration:none;font-family:var(--serif);font-size:1.5rem;line-height:1.1}
+.mtiles span{display:block;overflow:hidden;aspect-ratio:4/5;background:var(--line);margin-bottom:.8rem}
+.mtiles img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.mtiles a:hover img{transform:scale(1.04)}
+.mtiles a:hover{color:var(--accent)}
+
 /* Footer */
 footer{border-top:1px solid var(--line);padding:3.6rem 4vw 1.6rem;font-size:.95rem;background:var(--bg);color:var(--ink)}
 .fcols{display:grid;grid-template-columns:1.5fr 1fr 1.5fr 1.4fr;gap:2.4rem 4vw}
@@ -208,26 +241,78 @@ footer{border-top:1px solid var(--line);padding:3.6rem 4vw 1.6rem;font-size:.95r
 .fbrand p{max-width:19rem}
 footer .fine{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.84rem;opacity:.7}
 
+@media (max-width:1100px){
+  .band{grid-template-columns:1fr}
+  .chips{overflow-x:auto;scrollbar-width:none;margin:-.4rem -4vw;padding:.4rem 4vw;grid-auto-columns:6.2rem}
+  .chips::-webkit-scrollbar{display:none}
+}
 @media (max-width:820px){
-  .nav{flex-wrap:wrap;gap:.4rem 1rem;padding-bottom:.4rem}
-  .mark img{height:1.9rem}
-  .fcols{grid-template-columns:1fr 1fr;gap:2.2rem 1.4rem}
-  .fbrand{grid-column:1/-1}
-  footer{padding-top:2.6rem}
-  .links{order:3;width:100%;gap:1.4rem;overflow-x:auto;white-space:nowrap;padding-bottom:.2rem}
-  #pd[open]{grid-template-columns:1fr;width:92vw;overflow:auto}
-  #pd img{min-height:0;height:44dvh}
-  #pd .info{padding:1.6rem 1.3rem}
+  /* Menu bar: logo and bag on one row, the five links spread across the next */
+  .nav{flex-wrap:wrap;gap:.3rem 1rem;padding:.8rem 4vw .15rem}
+  .mark img{height:2.1rem}
+  .bagbtn{font-size:.9rem;padding:.35rem .85rem}
+  .links{order:3;width:100%;gap:.4rem;justify-content:space-between}
+  .nav a.go{padding:.5rem 0 .45rem;border-bottom-width:2px}
+  .btn{padding:.9rem 1.3rem}
+
+  .band{gap:1.3rem;padding:.9rem 4vw 1.7rem}
+  .crumbs{padding-bottom:1rem}
+  .band h1{font-size:2.9rem}
+  .band .lede{font-size:.97rem;margin-top:.6rem}
+  .chips{grid-auto-columns:4.9rem;gap:.9rem}
+  .chips button{font-size:.82rem;gap:.5rem}
+  .chips i.all{font-size:1.5rem}
+  .subs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4vw;padding-inline:4vw}
+  .subs::-webkit-scrollbar{display:none}
+  .subs button{white-space:nowrap;padding:.4rem 1rem}
+  .sbody{padding:1.2rem 4vw 3.6rem}
+  .tools{gap:.8rem;margin-bottom:1rem}
+  .tools .fbtn{padding:.5rem 1.1rem}
+  .tools label span{display:none}
+  .tools select{padding:.5rem .5rem}
+  .grid{grid-template-columns:1fr 1fr;gap:1.6rem .8rem}
+  .pc h3{font-size:.93rem;margin-top:.6rem}
+  .pc .sub{font-size:.84rem}
+  .badge{left:.45rem;top:.45rem;font-size:.7rem}
+  .wish{right:.4rem;top:.4rem;width:1.95rem;height:1.95rem}
+  .wish svg{width:1rem;height:1rem}
+  .promo{gap:1rem;padding:1.6rem 1.3rem}
+  .promo h2{font-size:1.8rem;margin-bottom:.6rem}
+  .promo p{font-size:.95rem;margin-bottom:1.1rem}
+  .promo img{width:5.8rem;align-self:start}
+  .promo .btn{display:block}
+  .more{grid-template-columns:1fr;gap:1.6rem;padding:3.2rem 4vw}
+  .more h2{font-size:2.2rem;margin-bottom:.6rem}
+  .mtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+  .mtiles a{width:auto;font-size:1.15rem}
+  .mtiles span{margin-bottom:.55rem}
+
+  /* Quick view fills the screen, with the button always in reach */
+  #pd[open]{display:block;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;overflow:auto}
+  #pd img{min-height:0;height:auto;aspect-ratio:4/5;max-height:62dvh}
+  #pd .info{padding:1.3rem 1.2rem 1.6rem;overflow:visible;position:static}
+  #pd h2{font-size:1.9rem}
+  #pd .x{position:fixed;top:.7rem;right:.7rem;width:2.4rem;height:2.4rem;padding:0;border-radius:50%;background:#fff;color:#111;text-align:center}
+  #pd label span{min-width:3.1rem;padding:.55rem .7rem}
+  #pd .btn{position:sticky;bottom:.8rem;z-index:1;box-shadow:0 0 0 .8rem var(--bg)}
   #bag{width:100vw;max-width:100vw}
-  .shead h1{font-size:2.5rem}
-  .chips{flex-wrap:nowrap;overflow-x:auto}
-  .chips{gap:1.6rem}
-  .chips button,.subs button{white-space:nowrap}
-  .subs{flex-wrap:nowrap;overflow-x:auto;gap:1.3rem}
-  .facets{width:100vw;max-width:100vw}
-  .grid{grid-template-columns:1fr 1fr;gap:1.8rem .9rem}
-  .pc h3{font-size:.92rem}
+  #bag h2{padding:1.3rem 1.2rem .9rem}
+  #bag ul{padding:0 1.2rem}
+  #bag .foot{padding:1.1rem 1.2rem 1.3rem}
+  .facets{width:100vw;max-width:100vw;padding:1.2rem 1.2rem 0}
+  .facets .show{margin:0 -1.2rem;width:calc(100% + 2.4rem)}
+  .fo label{padding:.3rem 0}
+  .fo.sz label{padding:.55rem 0}
   #sg{width:92vw;padding:1.4rem}
+
+  /* Footer: shop links beside contact, the address and hours on a full row so the hours do not wrap */
+  footer{padding:2.6rem 4vw 1.4rem}
+  .fcols{grid-template-columns:1fr 1.25fr;gap:2rem 1.4rem}
+  .fbrand,.fcols>div:nth-child(3){grid-column:1/-1}
+  .fcols>div:nth-child(3){order:4}
+  .fbrand img{height:2.3rem}
+  .fcols a{padding:.3rem 0}
+  footer .fine{margin-top:2.2rem}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}

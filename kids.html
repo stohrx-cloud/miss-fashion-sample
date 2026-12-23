@@ -9,12 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=9">
-<script src="scheme.js"></script><!-- temporary: colour scheme switcher -->
+<link rel="stylesheet" href="site.css?v=10">
+<script src="scheme.js?v=2"></script><!-- temporary: colour scheme switcher -->
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<p class="announce">Kids' sizes 14 to 36.</p>
 <nav class="nav" aria-label="Main">
   <a class="mark" href="index.html"><img src="img/logo-light.png" alt="Miss Fashion Boutique, home" width="518" height="120"></a>
   <div class="links">
@@ -28,13 +27,18 @@
 </nav>
 
 <main id="main" class="shop">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Kids</nav>
-  <header class="shead"><h1>Kids</h1><p class="count" aria-live="polite"></p></header>
-  <div class="chips" role="group" aria-label="Category"></div>
+  <header class="band pop">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Kids</nav>
+      <h1>Kids</h1>
+      <p class="lede">Casual and party wear for girls. Kurta shalwar, waistcoats, prince coats and sherwani for boys. Sizes 14 to 36.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Category"></div>
+  </header>
   <div class="sbody">
     <dialog class="facets" aria-label="Filters"></dialog>
     <section aria-label="Products">
-      <div class="tools"><button type="button" class="fbtn">Filter <span></span></button><label>Sort by <select id="sort"></select></label></div>
+      <div class="tools"><button type="button" class="fbtn">Filter <span></span></button><p class="count" aria-live="polite"></p><label><span>Sort by</span> <select id="sort" aria-label="Sort by"></select></label></div>
       <div class="grid"></div>
     </section>
   </div>
@@ -80,12 +84,13 @@
   <p class="fine">&copy; 2026 Miss Fashion Boutique. Sample site by <a href="https://www.stohrx.ca/">STOHRX</a>.</p>
 </footer>
 <script src="site.js?v=6"></script>
-<script src="shop.js?v=7"></script>
+<script src="shop.js?v=8"></script>
 <script>
 const GIRLS = ['14', '16', '18', '20', '22', '24', '26', '28', '30', '32', '34', '36'], BOYS = ['0', ...GIRLS];
 const pick = (from, to) => GIRLS.filter(n => +n >= from && +n <= to);
 // Sample pieces. Names, codes, prices and which sizes each comes in are placeholders until the real catalogue goes in.
 shop({
+  promo: { img: 38438949 },
   cats: { girls: { label: 'Girls', subs: { casual: 'Casual', party: 'Party wear' } },
     boys: { label: 'Boys', subs: { kurta: 'Kurta shalwar', waistcoat: 'Waistcoat', 'prince-coat': 'Prince coat', sherwani: 'Sherwani' } } },
   sizeOrder: BOYS,

@@ -9,12 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=9">
-<script src="scheme.js"></script><!-- temporary: colour scheme switcher -->
+<link rel="stylesheet" href="site.css?v=10">
+<script src="scheme.js?v=2"></script><!-- temporary: colour scheme switcher -->
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<p class="announce">Jewellery is sold in the shop. Browse here, then message us to see a piece or put it aside.</p>
 <nav class="nav" aria-label="Main">
   <a class="mark" href="index.html"><img src="img/logo-light.png" alt="Miss Fashion Boutique, home" width="518" height="120"></a>
   <div class="links">
@@ -28,13 +27,18 @@
 </nav>
 
 <main id="main" class="shop">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Jewellery</nav>
-  <header class="shead"><h1>Jewellery</h1><p class="count" aria-live="polite"></p></header>
-  <div class="chips" role="group" aria-label="Category"></div>
+  <header class="band pop">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Jewellery</nav>
+      <h1>Jewellery</h1>
+      <p class="lede">Bangles, necklaces, rings, earrings and bridal sets. Jewellery is sold in the shop: browse here, then message us to see a piece or put it aside.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Category"></div>
+  </header>
   <div class="sbody">
     <dialog class="facets" aria-label="Filters"></dialog>
     <section aria-label="Products">
-      <div class="tools"><button type="button" class="fbtn">Filter <span></span></button><label>Sort by <select id="sort"></select></label></div>
+      <div class="tools"><button type="button" class="fbtn">Filter <span></span></button><p class="count" aria-live="polite"></p><label><span>Sort by</span> <select id="sort" aria-label="Sort by"></select></label></div>
       <div class="grid"></div>
     </section>
   </div>
@@ -68,12 +72,13 @@
   <p class="fine">&copy; 2026 Miss Fashion Boutique. Sample site by <a href="https://www.stohrx.ca/">STOHRX</a>.</p>
 </footer>
 <script src="site.js?v=6"></script>
-<script src="shop.js?v=7"></script>
+<script src="shop.js?v=8"></script>
 <script>
 // Jewellery is sold in the shop only, so every piece is an enquiry.
 const SHOP = { ask: true, askTag: 'In store', askPrice: 'Sold in the shop', askCta: 'Ask about this piece', askNote: 'Jewellery is sold in the shop. Message us and we will send more photos and a price, or put the piece aside for you.' };
 shop({
   unit: 'pieces',
+  promo: { title: 'See it in the shop', text: 'Jewellery is sold in store. Message us and we will put a piece aside for you.', img: 'shop-bangles.webp' },
   cats: { bangles: 'Bangles and bracelets', 'bridal-sets': 'Bridal sets', necklaces: 'Necklaces', rings: 'Rings', earrings: 'Earrings' },
   facets: [{ key: 'material', label: 'Finish' }, { key: 'colour', label: 'Stone colour' }],
   items: [

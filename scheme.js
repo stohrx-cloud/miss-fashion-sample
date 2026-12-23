@@ -24,11 +24,11 @@
 .schemes button:hover{transform:scale(1.12)}
 .schemes button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px #000}
 .schemes .tog{display:none}
-@media (max-width:820px){.schemes .tog{display:block}.schemes:not(.open){padding:.3rem}.schemes:not(.open)>:not(.tog){display:none}}
+@media (max-width:820px){.schemes{top:auto;bottom:.7rem;right:.6rem;transform:none;flex-direction:column-reverse;box-shadow:0 2px 10px rgba(0,0,0,.25)}.schemes .tog{display:block}.schemes:not(.open){padding:.3rem}.schemes:not(.open)>:not(.tog){display:none}}
 @media print{.schemes{display:none}}
 </style>`);
     // On the right edge, half way up: clear of the menu bar and of the labels along the bottom of the photos.
-    // On phones it folds down to one dot (the current theme); tap it to open the list.
+    // On phones it folds down to one dot (the current theme) in the bottom corner; tap it to open the list.
     document.body.insertAdjacentHTML('beforeend', `<div class="schemes" role="group" aria-label="Theme">
   <button type="button" class="tog" aria-label="Show or hide the themes" aria-expanded="false"></button>
   ${SCHEMES.map((s, i) => `${i === 5 ? '<hr>' : ''}<button type="button" data-scheme="${s}" title="${name(s)}" aria-label="${name(s)}"></button>`).join('')}
