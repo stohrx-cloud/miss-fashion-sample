@@ -21,7 +21,7 @@ document.body.insertAdjacentHTML('beforeend', `
     <fieldset><legend>Size <button type="button" class="sg-link" hidden>Size guide</button></legend><div class="opts"></div></fieldset>
     <button class="btn" value="add"></button>
     <small></small>
-    <details><summary>Pickup and delivery</summary><p>Pick up from the shop in Mississauga, or have it delivered anywhere in Canada. Bridal and custom pieces are fitted in the shop.</p></details>
+    <details><summary>Pickup and delivery</summary><p>Pick up from the shop in Mississauga, or have it delivered anywhere in Canada or the United States. Bridal and custom pieces are fitted in the shop.</p></details>
   </form>
 </dialog>
 <dialog id="bag" aria-labelledby="bag-h">
@@ -50,7 +50,7 @@ function drawBag() {
       <img src="${esc(photo(it.img, 160, 208))}" alt="">
       <span>${esc(it.name)}<br><small>Size ${esc(it.size)}</small><br><button data-i="${i}">Remove</button></span>
       <span>${money(it.price)}</span></li>`).join('')
-    : '<li style="display:block">Your bag is empty. Pick a piece from Women, the Men\'s Studio or Kids.</li>';
+    : '<li style="display:block">Your bag is empty. Pick a piece from Women, Men\'s or Kids.</li>';
   $('.sum span:last-child', bagEl).textContent = money(bag.reduce((t, it) => t + it.price, 0));
 }
 bagEl.addEventListener('click', e => {

@@ -4,21 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Women's Pakistani clothing | Miss Fashion Boutique, Mississauga</title>
-<meta name="description" content="Women's Pakistani clothing from Miss Fashion Boutique in Mississauga: party wear, casual lawn suits, abayas and shawls, and bridal.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%235a0e22'/%3E%3Ctext x='16' y='24' font-family='serif' font-size='21' text-anchor='middle' fill='%23e7b84a'%3EM%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Women's Pakistani clothing from Miss Fashion Boutique in Mississauga: bridal, party wear and casual suits, clutches, shoes and shawls, and unstitched fabric.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='24' font-family='serif' font-size='21' text-anchor='middle' fill='%23ff2d8f'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;600&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=9">
+<script src="scheme.js"></script><!-- temporary: colour scheme switcher -->
 </head>
-<body class="t-wine">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<p class="announce">Pick up in store in Mississauga. Larger sizes and custom orders on request.</p>
+<p class="announce">Delivery across Canada and the United States, or pick up in Mississauga. Larger sizes and custom orders on request.</p>
 <nav class="nav" aria-label="Main">
   <a class="mark" href="index.html"><img src="img/logo-light.png" alt="Miss Fashion Boutique, home" width="518" height="120"></a>
   <div class="links">
     <a class="go" href="women.html" aria-current="page">Women</a>
-    <a class="go" href="men.html">Men's Studio</a>
+    <a class="go" href="men.html">Men's</a>
     <a class="go" href="kids.html">Kids</a>
     <a class="go" href="jewellery.html">Jewellery</a>
     <a class="go" href="index.html#visit">Visit</a>
@@ -28,7 +29,7 @@
 
 <main id="main" class="shop">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Women</nav>
-  <header class="shead"><h1>Women</h1><span lang="ur">زنانہ</span><p class="count" aria-live="polite"></p></header>
+  <header class="shead"><h1>Women</h1><p class="count" aria-live="polite"></p></header>
   <div class="chips" role="group" aria-label="Category"></div>
   <div class="sbody">
     <dialog class="facets" aria-label="Filters"></dialog>
@@ -50,42 +51,75 @@
       <tr><td>XL</td><td>43 in</td><td>43 in</td></tr>
     </tbody>
   </table>
-  <p>Abaya sizes 52 to 58 are the length from shoulder to hem, in inches.</p>
+  <p>Abaya sizes 52 to 58 are the length from shoulder to hem, in inches. Shoes come in women's sizes 5 to 10.</p>
   <p>Sample measurements. The shop will confirm its own chart, and we can take your measurements in store.</p>
 </dialog>
 
-<footer class="t-indigo">
-  <p>Miss Fashion Boutique, Unit 15, 2275 Britannia Rd W, Mississauga</p>
-  <p><a href="tel:+19058219886">905-821-9886</a></p>
-  <p><a href="https://wa.me/16477816969">WhatsApp 647-781-6969</a></p>
-  <p>&copy; 2026. Sample site by <a href="https://www.stohrx.ca/">STOHRX</a>.</p>
+<footer>
+  <div class="fcols">
+    <div class="fbrand">
+      <img src="img/logo-light.png" alt="Miss Fashion Boutique" width="518" height="120" loading="lazy">
+      <p>Pakistani clothing, shoes, accessories and jewellery for women, men and kids.</p>
+    </div>
+    <nav aria-label="Shop">
+      <h2>Shop</h2>
+      <a href="women.html">Women</a>
+      <a href="men.html">Men's</a>
+      <a href="kids.html">Kids</a>
+      <a href="jewellery.html">Jewellery</a>
+    </nav>
+    <div>
+      <h2>Visit</h2>
+      <p>Unit 15, 2275 Britannia Road West<br>Mississauga, Ontario L5M 2G6</p>
+      <p>Tuesday to Thursday, 12 pm to 8 pm<br>Friday, 2 pm to 8 pm<br>Saturday and Sunday, 12 pm to 8 pm<br>Monday, closed</p>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <a href="tel:+19058219886">905-821-9886</a>
+      <a href="https://wa.me/16477816969">WhatsApp 647-781-6969</a>
+      <p>Delivery across Canada and the United States, or pick up in store.</p>
+    </div>
+  </div>
+  <p class="fine">&copy; 2026 Miss Fashion Boutique. Sample site by <a href="https://www.stohrx.ca/">STOHRX</a>.</p>
 </footer>
-<script src="site.js?v=5"></script>
-<script src="shop.js?v=5"></script>
+<script src="site.js?v=6"></script>
+<script src="shop.js?v=7"></script>
 <script>
-const ABAYA = ['52', '54', '56', '58'], ONE = ['One size'];
+const ABAYA = ['52', '54', '56', '58'], SHOE = ['5', '6', '7', '8', '9', '10'], ONE = ['One size'], CLOTH = ['Unstitched'];
 // Sample pieces. Names, codes and prices are placeholders until the real catalogue goes in.
 shop({
-  cats: { party: 'Party', casual: 'Casual', bridal: 'Bridal' },
-  sizeOrder: ['S', 'M', 'L', 'XL', '52', '54', '56', '58', 'One size'],
+  cats: { bridal: 'Bridal', party: 'Party wear', casual: 'Casual',
+    accessories: { label: 'Accessories', subs: { clutches: 'Clutches', shoes: 'Shoes', shawls: 'Shawls' } },
+    unstitched: 'Unstitched' },
+  sizeOrder: ['S', 'M', 'L', 'XL', ...ABAYA, ...SHOE, ...ONE, ...CLOTH],
   facets: [{ key: 'sizes', label: 'Size' }, { key: 'fabric', label: 'Fabric' }, { key: 'pieces', label: 'Pieces' }, { key: 'colour', label: 'Colour' }, { key: 'band', label: 'Price' }],
   items: [
-    { k: 'bridal', code: 'MF-W-2601', name: 'Red bridal with gold handwork', img: 30167011, ask: true, isNew: true, fabric: 'Net', pieces: '3 piece', colour: 'Red', note: 'Heavy bridal with zardozi handwork and a net dupatta. Semi-bridal versions are available.' },
+    { k: 'bridal', code: 'MF-W-2601', name: 'Red bridal with gold handwork', img: 30167011, ask: true, isNew: true, fabric: 'Net', pieces: '3 piece', colour: 'Red', note: 'Heavy bridal with zardozi handwork and a net dupatta.' },
     { k: 'casual', code: 'MF-W-2602', name: 'Ivory printed lawn suit', price: 78, was: 98, img: 25184951, fabric: 'Lawn', pieces: '3 piece', colour: 'Off white', note: 'Three-piece lawn suit with a printed dupatta and straight trousers.' },
     { k: 'party', code: 'MF-W-2603', name: 'Aqua chiffon suit', price: 245, img: 29460601, isNew: true, fabric: 'Chiffon', pieces: '3 piece', colour: 'Blue', note: 'Chiffon kameez with gold thread embroidery, matching dupatta and trousers.' },
+    { k: 'accessories', s: 'clutches', code: 'MF-W-2617', name: 'Gold crystal clutch', price: 65, img: 4627902, sizes: ONE, isNew: true, material: 'Crystal mesh', colour: 'Gold', note: 'Hard-case clutch covered in gold crystal mesh, with a chain to carry it on the shoulder.' },
     { k: 'party', code: 'MF-W-2604', name: 'Crimson embroidered kameez', price: 310, img: 20593514, fabric: 'Raw silk', pieces: '3 piece', colour: 'Red', note: 'Fully embroidered front with a hand-finished neckline and a contrast organza dupatta.' },
+    { k: 'unstitched', code: 'MF-W-2624', name: 'Printed lawn, unstitched 3 piece', price: 48, img: 20531147, sizes: CLOTH, isNew: true, fabric: 'Lawn', pieces: '3 piece', colour: 'Multi', note: 'Unstitched shirt, dupatta and trouser lengths in printed lawn. We can stitch it to your measurements in the shop.' },
     { k: 'casual', code: 'MF-W-2605', name: 'Rose lawn suit', price: 72, was: 90, img: 20614162, fabric: 'Lawn', pieces: '3 piece', colour: 'Pink', note: 'Soft lawn with tonal embroidery on the front panel and a printed chiffon dupatta.' },
+    { k: 'accessories', s: 'shoes', code: 'MF-W-2619', name: 'Blush embroidered khussa', price: 45, img: 29761844, sizes: SHOE, fabric: 'Leather', colour: 'Pink', note: 'Flat khussa with tonal thread and bead embroidery across the toe.' },
     { k: 'casual', code: 'MF-W-2606', name: 'Black abaya, embroidered sleeve', price: 95, img: 35150035, sizes: ABAYA, fabric: 'Nida', pieces: '1 piece', colour: 'Black', note: 'Flowing black abaya with antique gold embroidery on the sleeves and yoke.' },
     { k: 'party', code: 'MF-W-2607', name: 'Mustard kameez, silver beadwork', price: 285, img: 'shop-mustard.webp', isNew: true, fabric: 'Chiffon', pieces: '3 piece', colour: 'Yellow', note: 'Photographed in the shop. Silver bead and cutdana work with a beaded dupatta border.' },
     { k: 'party', code: 'MF-W-2608', name: 'Plum anarkali with gold butti', price: 230, img: 30106354, fabric: 'Chiffon', pieces: '3 piece', colour: 'Purple', note: 'Floor-length anarkali with gold butti and a tissue dupatta.' },
     { k: 'bridal', code: 'MF-W-2609', name: 'Ice-blue bridal, silver handwork', img: 'shop-silver.webp', ask: true, isNew: true, fabric: 'Net', pieces: '3 piece', colour: 'Blue', note: 'Photographed in the shop. Silver handwork from neckline to hem with a matching net dupatta.' },
-    { k: 'casual', code: 'MF-W-2610', name: 'Woven paisley shawl', price: 68, img: 30232364, sizes: ONE, fabric: 'Pashmina', pieces: '1 piece', colour: 'Multi', note: 'Soft woven shawl with a paisley border, generous enough to drape twice.' },
+    { k: 'accessories', s: 'shawls', code: 'MF-W-2610', name: 'Woven paisley shawl', price: 68, img: 30232364, sizes: ONE, fabric: 'Pashmina', colour: 'Multi', note: 'Soft woven shawl with a paisley border, generous enough to drape twice.' },
+    { k: 'unstitched', code: 'MF-W-2625', name: 'Block-print cotton, unstitched 2 piece', price: 38, img: 29475576, sizes: CLOTH, fabric: 'Cotton', pieces: '2 piece', colour: 'Multi', note: 'Unstitched shirt and trouser lengths in block-printed cotton.' },
     { k: 'casual', code: 'MF-W-2611', name: 'Teal embroidered lawn suit', price: 84, img: 31874445, isNew: true, fabric: 'Lawn', pieces: '3 piece', colour: 'Green', note: 'Embroidered lawn with a printed dupatta. A good weight for spring and summer.' },
+    { k: 'accessories', s: 'shoes', code: 'MF-W-2620', name: 'Coral bridal khussa', price: 58, img: 6387629, sizes: SHOE, isNew: true, fabric: 'Leather', colour: 'Orange', note: 'Coral khussa with gold tilla and bead work, made to go with mehndi and bridal colours.' },
     { k: 'bridal', code: 'MF-W-2612', name: 'Emerald net, tilla border', img: 'shop-emerald.webp', ask: true, fabric: 'Net', pieces: '3 piece', colour: 'Green', note: 'Photographed in the shop. Emerald net with a gold and pink tilla border, for the nikah or walima.' },
     { k: 'party', code: 'MF-W-2613', name: 'Mehndi-yellow organza dress', price: 265, img: 'shop-haldi.webp', fabric: 'Organza', pieces: '3 piece', colour: 'Yellow', note: 'Photographed in the shop. Organza with pearl, sequin and gold thread work, made for the mehndi.' },
+    { k: 'accessories', s: 'clutches', code: 'MF-W-2618', name: 'Black beaded clutch', price: 48, img: 6153891, sizes: ONE, material: 'Beadwork', colour: 'Black', note: 'Soft black clutch with a beaded floral front and a clasp frame.' },
     { k: 'casual', code: 'MF-W-2614', name: 'Chiffon hijab, haldi', price: 18, img: 2689682, sizes: ONE, fabric: 'Chiffon', pieces: '1 piece', colour: 'Yellow', note: 'Lightweight chiffon hijab. Comes in more than twenty colours in the shop.' },
+    { k: 'accessories', s: 'shawls', code: 'MF-W-2622', name: 'Ivory wool shawl', price: 62, img: 34285641, sizes: ONE, fabric: 'Wool', colour: 'Off white', note: 'Plain ivory shawl in a soft wool, wide enough to cover the head and shoulders.' },
     { k: 'bridal', code: 'MF-W-2615', name: 'Gold net bridal', img: 'shop-goldnet.webp', ask: true, fabric: 'Net', pieces: '3 piece', colour: 'Gold', note: 'Photographed in the shop. Champagne net worked all over in gold, pearls and crystal.' },
+    { k: 'accessories', s: 'shoes', code: 'MF-W-2621', name: 'Gold heels with butterfly detail', price: 72, img: 39017207, sizes: SHOE, fabric: 'Faux leather', colour: 'Gold', note: 'Open-toe gold heels with a beaded butterfly on the strap.' },
+    { k: 'unstitched', code: 'MF-W-2626', name: 'Plain cotton, by the suit length', price: 32, img: 9824794, sizes: CLOTH, fabric: 'Cotton', colour: 'Multi', note: 'Plain cotton in more than a dozen colours, cut to a suit length. Tell us the colour when you order.' },
     { k: 'casual', code: 'MF-W-2616', name: 'Charcoal open abaya', price: 88, was: 110, img: 32208656, sizes: ABAYA, fabric: 'Nida', pieces: '1 piece', colour: 'Grey', note: 'Open-front abaya with wide chiffon sleeves and corded detail.' },
+    { k: 'accessories', s: 'shawls', code: 'MF-W-2623', name: 'Brown paisley shawl', price: 58, img: 33595151, sizes: ONE, fabric: 'Pashmina', colour: 'Brown', note: 'Warm brown shawl with an all-over paisley weave.' },
   ],
 });
 </script>

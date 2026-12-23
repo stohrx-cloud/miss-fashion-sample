@@ -1,7 +1,8 @@
-// Collection page: category chips, facet filters with counts, sort, product grid with quick add.
+// Collection page: category tabs (some with a second row of types), facet filters with counts, sort, product grid with quick add.
 // A page calls shop({ items, cats, facets, sorts, ask }) after site.js.
+// cats is { key: 'Label' } or { key: { label: 'Label', subs: { key: 'Label' } } }. An item sits in a category with k, and in one of its types with s.
 const SWATCH = { Black: '#151515', White: '#f4f1ea', 'Off white': '#e9e0cc', Red: '#b3192e', Maroon: '#6b1426', Pink: '#e48aa8',
-  Purple: '#6d2a7a', Blue: '#4d86b8', Green: '#1f6b4a', Yellow: '#e0b12a', Gold: '#c9a24a', Brown: '#7a4a2a', Grey: '#8a8a8a',
+  Purple: '#6d2a7a', Blue: '#4d86b8', Green: '#1f6b4a', Yellow: '#e0b12a', Orange: '#e07b2a', Gold: '#c9a24a', Brown: '#7a4a2a', Grey: '#8a8a8a',
   Multi: 'conic-gradient(#b3192e,#e0b12a,#1f6b4a,#4d86b8,#b3192e)', Silver: '#c7c9cc', 'Rose gold': '#d4a08c' };
 const PRICE_BANDS = ['Under $100', '$100 to $250', 'Over $250', 'On request'];
 const band = p => p.ask ? 'On request' : p.price < 100 ? 'Under $100' : p.price <= 250 ? '$100 to $250' : 'Over $250';
@@ -10,11 +11,14 @@ try { wish = new Set(JSON.parse(localStorage.getItem('mf-wish')) || []); } catch
 
 function shop({ items, cats, facets, sizes = ['S', 'M', 'L', 'XL'], sizeOrder, unit = 'pieces',
   sorts = items.some(p => !p.ask) ? ['Featured', 'New in', 'Price, low to high', 'Price, high to low'] : ['Featured', 'New in'] }) {
-  items.forEach((p, i) => { p.i = i; p.cat = cats[p.k]; p.band = band(p); if (!p.sizes && !p.ask) p.sizes = sizes; });
-  const state = { cat: 'all', sort: sorts[0], f: Object.fromEntries(facets.map(f => [f.key, new Set()])) };
+  const label = k => cats[k].label || cats[k], subsOf = k => (cats[k] && cats[k].subs) || null;
+  items.forEach((p, i) => { p.i = i; p.cat = label(p.k) + (p.s ? ', ' + subsOf(p.k)[p.s] : ''); p.band = band(p); if (!p.sizes && !p.ask) p.sizes = sizes; });
+  const state = { cat: 'all', sub: 'all', sort: sorts[0], f: Object.fromEntries(facets.map(f => [f.key, new Set()])) };
   const grid = $('.grid'), aside = $('.facets'), chips = $('.chips');
+  chips.insertAdjacentHTML('afterend', '<div class="subs" role="group" aria-label="Type" hidden></div>');
+  const subs = $('.subs');
   const values = (p, key) => [].concat(p[key] || []);
-  const match = (p, skip) => (state.cat === 'all' || p.k === state.cat) &&
+  const match = (p, skip) => (state.cat === 'all' || p.k === state.cat) && (state.sub === 'all' || p.s === state.sub) &&
     facets.every(f => f.key === skip || !state.f[f.key].size || values(p, f.key).some(v => state.f[f.key].has(v)));
 
   // Options for each facet, in a stable order
@@ -31,10 +35,17 @@ function shop({ items, cats, facets, sizes = ['S', 'M', 'L', 'XL'], sizeOrder, u
 
   function draw() {
     // chips with counts
-    chips.innerHTML = [['all', 'All'], ...Object.entries(cats)].map(([k, v]) => {
+    chips.innerHTML = [['all', 'All'], ...Object.keys(cats).map(k => [k, label(k)])].map(([k, v]) => {
       const n = items.filter(p => k === 'all' || p.k === k).length;
       return `<button data-k="${k}" aria-pressed="${state.cat === k}">${v} <span>${n}</span></button>`;
     }).join('');
+    // second row: the types inside the chosen category, when it has any
+    const types = subsOf(state.cat);
+    subs.hidden = !types;
+    subs.innerHTML = types ? [['all', 'All ' + label(state.cat).toLowerCase()], ...Object.entries(types)].map(([k, v]) => {
+      const n = items.filter(p => p.k === state.cat && (k === 'all' || p.s === k)).length;
+      return `<button data-s="${k}" aria-pressed="${state.sub === k}">${v} <span>${n}</span></button>`;
+    }).join('') : '';
     // facet counts
     aside.querySelectorAll('input').forEach(inp => {
       const n = items.filter(p => match(p, inp.dataset.f) && values(p, inp.dataset.f).includes(inp.value)).length;
@@ -67,7 +78,6 @@ function shop({ items, cats, facets, sizes = ['S', 'M', 'L', 'XL'], sizeOrder, u
     <div class="qa">${quick}</div>
   </div>
   <h3>${esc(p.name)}</h3>
-  <p class="code">${p.code}</p>
   <p class="sub">${esc([p.pieces, p.fabric].filter(Boolean).join(', '))}</p>
   <p class="pr">${priceHTML(p)}</p>
 </article>`;
@@ -75,7 +85,11 @@ function shop({ items, cats, facets, sizes = ['S', 'M', 'L', 'XL'], sizeOrder, u
 
   chips.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    state.cat = b.dataset.k; history.replaceState(null, '', b.dataset.k === 'all' ? location.pathname : '#' + b.dataset.k); draw();
+    state.cat = b.dataset.k; state.sub = 'all'; history.replaceState(null, '', b.dataset.k === 'all' ? location.pathname + location.search : '#' + b.dataset.k); draw();
+  });
+  subs.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.sub = b.dataset.s; history.replaceState(null, '', '#' + state.cat + (state.sub === 'all' ? '' : '/' + state.sub)); draw();
   });
   aside.addEventListener('change', e => {
     const s = state.f[e.target.dataset.f]; e.target.checked ? s.add(e.target.value) : s.delete(e.target.value); draw();
@@ -99,7 +113,8 @@ function shop({ items, cats, facets, sizes = ['S', 'M', 'L', 'XL'], sizeOrder, u
     else if (b.classList.contains('ask')) askWhatsApp(p);
     else if (b.dataset.size) addToBag(p, b.dataset.size);
   });
-  const h = location.hash.slice(1);
-  if (cats[h]) state.cat = h;
+  // #accessories opens a category, #accessories/shoes one of its types
+  const [h, hs] = location.hash.slice(1).split('/');
+  if (cats[h]) { state.cat = h; if (subsOf(h) && subsOf(h)[hs]) state.sub = hs; }
   draw();
 }
