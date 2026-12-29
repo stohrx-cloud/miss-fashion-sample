@@ -138,7 +138,6 @@ document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main">Ski
   <a class="mark" href="index.html"${here === 'index.html' ? ' aria-current="page"' : ''}><img src="img/logo-light.png" alt="Miss Fashion Boutique, home" width="518" height="120"></a>
   <nav class="links" aria-label="Main">${STATIC_DEPTS.map(([k, n]) =>
     `<div class="dd" data-dept="${k}"><a class="go" href="${DEPT_PAGES[k]}"${here === DEPT_PAGES[k] ? ' aria-current="page"' : ''}>${n}</a></div>`).join('')}</nav>
-  <a class="nvisit" href="index.html#visit"><i aria-hidden="true"></i><span class="open-now">Visit the shop</span></a>
   <button type="button" class="bagbtn" aria-label="Bag, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="n">0</span></button>
   <button type="button" class="menubtn" aria-expanded="false" aria-controls="sheet"><span></span><span></span><b class="vh">Menu</b></button>
 </header>
@@ -269,8 +268,6 @@ function hoursStatus(day, hour) {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
   const get = t => parts.find(p => p.type === t).value;
   const s = hoursStatus(DAYS.indexOf(get('weekday')), +get('hour'));
-  $('.nav .nvisit').classList.toggle('is-open', s.open);
-  $('.nav .open-now').textContent = s.text;
   document.querySelectorAll('.status').forEach(el => { el.textContent = s.text; el.classList.toggle('is-open', s.open); });
 }
 // Self-check: open any page with #selftest and look at the console.

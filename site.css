@@ -1,38 +1,19 @@
 /* Sizes are rem/vw so the page keeps its proportions at any browser zoom.
-   A theme is four grounds and what sits on them:
-     --bg     the page            --tint   a deeper step of the page, for alternate sections
-     --paper  dialogs and the Visit section (same light or dark side as the page)
-     --deep   the contrast band: the custom-orders section, the tile inside each product grid, the "New in" tags
-     --pop    the theme's loudest colour, for the top of each collection page (same as --deep unless a theme says otherwise)
+   The colours, four grounds and what sits on them:
+     --bg     the page, a faded pink          --tint   a pastel step deeper, for alternate sections
+     --paper  dialogs, the bag and the Visit section
+     --deep   the pastel band: made to measure, the tile in each product grid, the "New in" tags, the top of each collection page
+     --accent one pink dark enough to read: prices, links, the chosen tab
    The footer is always black, and the logo always sits in a black box, so its white and pink stand out. */
 :root{
-  --pink:#fc1c8c;   /* the pink in the shop's logo */
-  --line:rgba(0,0,0,.16); --on-accent:#fff; --deep-line:rgba(255,255,255,.26);
-  --btn:#000; --btn-ink:#fff; --btn-hover:var(--accent); --btn-hover-ink:var(--on-accent);
+  --bg:#fdf1f3; --tint:#f9e1e7; --paper:#fffaf8; --ink:#2a2420; --line:rgba(42,36,32,.13);
+  --accent:#b04a6a; --on-accent:#fff;
+  --deep:#f4c9d4; --deep-ink:#2a2420; --deep-accent:#2a2420; --deep-line:rgba(42,36,32,.16);
+  --btn:#2a2420; --btn-ink:#fff; --btn-hover:var(--accent); --btn-hover-ink:var(--on-accent);
   --pop:var(--deep); --pop-ink:var(--deep-ink); --pop-accent:var(--deep-accent); --pop-line:var(--deep-line);
   --serif:"Marcellus","Times New Roman",serif;
   --sans:"Jost",system-ui,sans-serif;
 }
-/* Themes. Blush is the default; scheme.js (temporary) swaps the others in.
-   The first five are one colour each, with a rich band of their own.
-   The last five are built from the logo: black, white and its pink. */
-/* Blush is My Back Shed's pinks: its blush page, deeper blush band, linen, rose and warm ink */
-:root,[data-scheme=blush]{--bg:#f7e2e0;--tint:#e9b9ba;--paper:#faf6f0;--ink:#2a2420;--accent:#9e3d48;--line:rgba(42,36,32,.14);--deep:#9e3d48;--deep-ink:#fff;--deep-accent:#f7e2e0;--btn:#2a2420}
-[data-scheme=lilac]{--bg:#eae2f8;--tint:#d6c7f0;--paper:#fbf3e6;--ink:#1d1230;--accent:#6a2fa0;--deep:#33165a;--deep-ink:#f3ecff;--deep-accent:#ffbfe0}
-[data-scheme=mint]{--bg:#dff2e6;--tint:#c3e6d1;--paper:#fdf5e4;--ink:#0f2219;--accent:#126446;--deep:#0e3b2c;--deep-ink:#eaf7ef;--deep-accent:#f8c9a0}
-[data-scheme=peach]{--bg:#fde3d0;--tint:#f8c9ab;--paper:#fff7ea;--ink:#2a160b;--accent:#9c3a14;--deep:#17453f;--deep-ink:#eaf6f2;--deep-accent:#ffc7a3}
-[data-scheme=sky]{--bg:#dcebfa;--tint:#bfd9f3;--paper:#fdf5e6;--ink:#0d1b2a;--accent:#1b5690;--deep:#0f2a4c;--deep-ink:#e8f1fb;--deep-accent:#ffd27a}
-[data-scheme=noir]{--bg:#000;--tint:#141414;--paper:#1c1c1c;--ink:#fff;--accent:var(--pink);--on-accent:#000;--line:rgba(255,255,255,.2);
-  --deep:var(--pink);--deep-ink:#000;--deep-accent:#000;--deep-line:rgba(0,0,0,.3);--btn:var(--pink);--btn-ink:#000;--btn-hover:#fff;--btn-hover-ink:#000}
-[data-scheme=classic]{--bg:#fff;--tint:#ffe4ef;--paper:#f4f4f4;--ink:#000;--accent:#c80066;--deep:#000;--deep-ink:#fff;--deep-accent:var(--pink);
-  --pop:var(--pink);--pop-ink:#000;--pop-accent:#000;--pop-line:rgba(0,0,0,.3)}
-[data-scheme=fuchsia]{--bg:#b80f5f;--tint:#9c0a4f;--paper:#7d0840;--ink:#fff;--accent:#ffd1e6;--on-accent:#7d0840;--line:rgba(255,255,255,.28);
-  --deep:#000;--deep-ink:#fff;--deep-accent:#ff5aa8;--btn:#fff;--btn-ink:#000;--btn-hover:#000;--btn-hover-ink:#fff;
-  --pop:#ffd1e6;--pop-ink:#4a0526;--pop-accent:#b80f5f;--pop-line:rgba(0,0,0,.22)}
-[data-scheme=champagne]{--bg:#efe2d3;--tint:#e2ceb8;--paper:#faf5ee;--ink:#17100c;--accent:#a80055;--deep:#000;--deep-ink:#fff;--deep-accent:var(--pink);
-  --pop:#a80055;--pop-ink:#fff;--pop-accent:#f6dcbd;--pop-line:rgba(255,255,255,.3)}
-[data-scheme=plum]{--bg:#24102a;--tint:#32173a;--paper:#3c1d46;--ink:#fbeef6;--accent:#ff7dbb;--on-accent:#24102a;--line:rgba(255,255,255,.2);
-  --deep:#f7d6e8;--deep-ink:#24102a;--deep-accent:#9c0f58;--deep-line:rgba(0,0,0,.25);--btn:#ff7dbb;--btn-ink:#24102a;--btn-hover:#fff;--btn-hover-ink:#24102a}
 .tint{--bg:var(--tint)}
 .paper{--bg:var(--paper)}
 .deep{--bg:var(--deep);--ink:var(--deep-ink);--accent:var(--deep-accent);--on-accent:var(--deep);--line:var(--deep-line);
@@ -46,7 +27,7 @@ footer,.mark{--bg:#000;--ink:#fff;--accent:#fff;--line:rgba(255,255,255,.24)}
 html{font-size:max(15px,1.11vw);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html.locked{overflow:hidden}
 a,button,label,summary{-webkit-tap-highlight-color:transparent}
-/* Scrollbars in the scheme's colours: an accent thumb on the page's own ground. Only where there is a mouse; phones keep their own. */
+/* Scrollbars in the site's colours: an accent thumb on the page's own ground. Only where there is a mouse; phones keep their own. */
 @media (hover:hover) and (pointer:fine){
   *{scrollbar-color:var(--accent) var(--bg);scrollbar-width:thin}
   ::-webkit-scrollbar{width:10px;height:8px}
@@ -68,17 +49,14 @@ p{text-wrap:pretty}
 
 /* Menu bar. On the page's own colour, the shop's logo always in its black box.
    It slides up out of the way while scrolling down and returns on the way back up. */
-.nav{--nav-accent:var(--accent);--nav-on-accent:var(--on-accent);position:sticky;top:0;z-index:40;display:grid;grid-template-columns:auto 1fr auto auto;align-items:stretch;gap:0 1.8rem;
+.nav{--nav-accent:var(--accent);--nav-on-accent:var(--on-accent);position:sticky;top:0;z-index:40;display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;gap:0 1.8rem;
   padding-right:4vw;height:4.4rem;background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);
   backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
-  border-bottom:1px solid transparent;transition:transform .45s var(--ease),border-color .3s,background .3s}
-.nav.solid{border-color:var(--line)}
+  transition:transform .45s var(--ease),box-shadow .3s,background .3s}
+.nav.solid{box-shadow:0 1px 0 var(--line)}
 .nav.away{transform:translateY(-100%)}
 .nav .mark{display:flex;align-items:center;background:#000;padding:0 1.5rem 0 4vw;line-height:0;position:relative;overflow:hidden}
 .nav .mark img{height:2.2rem;width:auto;transition:transform .5s var(--ease)}
-/* a pink line wipes along the foot of the box on hover */
-.nav .mark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--nav-accent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
-.nav .mark:hover::after,.nav .mark[aria-current]::after{transform:none}
 .nav .mark:hover img{transform:scale(1.03)}
 .links{display:flex;justify-content:center;align-items:stretch;gap:.4rem}
 .dd{display:flex;align-items:stretch}
@@ -104,11 +82,6 @@ p{text-wrap:pretty}
 .mt img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
 .mt:hover img{transform:scale(1.07)}
 .mt:hover{color:var(--accent)}
-.nav .nvisit{display:flex;align-items:center;gap:.55rem;font-size:.92rem;text-decoration:none;white-space:nowrap}
-.nav .nvisit i{width:.5rem;height:.5rem;border-radius:50%;background:currentColor;opacity:.4}
-.nav .nvisit.is-open i{background:#1f9d55;opacity:1;animation:pulse 2.4s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,157,85,.5)}70%,100%{box-shadow:0 0 0 .45rem rgba(31,157,85,0)}}
-.nav .nvisit:hover span{text-decoration:underline;text-underline-offset:.25em}
 .bagbtn{position:relative;align-self:center;display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:50%;transition:background .25s,color .25s}
 .bagbtn:hover{background:var(--ink);color:var(--bg)}
 .bagbtn svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:1.5}
@@ -225,7 +198,7 @@ p{text-wrap:pretty}
 .wish:hover{transform:scale(1.1)}
 .wish:active{transform:scale(.9)}
 .wish svg{width:1.1rem;height:1.1rem;fill:none;stroke:#111;stroke-width:1.8;transition:fill .2s,stroke .2s}
-.wish[aria-pressed=true] svg{fill:#c4475a;stroke:#c4475a}
+.wish[aria-pressed=true] svg{fill:var(--accent);stroke:var(--accent)}
 .qa{position:absolute;left:.5rem;right:.5rem;bottom:.5rem;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);color:#111;padding:.45rem;transform:translateY(calc(100% + .6rem));transition:transform .45s var(--ease)}
 .pc:hover .qa,.pc:focus-within .qa{transform:none}
 .qa div{display:flex;flex-wrap:wrap;gap:.3rem}
@@ -355,15 +328,13 @@ footer .fine a{text-decoration:none}
   .chips::-webkit-scrollbar{display:none}
   .nav{gap:0 1.1rem}
   .nav a.go{padding:0 .7rem}
-  .nav .nvisit span{display:none}
-}
+  }
 @media (max-width:820px){
   /* Menu bar: the logo box, the bag and a menu button. The departments open in a sheet below the bar. */
   .nav{grid-template-columns:auto 1fr auto auto;height:3.7rem;padding-right:2vw;gap:0 .2rem}
   .nav .mark{padding:0 1rem 0 4vw}
   .nav .mark img{height:1.8rem}
-  .links,.nav .nvisit{display:none}
-  .nav .bagbtn{grid-column:3}
+  .links,  .nav .bagbtn{grid-column:3}
   .menubtn{grid-column:4;display:grid;align-content:center;justify-items:center;gap:.4rem;width:2.8rem;align-self:center;height:2.8rem}
   .menubtn span{display:block;width:1.35rem;height:1.5px;background:currentColor;transition:transform .35s var(--ease)}
   .nav.menu-open .menubtn span:first-child{transform:translateY(.24rem) rotate(45deg)}
