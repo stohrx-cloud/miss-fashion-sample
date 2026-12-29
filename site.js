@@ -151,7 +151,7 @@ document.body.insertAdjacentHTML('beforeend', `<footer>
     <div><h2>Contact</h2><a href="tel:+19058219886">905-821-9886</a><a href="${waLink()}" target="_blank" rel="noopener">WhatsApp 647-781-6969</a>
       <p>Delivery across Canada and the US, or pick up in store.</p></div>
   </div>
-  <p class="fine"><span>&copy; ${new Date().getFullYear()} Miss Fashion Boutique</span><a href="https://www.stohrx.ca/">Site by STOHRX</a></p>
+  <p class="fine"><span>&copy; ${new Date().getFullYear()} Miss Fashion Boutique</span><span class="legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://www.stohrx.ca/">Site by STOHRX</a></span></p>
 </footer>
 <aside class="bag" id="bag" aria-labelledby="bag-h" hidden>
   <div class="bag-in">
