@@ -8,100 +8,32 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='24' font-family='serif' font-size='21' text-anchor='middle' fill='%23ff2d8f'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://acbxdyvzyleinvbuqzdh.supabase.co" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=10">
+<link rel="stylesheet" href="site.css?v=11">
 <script src="scheme.js?v=2"></script><!-- temporary: colour scheme switcher -->
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<nav class="nav" aria-label="Main">
-  <a class="mark" href="index.html"><img src="img/logo-light.png" alt="Miss Fashion Boutique, home" width="518" height="120"></a>
-  <div class="links">
-    <a class="go" href="women.html">Women</a>
-    <a class="go" href="men.html">Men's</a>
-    <a class="go" href="kids.html">Kids</a>
-    <a class="go" href="jewellery.html" aria-current="page">Jewellery</a>
-    <a class="go" href="index.html#visit">Visit</a>
-  </div>
-  <button class="bagbtn">Bag (0)</button>
-</nav>
-
-<main id="main" class="shop">
+<main id="main" class="shop" data-dept="jewellery">
   <header class="band pop">
     <div>
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Jewellery</nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span>Jewellery</nav>
       <h1>Jewellery</h1>
-      <p class="lede">Bangles, necklaces, rings, earrings and bridal sets. Jewellery is sold in the shop: browse here, then message us to see a piece or put it aside.</p>
     </div>
     <div class="chips" role="group" aria-label="Category"></div>
   </header>
   <div class="sbody">
+    <div class="subs" role="group" aria-label="Type" hidden></div>
+    <div class="tools"><button type="button" class="fbtn">Filter <span></span></button><p class="count" aria-live="polite"></p><label><span>Sort</span> <select id="sort" aria-label="Sort by"></select></label></div>
+    <div class="grid"></div>
     <dialog class="facets" aria-label="Filters"></dialog>
-    <section aria-label="Products">
-      <div class="tools"><button type="button" class="fbtn">Filter <span></span></button><p class="count" aria-live="polite"></p><label><span>Sort by</span> <select id="sort" aria-label="Sort by"></select></label></div>
-      <div class="grid"></div>
-    </section>
   </div>
 </main>
-
-<footer>
-  <div class="fcols">
-    <div class="fbrand">
-      <img src="img/logo-light.png" alt="Miss Fashion Boutique" width="518" height="120" loading="lazy">
-      <p>Pakistani clothing, shoes, accessories and jewellery for women, men and kids.</p>
-    </div>
-    <nav aria-label="Shop">
-      <h2>Shop</h2>
-      <a href="women.html">Women</a>
-      <a href="men.html">Men's</a>
-      <a href="kids.html">Kids</a>
-      <a href="jewellery.html">Jewellery</a>
-    </nav>
-    <div>
-      <h2>Visit</h2>
-      <p>Unit 15, 2275 Britannia Road West<br>Mississauga, Ontario L5M 2G6</p>
-      <p>Tuesday to Thursday, 12 pm to 8 pm<br>Friday, 2 pm to 8 pm<br>Saturday and Sunday, 12 pm to 8 pm<br>Monday, closed</p>
-    </div>
-    <div>
-      <h2>Contact</h2>
-      <a href="tel:+19058219886">905-821-9886</a>
-      <a href="https://wa.me/16477816969">WhatsApp 647-781-6969</a>
-      <p>Delivery across Canada and the United States, or pick up in store.</p>
-    </div>
-  </div>
-  <p class="fine">&copy; 2026 Miss Fashion Boutique. Sample site by <a href="https://www.stohrx.ca/">STOHRX</a>.</p>
-</footer>
-<script src="site.js?v=6"></script>
-<script src="shop.js?v=8"></script>
-<script>
-// Jewellery is sold in the shop only, so every piece is an enquiry.
-const SHOP = { ask: true, askTag: 'In store', askPrice: 'Sold in the shop', askCta: 'Ask about this piece', askNote: 'Jewellery is sold in the shop. Message us and we will send more photos and a price, or put the piece aside for you.' };
-shop({
-  unit: 'pieces',
-  promo: { title: 'See it in the shop', text: 'Jewellery is sold in store. Message us and we will put a piece aside for you.', img: 'shop-bangles.webp' },
-  cats: { bangles: 'Bangles and bracelets', 'bridal-sets': 'Bridal sets', necklaces: 'Necklaces', rings: 'Rings', earrings: 'Earrings' },
-  facets: [{ key: 'material', label: 'Finish' }, { key: 'colour', label: 'Stone colour' }],
-  items: [
-    { k: 'bridal-sets', code: 'MF-J-2601', name: 'Layered rani haar set', img: 28347073, isNew: true, material: 'Gold-tone', colour: 'Gold', note: 'Layered gold-tone rani haar with matching jhumka.' },
-    { k: 'bangles', code: 'MF-J-2602', name: 'Choriyan, mixed dozen', img: 'shop-bangles.webp', material: 'Glass', colour: 'Multi', note: 'Photographed on our counter. Glass, gold and enamel bangles in every colour, sold by the dozen.' },
-    { k: 'necklaces', code: 'MF-J-2603', name: 'Ruby and pearl choker', img: 36650259, material: 'Gold-tone', colour: 'Red', note: 'Ruby-red stones and pearls set in a gold-tone choker.' },
-    { k: 'earrings', code: 'MF-J-2604', name: 'Gold jhumka', img: 37601638, material: 'Gold-tone', colour: 'Gold', note: 'Classic bell jhumka in antique gold-tone.' },
-    { k: 'bridal-sets', code: 'MF-J-2605', name: 'Kundan set with emerald drops', img: 33154729, isNew: true, material: 'Kundan', colour: 'Green', note: 'Kundan necklace, earrings and tikka with emerald glass drops.' },
-    { k: 'rings', code: 'MF-J-2606', name: 'Gold flower ring', img: 15460658, material: 'Gold-tone', colour: 'Gold', note: 'Large gold-tone flower ring with a stone centre.' },
-    { k: 'bangles', code: 'MF-J-2607', name: 'Engraved gold kangan, pair', img: 20493839, material: 'Gold-tone', colour: 'Green', note: 'Wide gold-tone kangan with engraved bands and green stones.' },
-    { k: 'necklaces', code: 'MF-J-2608', name: 'Antique gold pendant necklace', img: 20768279, material: 'Gold-tone', colour: 'White', note: 'Long antique-finish chain with a round pendant and pearl drops.' },
-    { k: 'earrings', code: 'MF-J-2609', name: 'Silver jhumka', img: 36841599, material: 'Silver-tone', colour: 'Silver', note: 'Oxidised silver-tone jhumka with small bead drops.' },
-    { k: 'bridal-sets', code: 'MF-J-2610', name: 'Kundan choker with jade beads', img: 13595451, material: 'Kundan', colour: 'Green', note: 'Large kundan choker finished with jade-green beads.' },
-    { k: 'bangles', code: 'MF-J-2611', name: 'Green and gold glass set', img: 39335345, isNew: true, material: 'Glass', colour: 'Green', note: 'Green glass bangles with gold spacers, matched for mehndi.' },
-    { k: 'rings', code: 'MF-J-2612', name: 'Crystal cluster ring', img: 10799227, material: 'Silver-tone', colour: 'White', note: 'Silver-tone ring set with clustered crystals.' },
-    { k: 'necklaces', code: 'MF-J-2613', name: 'Rose-gold long haar', img: 32077584, material: 'Rose gold-tone', colour: 'Rose gold', note: 'Long rose-gold-tone haar with matching earrings.' },
-    { k: 'bridal-sets', code: 'MF-J-2614', name: 'Gold choker and tikka', img: 7123306, material: 'Gold-tone', colour: 'Gold', note: 'Wide gold-tone choker with a matching tikka and earrings.' },
-    { k: 'earrings', code: 'MF-J-2615', name: 'Rose-gold chandbali', img: 2733490, material: 'Rose gold-tone', colour: 'White', note: 'Crescent chandbali with layered pearl strings.' },
-    { k: 'bangles', code: 'MF-J-2616', name: 'Plain gold bangle, pair', img: 38765152, material: 'Gold-tone', colour: 'Gold', note: 'Smooth gold-tone bangles to wear alone or with a stack.' },
-    { k: 'necklaces', code: 'MF-J-2617', name: 'Kundan choker on green thread', img: 13595690, material: 'Kundan', colour: 'Green', note: 'Kundan choker on an adjustable green silk cord.' },
-    { k: 'rings', code: 'MF-J-2618', name: 'Gold band', img: 39335405, material: 'Gold-tone', colour: 'Gold', note: 'Simple gold-tone band, nice stacked in twos.' },
-  ].map(p => ({ ...SHOP, ...p })),
-});
-</script>
+<template id="promo"><aside class="promo deep">
+  <div><h2>Sold in the shop</h2><p>Message us to see more photos of a piece, or have it put aside for you.</p><a class="btn" href="https://wa.me/16477816969" target="_blank" rel="noopener">Message us on WhatsApp</a></div>
+  <img src="img/shop-bangles.webp" alt="" loading="lazy" width="440" height="587">
+</aside></template>
+<script src="site.js?v=7"></script>
+<script src="shop.js?v=9"></script>
 </body>
 </html>

@@ -1,134 +1,291 @@
-// Shared by every page: photo URLs, the bag, the quick-view dialog, shop hours.
-const $ = (s, r = document) => r.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const money = n => '$' + n.toLocaleString('en-CA');
+// Shared by every page: the catalogue (from the STOHRX dashboard), the menu bar, the bag, the footer, shop hours.
+// Products and categories are edited in the dashboard (tenant 'miss-fashion') and read here from Supabase:
+//   top-level categories = departments (Women, Men's, Kids, Jewellery), their subcategories = the shop's categories,
+//   a product's tags = its type inside a category (Clutches, Shoes...). Every product gets product.html?id=<its id>.
+const SB_URL = 'https://acbxdyvzyleinvbuqzdh.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFjYnhkeXZ6eWxlaW52YnVxemRoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU5NTIyMzMsImV4cCI6MjEwMTUyODIzM30.kD0MxuxqgSFhw1Lp69_iNJR8Rmm9k36wma2yf7BuFo4';
+const TENANT = 'ef5826b1-3a43-4eb7-93bd-46187cf34f98';
 const WHATSAPP = '16477816969';
-// A number is a Pexels photo id, a string is one of the shop's own photos in img/.
-const photo = (img, w, h) => typeof img === 'string' ? 'img/' + img
-  : `https://images.pexels.com/photos/${img}/pexels-photo-${img}.jpeg?auto=compress&cs=tinysrgb&w=${w}&h=${h}&fit=crop`;
-const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+// Each department's own page. A department added in the dashboard shows in the menu once it has a page here.
+const DEPT_PAGES = { women: 'women.html', mens: 'men.html', kids: 'kids.html', jewellery: 'jewellery.html' };
 
-document.body.insertAdjacentHTML('beforeend', `
-<dialog id="pd" aria-labelledby="pd-name">
-  <img alt="">
-  <form class="info" method="dialog">
-    <button class="x" value="x" aria-label="Close">&times;</button>
-    <p class="cat"></p>
-    <h2 id="pd-name"></h2>
-    <p class="price"></p>
-    <dl class="meta"></dl>
-    <p class="note"></p>
-    <fieldset><legend>Size <button type="button" class="sg-link" hidden>Size guide</button></legend><div class="opts"></div></fieldset>
-    <button class="btn" value="add"></button>
-    <small></small>
-    <details><summary>Pickup and delivery</summary><p>Pick up from the shop in Mississauga, or have it delivered anywhere in Canada or the United States. Bridal and custom pieces are fitted in the shop.</p></details>
-  </form>
-</dialog>
-<dialog id="bag" aria-labelledby="bag-h">
-  <button class="x" aria-label="Close bag">&times;</button>
-  <h2 id="bag-h">Your bag</h2>
-  <ul></ul>
-  <div class="foot">
-    <p class="sum"><span>Subtotal</span><span></span></p>
-    <button class="btn" disabled>Checkout</button>
-    <small>Checkout is switched off in this sample. Prices and pieces shown are placeholders.</small>
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => '$' + (+n).toLocaleString('en-CA', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const slug = s => String(s).toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const sentence = s => s ? s[0].toUpperCase() + s.slice(1).toLowerCase() : s;   // the dashboard title-cases names
+const waLink = text => `https://wa.me/${WHATSAPP}` + (text ? `?text=${encodeURIComponent(text)}` : '');
+// Pexels photos come at any size; other photos (the dashboard's uploads, the shop's own) as they are.
+const img = (url, w) => /images\.pexels\.com/.test(url || '')
+  ? url.replace(/([?&])w=\d+/, `$1w=${w}`).replace(/([?&])h=\d+/, `$1h=${Math.round(w * 4 / 3)}`) : (url || '');
+const NEW_DAYS = 45;   // a piece is "New in" for this long after it is added
+
+/* ---- Catalogue ---- */
+const sb = path => fetch(`${SB_URL}/rest/v1/${path}`, { headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY } })
+  .then(r => r.ok ? r.json() : Promise.reject(new Error('Supabase ' + r.status)));
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(new Date());   // YYYY-MM-DD
+
+// What a piece sells for now: its own sale (attributes.sale = { percent | price, ends_on }) through the end date.
+// ponytail: product sales only; category and shop-wide sales (dashboard Shop sales) need src/lib/sale.ts's rule here too.
+function priced(price, sale) {
+  if (price == null) return { price: null, was: null };
+  const live = sale && (!sale.ends_on || today() <= sale.ends_on);
+  const off = live ? Math.min(...[sale.price, sale.percent != null ? price * (1 - sale.percent / 100) : null]
+    .filter(v => v != null && v < price)) : Infinity;
+  return off < price ? { price: Math.round(off * 100) / 100, was: price } : { price, was: null };
+}
+
+function shape(cats, rows) {
+  const visible = cats.filter(c => c.visible !== false).sort((a, b) => a.sort_order - b.sort_order);
+  const depts = visible.filter(c => !c.parent_id).map(d => {
+    const key = slug(d.name), stem = d.name.replace(/'s$/i, '');
+    return {
+      id: d.id, name: d.name, key, href: DEPT_PAGES[key], image: d.image_url,
+      cats: visible.filter(c => c.parent_id === d.id).map(c => {
+        // "Women's Accessories" reads "Accessories" on the Women page
+        const label = sentence(c.name.replace(new RegExp(`^${stem}('s)?\\s+`, 'i'), ''));
+        return { id: c.id, name: c.name, label, key: slug(label), image: c.image_url };
+      }),
+    };
+  });
+  const byName = new Map();
+  depts.forEach(d => d.cats.forEach(c => byName.set(c.name.toLowerCase(), { d, c })));
+  const items = rows.map(r => {
+    const a = r.attributes || {};
+    const names = String(r.category || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+    const home = names.map(n => byName.get(n)).find(Boolean)
+      || (() => { const d = depts.find(d => names.includes(d.name.toLowerCase())); return d && { d, c: null }; })();
+    const sizes = Array.isArray(a.sizes) ? a.sizes : [];
+    const images = (Array.isArray(r.images) && r.images.length ? r.images : [r.image_url]).filter(Boolean);
+    return {
+      id: r.id, name: r.name, desc: r.description || '', code: r.sku || a.product_number || '',
+      ...priced(r.price, a.sale), images,
+      dept: home && home.d, cat: home && home.c,
+      types: String(a.tags || '').split(',').map(s => sentence(s.trim())).filter(Boolean),
+      // A size entry can be a colourway ("Pink / Small"): its size part is what the shopper picks here
+      sizes: [...new Set(sizes.filter(s => s.stock == null || s.stock > 0).map(s => s.size || s.label))],
+      allSizes: [...new Set(sizes.map(s => s.size || s.label))],
+      colours: (Array.isArray(a.colours) ? a.colours : []).map(c => c.name).filter(Boolean),
+      soldOut: r.in_stock === false || (sizes.length > 0 && sizes.every(s => s.stock === 0)) || r.stock === 0,
+      isNew: Date.now() - new Date(r.created_at) < NEW_DAYS * 864e5,
+      href: 'product.html?id=' + r.id,
+    };
+  }).filter(p => p.dept);
+  return { depts, items };
+}
+
+let _catalog;
+function catalog() {
+  if (_catalog) return _catalog;
+  const key = 'mf-cat-v1';
+  try {
+    const c = JSON.parse(sessionStorage.getItem(key));
+    if (c && Date.now() - c.at < 120e3) return (_catalog = Promise.resolve(shape(c.cats, c.rows)));
+  } catch (e) {}
+  return (_catalog = Promise.all([
+    sb(`categories?tenant_id=eq.${TENANT}&select=id,name,parent_id,sort_order,image_url,visible&order=sort_order`),
+    sb(`items?tenant_id=eq.${TENANT}&visible=eq.true&catalog_id=is.null&select=id,name,description,price,category,images,image_url,sku,stock,in_stock,attributes,created_at&order=sort_order.asc,created_at.desc`),
+  ]).then(([cats, rows]) => {
+    try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), cats, rows })); } catch (e) {}
+    return shape(cats, rows);
+  }));
+}
+
+/* ---- Product card, used by the collection pages, the product page and the home page ---- */
+let wish = new Set();
+try { wish = new Set(JSON.parse(localStorage.getItem('mf-wish')) || []); } catch (e) {}
+const priceHTML = p => p.price == null ? '<span class="ask">Price on request</span>'
+  : (p.was ? `<s>${money(p.was)}</s> ` : '') + `<b>${money(p.price)}</b>`;
+function card(p) {
+  const badge = p.soldOut ? '<span class="badge out">Sold out</span>'
+    : p.was ? `<span class="badge sale">${Math.round((1 - p.price / p.was) * 100)}% off</span>` : p.isNew ? '<span class="badge">New in</span>' : '';
+  const quick = p.soldOut ? '' : p.price == null ? `<button type="button" class="ask" data-id="${p.id}">Ask on WhatsApp</button>`
+    : p.sizes.length > 1 ? `<div>${p.sizes.map(s => `<button type="button" data-id="${p.id}" data-size="${esc(s)}" aria-label="Add ${esc(p.name)}, size ${esc(s)}">${esc(s)}</button>`).join('')}</div>`
+    : `<button type="button" class="ask" data-id="${p.id}" data-size="${esc(p.sizes[0] || '')}">Add to bag</button>`;
+  const [a, b] = p.images;
+  return `<article class="pc">
+  <div class="pi">
+    <a href="${p.href}" tabindex="-1" aria-hidden="true"><img src="${esc(img(a, 600))}" alt="" loading="lazy" width="600" height="800">${b ? `<img class="alt" src="${esc(img(b, 600))}" alt="" loading="lazy" width="600" height="800">` : ''}</a>
+    ${badge}
+    <button type="button" class="wish" data-id="${p.id}" aria-pressed="${wish.has(p.id)}" aria-label="Save ${esc(p.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+    ${quick && `<div class="qa">${quick}</div>`}
   </div>
-</dialog>`);
+  <h3><a href="${p.href}">${esc(p.name)}</a></h3>
+  <p class="pr">${priceHTML(p)}</p>
+</article>`;
+}
+// Card buttons work wherever cards are drawn
+document.addEventListener('click', e => {
+  const b = e.target.closest('.pc button'); if (!b) return;
+  if (b.classList.contains('wish')) {
+    wish.has(b.dataset.id) ? wish.delete(b.dataset.id) : wish.add(b.dataset.id);
+    b.setAttribute('aria-pressed', wish.has(b.dataset.id));
+    try { localStorage.setItem('mf-wish', JSON.stringify([...wish])); } catch (e) {}
+    return;
+  }
+  catalog().then(({ items }) => {
+    const p = items.find(p => p.id === b.dataset.id); if (!p) return;
+    if (b.dataset.size == null) askWhatsApp(p); else addToBag(p, b.dataset.size);
+  });
+});
+const askWhatsApp = p => window.open(waLink(`Hello, I'm interested in the ${p.name}${p.code ? ` (${p.code})` : ''}. ${location.origin}${location.pathname.replace(/[^/]*$/, '')}${p.href}`), '_blank', 'noopener');
 
-/* Sticky offsets follow the real nav height (it wraps to two rows on phones). */
-const setNavH = () => document.documentElement.style.setProperty('--navh', $('.nav').offsetHeight + 'px');
+/* ---- Menu bar, mobile menu, footer: drawn here once for every page ---- */
+const here = location.pathname.split('/').pop() || 'index.html';
+const STATIC_DEPTS = [['women', 'Women'], ['mens', "Men's"], ['kids', 'Kids'], ['jewellery', 'Jewellery']];
+document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="mark" href="index.html"${here === 'index.html' ? ' aria-current="page"' : ''}><img src="img/logo-light.png" alt="Miss Fashion Boutique, home" width="518" height="120"></a>
+  <nav class="links" aria-label="Main">${STATIC_DEPTS.map(([k, n]) =>
+    `<div class="dd" data-dept="${k}"><a class="go" href="${DEPT_PAGES[k]}"${here === DEPT_PAGES[k] ? ' aria-current="page"' : ''}>${n}</a></div>`).join('')}</nav>
+  <a class="nvisit" href="index.html#visit"><i aria-hidden="true"></i><span class="open-now">Visit the shop</span></a>
+  <button type="button" class="bagbtn" aria-label="Bag, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="n">0</span></button>
+  <button type="button" class="menubtn" aria-expanded="false" aria-controls="sheet"><span></span><span></span><b class="vh">Menu</b></button>
+</header>
+<div class="sheet" id="sheet" hidden></div>`);
+document.body.insertAdjacentHTML('beforeend', `<footer>
+  <div class="fcols">
+    <div class="fbrand"><a class="mark" href="index.html"><img src="img/logo-light.png" alt="Miss Fashion Boutique" width="518" height="120" loading="lazy"></a></div>
+    <nav aria-label="Shop"><h2>Shop</h2>${STATIC_DEPTS.map(([k, n]) => `<a href="${DEPT_PAGES[k]}">${n}</a>`).join('')}</nav>
+    <div><h2>Visit</h2><p>Unit 15, 2275 Britannia Road West<br>Mississauga, Ontario L5M 2G6</p>
+      <p>Tue to Thu, 12 to 8 pm<br>Fri, 2 to 8 pm<br>Sat and Sun, 12 to 8 pm<br>Closed Mondays</p></div>
+    <div><h2>Contact</h2><a href="tel:+19058219886">905-821-9886</a><a href="${waLink()}" target="_blank" rel="noopener">WhatsApp 647-781-6969</a>
+      <p>Delivery across Canada and the US, or pick up in store.</p></div>
+  </div>
+  <p class="fine"><span>&copy; ${new Date().getFullYear()} Miss Fashion Boutique</span><a href="https://www.stohrx.ca/">Site by STOHRX</a></p>
+</footer>
+<aside class="bag" id="bag" aria-labelledby="bag-h" hidden>
+  <div class="bag-in">
+    <header><h2 id="bag-h">Bag</h2><button type="button" class="x" aria-label="Close bag">&times;</button></header>
+    <ul></ul>
+    <div class="foot">
+      <p class="sum"><span>Subtotal</span><span></span></p>
+      <a class="btn wide" target="_blank" rel="noopener">Order on WhatsApp</a>
+      <small>We reply on WhatsApp to confirm sizes, delivery and payment.</small>
+    </div>
+  </div>
+</aside>`);
+
+// Each department's categories drop down from the bar: photo tiles on a desktop, a list in the phone menu.
+const sheet = $('#sheet'), nav = $('.nav'), menuBtn = $('.menubtn');
+const plainSheet = () => { sheet.innerHTML = `<nav aria-label="Departments">${STATIC_DEPTS.map(([k, n]) => `<a class="sv" href="${DEPT_PAGES[k]}">${n}</a>`).join('')}</nav><a class="sv" href="index.html#visit">Visit the shop</a>`; };
+plainSheet();
+catalog().then(({ depts }) => {
+  if (!depts.some(d => d.href)) return;
+  depts.forEach(d => {
+    const box = $(`.dd[data-dept="${d.key}"]`, nav);
+    if (!box || !d.cats.length) return;
+    box.insertAdjacentHTML('beforeend', `<div class="mega"><div class="mega-in">
+      <a class="mall" href="${d.href}"><span>All ${esc(d.name.toLowerCase())}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      ${d.cats.map(c => `<a class="mt" href="${d.href}#${c.key}"><span>${c.image ? `<img src="${esc(img(c.image, 360))}" alt="" loading="lazy" width="360" height="480">` : ''}</span>${esc(c.label)}</a>`).join('')}
+    </div></div>`);
+  });
+  sheet.innerHTML = `<nav aria-label="Departments">${depts.filter(d => d.href).map(d => `<details${here === d.href ? ' open' : ''}><summary>${esc(d.name)}</summary>
+    <a href="${d.href}">All ${esc(d.name.toLowerCase())}</a>${d.cats.map(c => `<a href="${d.href}#${c.key}">${esc(c.label)}</a>`).join('')}</details>`).join('')}</nav>
+    <a class="sv" href="index.html#visit">Visit the shop</a>`;
+}).catch(() => {});   // the plain menu stays
+const setMenu = open => {
+  sheet.hidden = !open; menuBtn.setAttribute('aria-expanded', open);
+  document.documentElement.classList.toggle('locked', open); nav.classList.toggle('menu-open', open);
+};
+menuBtn.addEventListener('click', () => setMenu(sheet.hidden));
+sheet.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+
+// The bar slides away while scrolling down and comes back on the way up
+let lastY = scrollY;
+addEventListener('scroll', () => {
+  const y = scrollY, h = nav.offsetHeight;
+  if (Math.abs(y - lastY) < 6) return;
+  nav.classList.toggle('away', y > lastY && y > h * 2 && sheet.hidden && !nav.matches(':focus-within'));
+  nav.classList.toggle('solid', y > 8);
+  lastY = y;
+}, { passive: true });
+const setNavH = () => document.documentElement.style.setProperty('--navh', nav.offsetHeight + 'px');
 setNavH(); addEventListener('resize', setNavH);
 
-/* Bag */
+/* ---- Bag: kept in this browser, sent to the shop as a WhatsApp order ---- */
 let bag = [];
 try { bag = JSON.parse(localStorage.getItem('mf-bag')) || []; } catch (e) {}
-const bagEl = $('#bag'), pd = $('#pd');
+bag = Array.isArray(bag) ? bag.filter(it => it && it.id && it.qty > 0) : [];   // drops bags saved by the old sample
+const bagEl = $('#bag');
 function drawBag() {
   try { localStorage.setItem('mf-bag', JSON.stringify(bag)); } catch (e) {}
-  document.querySelectorAll('.bagbtn').forEach(b => b.textContent = `Bag (${bag.length})`);
+  const n = bag.reduce((t, it) => t + it.qty, 0), total = bag.reduce((t, it) => t + it.price * it.qty, 0);
+  $('.bagbtn .n').textContent = n;
+  $('.bagbtn').setAttribute('aria-label', `Bag, ${n} item${n === 1 ? '' : 's'}`);
+  $('.bagbtn').classList.toggle('has', n > 0);
   $('ul', bagEl).innerHTML = bag.length ? bag.map((it, i) => `<li>
-      <img src="${esc(photo(it.img, 160, 208))}" alt="">
-      <span>${esc(it.name)}<br><small>Size ${esc(it.size)}</small><br><button data-i="${i}">Remove</button></span>
-      <span>${money(it.price)}</span></li>`).join('')
-    : '<li style="display:block">Your bag is empty. Pick a piece from Women, Men\'s or Kids.</li>';
-  $('.sum span:last-child', bagEl).textContent = money(bag.reduce((t, it) => t + it.price, 0));
+      <a href="${it.href}"><img src="${esc(img(it.img, 160))}" alt="" width="160" height="213"></a>
+      <div><a href="${it.href}">${esc(it.name)}</a>${it.size ? `<small>Size ${esc(it.size)}</small>` : ''}
+        <span class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="One fewer">&minus;</button>${it.qty}<button type="button" data-i="${i}" data-d="1" aria-label="One more">+</button></span></div>
+      <span>${money(it.price * it.qty)}</span></li>`).join('')
+    : '<li class="empty">Nothing here yet.</li>';
+  $('.sum span:last-child', bagEl).textContent = money(total);
+  $('.foot', bagEl).hidden = !bag.length;
+  const base = location.origin + location.pathname.replace(/[^/]*$/, '');
+  $('.foot .btn', bagEl).href = waLink(`Hello, I'd like to order:\n${bag.map(it =>
+    `- ${it.qty} x ${it.name}${it.size ? `, size ${it.size}` : ''}${it.code ? ` (${it.code})` : ''}, ${money(it.price * it.qty)}\n  ${base}${it.href}`).join('\n')}\nSubtotal ${money(total)}`);
 }
+function addToBag(p, size) {
+  const same = bag.find(it => it.id === p.id && it.size === size);
+  if (same) same.qty++;
+  else bag.push({ id: p.id, name: p.name, price: p.price, img: p.images[0], size, code: p.code, href: p.href, qty: 1 });
+  drawBag(); openBag();
+}
+const openBag = () => { bagEl.hidden = false; requestAnimationFrame(() => bagEl.classList.add('on')); document.documentElement.classList.add('locked'); };
+const closeBag = () => { bagEl.classList.remove('on'); document.documentElement.classList.remove('locked'); setTimeout(() => { bagEl.hidden = true; }, 300); };
 bagEl.addEventListener('click', e => {
-  if (e.target === bagEl || e.target.closest('.x')) bagEl.close();
-  if (e.target.dataset.i) { bag.splice(+e.target.dataset.i, 1); drawBag(); }
+  if (e.target === bagEl || e.target.closest('.x')) return closeBag();
+  const b = e.target.closest('[data-d]'); if (!b) return;
+  const it = bag[+b.dataset.i]; it.qty += +b.dataset.d;
+  if (it.qty < 1) bag.splice(+b.dataset.i, 1);
+  drawBag();
 });
-document.addEventListener('click', e => { if (e.target.closest('.bagbtn')) bagEl.showModal(); });
+$('.bagbtn').addEventListener('click', openBag);
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (!bagEl.hidden) closeBag(); if (!sheet.hidden) setMenu(false); } });
 drawBag();
 
-/* Product dialog (quick view).
-   p = {name, cat, price, was, img, note, sizes, code, fabric, pieces, colour, ask}; ask = priced in person, enquire on WhatsApp */
-let current;
-const priceHTML = p => p.ask ? esc(p.askTag || 'Price on request')
-  : (p.was ? `<s>${money(p.was)}</s> ` : '') + `<b>${money(p.price)}</b>`;
-function addToBag(p, size) {
-  bag.push({ name: p.name, price: p.price, img: p.img, size });
-  drawBag();
-  bagEl.showModal();
-}
-const askWhatsApp = p => window.open(waLink(`Hello, I am interested in the ${p.name} (${p.code}). Could you send price and sizes?`), '_blank', 'noopener');
-function openProduct(p) {
-  current = p;
-  $('img', pd).src = photo(p.img, 800, 1067);
-  $('img', pd).alt = p.name;
-  $('.cat', pd).textContent = p.cat;
-  $('h2', pd).textContent = p.name;
-  $('.price', pd).innerHTML = p.ask ? esc(p.askPrice || 'Price on request') : priceHTML(p);
-  $('.meta', pd).innerHTML = [['Code', p.code], ['Fabric', p.fabric], ['Finish', p.material], ['Pieces', p.pieces], ['Colour', p.colour]]
-    .filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
-  $('.note', pd).textContent = p.note;
-  const sizes = p.sizes || ['S', 'M', 'L', 'XL'];
-  $('.opts', pd).innerHTML = sizes.map((s, i) =>
-    `<label><input type="radio" name="size" value="${esc(s)}"${i ? '' : ' checked'}><span>${esc(s)}</span></label>`).join('');
-  $('fieldset', pd).hidden = !!p.ask;
-  $('.sg-link', pd).hidden = !document.getElementById('sg');
-  $('small', pd).textContent = p.ask
-    ? (p.askNote || 'Bridal pieces are fitted and priced in person. Message us and we will send photos, sizes and a price.')
-    : 'Larger sizes and custom orders can be arranged. Ask us on WhatsApp.';
-  $('.btn', pd).textContent = p.ask ? 'Ask on WhatsApp' : 'Add to bag';
-  pd.showModal();
-}
-pd.addEventListener('click', e => {
-  if (e.target === pd) pd.close('x');
-  if (e.target.closest('.sg-link')) document.getElementById('sg').showModal();
-});
-pd.addEventListener('close', () => {
-  if (pd.returnValue !== 'add') return;
-  pd.returnValue = '';
-  if (current.ask) return void askWhatsApp(current);
-  addToBag(current, new FormData($('form', pd)).get('size'));
-});
-const sg = document.getElementById('sg');
-if (sg) sg.addEventListener('click', e => { if (e.target === sg || e.target.closest('.x')) sg.close(); });
+/* ---- Fade sections in as they scroll into view ---- */
+const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { rootMargin: '0px 0px -8% 0px' });
+const reveal = root => io && root.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el));
+reveal(document);
 
-/* Shop hours, as [open, close] in 24h Toronto time, Sunday first. null = closed. */
+/* ---- Shop hours, as [open, close] in 24h Toronto time, Sunday first. null = closed. ---- */
 const HOURS = [[12, 20], null, [12, 20], [12, 20], [12, 20], [14, 20], [12, 20]];
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const clock = h => (h % 12 || 12) + (h < 12 ? ' am' : ' pm');
 function hoursStatus(day, hour) {
   const t = HOURS[day];
-  if (t && hour >= t[0] && hour < t[1]) return `Open now, until ${clock(t[1])}`;
-  if (t && hour < t[0]) return `Closed, opens today at ${clock(t[0])}`;
+  if (t && hour >= t[0] && hour < t[1]) return { open: true, text: `Open until ${clock(t[1])}` };
+  if (t && hour < t[0]) return { open: false, text: `Opens today at ${clock(t[0])}` };
   for (let i = 1; i <= 7; i++) {
     const d = (day + i) % 7;
-    if (HOURS[d]) return `Closed, opens ${DAYS[d]} at ${clock(HOURS[d][0])}`;
+    if (HOURS[d]) return { open: false, text: `Opens ${i === 1 ? 'tomorrow' : DAYS[d]} at ${clock(HOURS[d][0])}` };
   }
 }
-const statusEl = $('#open-status');
-if (statusEl) {
+{
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
   const get = t => parts.find(p => p.type === t).value;
-  statusEl.textContent = hoursStatus(DAYS.indexOf(get('weekday')), +get('hour'));
+  const s = hoursStatus(DAYS.indexOf(get('weekday')), +get('hour'));
+  $('.nav .nvisit').classList.toggle('is-open', s.open);
+  $('.nav .open-now').textContent = s.text;
+  document.querySelectorAll('.status').forEach(el => { el.textContent = s.text; el.classList.toggle('is-open', s.open); });
 }
 // Self-check: open any page with #selftest and look at the console.
 if (location.hash === '#selftest') {
-  console.assert(hoursStatus(2, 13) === 'Open now, until 8 pm', 'Tue 1 pm');
-  console.assert(hoursStatus(5, 13) === 'Closed, opens today at 2 pm', 'Fri 1 pm');
-  console.assert(hoursStatus(0, 21) === 'Closed, opens Tue at 12 pm', 'Sun night skips Monday');
-  console.assert(hoursStatus(1, 15) === 'Closed, opens Tue at 12 pm', 'Monday');
+  console.assert(hoursStatus(2, 13).text === 'Open until 8 pm', 'Tue 1 pm');
+  console.assert(hoursStatus(5, 13).text === 'Opens today at 2 pm', 'Fri 1 pm');
+  console.assert(hoursStatus(0, 21).text === 'Opens Tue at 12 pm', 'Sun night skips Monday');
+  console.assert(hoursStatus(1, 15).text === 'Opens tomorrow at 12 pm', 'Monday');
+  console.assert(priced(100, { percent: 20 }).price === 80, 'percent sale');
+  console.assert(priced(100, { price: 70, ends_on: '2000-01-01' }).price === 100, 'ended sale');
+  console.assert(priced(100, { price: 120 }).was === null, 'a sale never raises the price');
+  console.assert(priced(null, { price: 5 }).price === null, 'price on request');
+  const s = shape([{ id: 'd', name: "Men's", parent_id: null, sort_order: 0 }, { id: 'c', name: "Men's Accessories", parent_id: 'd', sort_order: 1 }],
+    [{ id: 'i', name: 'x', price: 10, category: "Men's Accessories", attributes: { sizes: [{ label: 'Red / S', size: 'S', stock: 0 }, { label: 'M', stock: null }], tags: 'POCKET SQUARES' }, created_at: '2000-01-01' }]);
+  console.assert(s.depts[0].key === 'mens' && s.depts[0].cats[0].label === 'Accessories' && s.depts[0].cats[0].key === 'accessories', 'dept prefix dropped');
+  console.assert(s.items[0].sizes.join() === 'M' && s.items[0].types[0] === 'Pocket squares' && !s.items[0].isNew, 'sizes in stock, types');
   console.log('selftest done');
 }
