@@ -6,9 +6,9 @@
      --accent one pink dark enough to read: prices, links, the chosen tab
    The footer is always black, and the logo always sits in a black box, so its white and pink stand out. */
 :root{
-  --bg:#fdf1f3; --tint:#f9e1e7; --paper:#fffaf8; --ink:#2a2420; --line:rgba(42,36,32,.13);
-  --accent:#b04a6a; --on-accent:#fff;
-  --deep:#f4c9d4; --deep-ink:#2a2420; --deep-accent:#2a2420; --deep-line:rgba(42,36,32,.16);
+  --bg:#fbe5ea; --tint:#f6d3dc; --paper:#fffaf8; --ink:#2a2420; --line:rgba(42,36,32,.13);
+  --accent:#a03f5a; --on-accent:#fff;
+  --deep:#f1bccb; --deep-ink:#2a2420; --deep-accent:#2a2420; --deep-line:rgba(42,36,32,.16);
   --btn:#2a2420; --btn-ink:#fff; --btn-hover:var(--accent); --btn-hover-ink:var(--on-accent);
   --pop:var(--deep); --pop-ink:var(--deep-ink); --pop-accent:var(--deep-accent); --pop-line:var(--deep-line);
   --serif:"Marcellus","Times New Roman",serif;
