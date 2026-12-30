@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you | Miss Fashion Boutique</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='24' font-family='serif' font-size='21' text-anchor='middle' fill='%23ff2d8f'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=17">
+<style>
+/* Thank you: one large line and the order number, set like a ticket stub */
+.ty{min-height:calc(100dvh - var(--navh,4.4rem));display:grid;place-content:center;justify-items:center;text-align:center;padding:4rem 4vw;gap:1.4rem}
+.ty h1{font-size:5rem;line-height:1}
+.ty .num{font-family:var(--serif);font-size:1.6rem;padding:.6rem 1.6rem;border:1px dashed var(--ink)}
+.ty p{max-width:30rem}
+.ty[aria-busy=true] h1{opacity:.4}
+@media (max-width:820px){.ty h1{font-size:3.2rem}}
+</style>
+</head>
+<body>
+<main id="main" class="ty deep" aria-busy="true">
+  <h1>Thank you</h1>
+  <p class="num" hidden></p>
+  <p class="say">Checking your order…</p>
+  <a class="btn" href="index.html">Back to the shop</a>
+</main>
+<script src="site.js?v=10"></script>
+<script>
+// Where checkout ends: Stripe comes back here with ?session_id= (the dashboard records the order and emails both of you),
+// and a pay-in-the-shop order with ?pay=shop. The bag is emptied once the order is in.
+(async () => {
+  const q = new URLSearchParams(location.search), main = $('#main'), say = $('.say'), num = $('.num');
+  const show = (order, text, keepBag) => {
+    main.removeAttribute('aria-busy');
+    if (!keepBag) { bag.length = 0; drawBag(); }
+    if (order) { num.textContent = `Order ${order}`; num.hidden = false; }
+    say.textContent = text;
+  };
+  if (q.get('pay') === 'shop') return show(q.get('order'), 'We have your order and will email you when it is ready to collect. You pay in the shop when you pick it up.');
+  const sessionId = q.get('session_id');
+  if (!sessionId) return show(q.get('order'), 'Your order is in. We will email you when it is ready.');
+  const r = await dashPost('/api/checkout/confirm', { tenantSlug: 'miss-fashion', sessionId }).catch(() => ({ ok: false, data: {} }));
+  const d = r.data || {};
+  if (d.status === 'recorded') return show(d.order_number || q.get('order'), 'Your payment went through. A receipt is on its way to your email.');
+  if (d.status === 'open') { $('.btn', main).href = 'checkout.html'; $('.btn', main).textContent = 'Back to checkout'; return show(null, 'This payment wasn\'t finished, so nothing was charged. Your bag is still here.', true); }
+  show(q.get('order'), 'Your payment is being confirmed. You will get an email as soon as it is through.');
+})();
+</script>
+</body>
+</html>

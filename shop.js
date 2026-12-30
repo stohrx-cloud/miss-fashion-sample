@@ -5,7 +5,7 @@ const SWATCH = { Black: '#151515', White: '#f4f1ea', 'Off white': '#e9e0cc', Ivo
   Multi: 'conic-gradient(#b3192e,#e0b12a,#1f6b4a,#4d86b8,#b3192e)', Silver: '#c7c9cc', 'Rose gold': '#d4a08c' };
 const BANDS = ['Under $100', '$100 to $250', 'Over $250', 'On request'];
 const bandOf = p => p.price == null ? 'On request' : p.price < 100 ? 'Under $100' : p.price <= 250 ? '$100 to $250' : 'Over $250';
-const LETTERS = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'X-Small', 'Small', 'Medium', 'Large', 'X-Large', 'XX-Large'];
+const LETTERS = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', '3XL', '4XL', '5XL', '6XL', '7XL', 'X-Small', 'Small', 'Medium', 'Large', 'X-Large', 'XX-Large'];
 const sizeRank = s => LETTERS.includes(s) ? LETTERS.indexOf(s) : isFinite(s) ? 100 + +s : 1000;
 const sortSizes = list => [...list].sort((a, b) => sizeRank(a) - sizeRank(b) || a.localeCompare(b));
 

@@ -9,9 +9,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=16">
+<link rel="stylesheet" href="site.css?v=17">
 <style>
 /* Privacy: a short version up top, then the full policy with its contents kept in view on the left */
+/* Wording that depends on a feature being switched on (site.js LIVE sets html[data-live]) */
+[data-when=forms],[data-when=checkout]{display:none}
+html[data-live~=forms] [data-when=forms],html[data-live~=checkout] [data-when=checkout]{display:revert}
+html[data-live~=forms] [data-when=off]{display:none}
 .lhead{padding:3.6rem 4vw 3rem}
 .lhead h1{font-size:4.2rem;margin-bottom:.8rem}
 .lhead .when{opacity:.75;font-size:.95rem}
@@ -56,8 +60,8 @@
   <p class="when">In effect from December 29, 2026</p>
 </header>
 <div class="short wrap">
-  <div><h2>No tracking</h2><p>Our website sets no cookies, runs no analytics and shows no ads. It doesn't ask for your name, email or address.</p></div>
-  <div><h2>Your bag stays with you</h2><p>Your bag and saved pieces are kept in your own browser. They aren't sent to us until you choose to send your order on WhatsApp.</p></div>
+  <div><h2>No tracking</h2><p>Our website sets no cookies, runs no analytics and shows no ads. It only asks for your details when you send a custom order<span data-when="checkout"> or check out</span>.</p></div>
+  <div><h2>Your bag stays with you</h2><p>Your bag and saved pieces are kept in your own browser. They aren't sent to us until you choose to send us your order.</p></div>
   <div><h2>Only what you send us</h2><p>If you message or call us, we use what you tell us to answer you and fill your order. We never sell it.</p></div>
 </div>
 <div class="lbody">
@@ -75,7 +79,7 @@
     <section id="who">
       <h2>Who we are</h2>
       <p>Miss Fashion Boutique ("we", "us") is a clothing and jewellery shop at Unit 15, 2275 Britannia Road West, Mississauga, Ontario L5M 2G6. This policy covers our website and the orders and messages that come to us through it. We follow Canada's Personal Information Protection and Electronic Documents Act (PIPEDA).</p>
-      <p>Our website and product catalogue are built and run for us by STOHRX, which acts as our service provider. STOHRX's dashboard is where we keep our product list: names, photos, prices, sizes and descriptions. It doesn't hold any information about the people who visit our site.</p>
+      <p>Our website and product catalogue are built and run for us by STOHRX, which acts as our service provider. STOHRX's dashboard is where we keep our product list: names, photos, prices, sizes and descriptions. <span data-when="off">It doesn't hold any information about the people who visit our site.</span><span data-when="forms">It also holds the custom order requests<span data-when="checkout"> and orders</span> you send us through the site.</span></p>
     </section>
 
     <section id="site">
@@ -91,7 +95,7 @@
         </tbody>
       </table>
       <h3>What it doesn't do</h3>
-      <p>No cookies, no visitor statistics, no advertising or social media trackers, and no forms. We don't know who you are when you browse.</p>
+      <p>No cookies, no visitor statistics, and no advertising or social media trackers. We don't know who you are when you browse.</p>
       <h3>What the services behind the page can see</h3>
       <p>Like any website, loading our pages means your browser connects to the services that deliver them. Each of them receives your IP address and basic browser details as part of that connection, and handles them under its own privacy policy:</p>
       <ul>
@@ -111,6 +115,10 @@
         <li><b>For delivery:</b> your name, delivery address and phone number.</li>
         <li><b>For made-to-measure pieces:</b> your measurements and any photos you send us.</li>
         <li><b>By phone:</b> your number and what you tell us.</li>
+        <li><b>On our custom order page:</b> your name, phone number, email, what you would like made, and up to three photos.
+          <span data-when="off">The page puts these into a WhatsApp message for you to read and send. Nothing is sent until you press send in WhatsApp, and you attach any photos in the chat yourself.</span>
+          <span data-when="forms">They are sent to us through STOHRX's dashboard, which stores them and emails us and you to say the request arrived. Before a photo is sent, your browser makes it smaller, which also removes hidden details such as where it was taken. A photo your browser can't read, such as some iPhone photos on a computer, is sent as it is.</span></li>
+        <li data-when="checkout"><b>When you check out:</b> your name, email, phone number and the pieces you order, and for delivery, your address. You pay by card through Stripe, and we never see your card number. Your order is kept in STOHRX's dashboard, which emails you about it. If you choose to pay in the shop, nothing is charged online.</li>
       </ul>
       <p>We use this only to answer you, confirm sizes, prices and availability, take payment, make or alter your piece, and get it to you. We don't add you to a mailing list and we don't send marketing messages.</p>
       <p>Please don't send full card numbers on WhatsApp or by text.</p>
@@ -122,7 +130,9 @@
         <li><b>WhatsApp</b> (Meta) carries your messages, under <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">WhatsApp's privacy policy</a>.</li>
         <li><b>The courier</b> delivering your order receives your name, address and phone number.</li>
         <li><b>Your payment provider or bank</b> handles your payment, under its own terms.</li>
-        <li><b>STOHRX</b> runs our website and catalogue for us. It doesn't receive your messages or orders.</li>
+        <li><b>STOHRX</b> runs our website and catalogue for us. <span data-when="off">It doesn't receive your messages or orders.</span><span data-when="forms">It receives your custom order requests<span data-when="checkout"> and orders</span> from the site, and uses Cloudflare to store photos and send emails. It doesn't receive your WhatsApp messages.</span></li>
+        <li data-when="checkout"><b>Stripe</b> handles card payments, under <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe's privacy policy</a>.</li>
+        <li data-when="checkout"><b>Canada Post</b> gives us shipping prices for the address you enter, and carries parcels we send with it.</li>
       </ul>
       <p>Some of these companies store information outside Canada, for example in the United States, where it may be accessed under local law. We never sell, rent or trade your information.</p>
     </section>
@@ -137,7 +147,7 @@
       <ul>
         <li>Clear your bag and saved pieces at any time by removing them, or by clearing this site's data in your browser.</li>
         <li>Ask to see the information we hold about you, or to have it corrected.</li>
-        <li>Ask us to delete your messages and measurements, except where we have to keep a sale record.</li>
+        <li>Ask us to delete your messages, photos and measurements, except where we have to keep a sale record.</li>
         <li>Withdraw your consent at any time, though we may then be unable to complete an order.</li>
       </ul>
       <p>If you're not satisfied with our answer, you can contact the <a href="https://www.priv.gc.ca/en/report-a-concern/" target="_blank" rel="noopener">Office of the Privacy Commissioner of Canada</a>.</p>
@@ -145,7 +155,7 @@
 
     <section id="changes">
       <h2>Changes</h2>
-      <p>If we change how we handle your information, for example by adding online checkout, we will update this page and the date at the top before the change takes effect.</p>
+      <p>If we change how we handle your information, we will update this page and the date at the top before the change takes effect.</p>
     </section>
 
     <section id="ask">
@@ -155,7 +165,7 @@
   </div>
 </div>
 </main>
-<script src="site.js?v=9"></script>
+<script src="site.js?v=10"></script>
 <script>
 // The contents on the left mark the section you are reading
 const links = [...document.querySelectorAll('.toc a')];

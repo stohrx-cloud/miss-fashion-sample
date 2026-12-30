@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Miss Fashion Boutique</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='24' font-family='serif' font-size='21' text-anchor='middle' fill='%23ff2d8f'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=17">
+<style>
+/* Checkout: choices on the left, the bag kept in view on the paper side */
+.ck [hidden]{display:none!important}
+#a-prov{text-transform:uppercase}
+.ck{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);min-height:calc(100dvh - var(--navh,4.4rem))}
+.ck-main{padding:3.4rem 5vw 5rem 4vw;max-width:50rem}
+.ck-main h1{font-size:3.6rem;margin-bottom:2.2rem}
+.step{border:0;padding:0 0 2.2rem;margin-bottom:2.2rem;border-bottom:1px solid var(--line);display:grid;gap:1.2rem;min-width:0}
+.step legend{font-family:var(--serif);font-size:1.7rem;margin-bottom:1.1rem;padding:0}
+.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.choice label{position:relative;display:grid;gap:.15rem;padding:1rem 1.1rem;border:1px solid var(--line);cursor:pointer;transition:border-color .25s,background .25s}
+.choice label small{opacity:.7;font-size:.86rem}
+.choice input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.choice label:has(input:checked){border-color:var(--ink);background:var(--paper);box-shadow:inset 0 0 0 1px var(--ink)}
+.choice label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.choice label:has(input:disabled){opacity:.45;cursor:not-allowed}
+@media (hover:hover){.choice label:hover{border-color:var(--ink)}}
+.rates{display:grid;gap:.5rem}
+.rates label{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 1rem;border:1px solid var(--line);cursor:pointer}
+.rates label:has(input:checked){border-color:var(--ink);background:var(--paper)}
+.rates input{accent-color:var(--ink);margin-right:.6rem}
+.three{display:grid;grid-template-columns:2fr 1fr 1fr;gap:0 1.4rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 1.4rem}
+.ck-sum{padding:3.4rem 4vw 3rem}
+.ck-sum>div{position:sticky;top:calc(var(--navh,4.4rem) + 2rem)}
+.ck-sum h2{font-size:1.9rem;margin-bottom:1.2rem}
+.ck-sum ul{list-style:none;padding:0;display:grid;gap:1rem;margin-bottom:1.4rem}
+.ck-sum li{display:grid;grid-template-columns:4rem 1fr auto;gap:1rem;align-items:center}
+.ck-sum li img{width:4rem;aspect-ratio:3/4;object-fit:cover}
+.ck-sum li small{display:block;opacity:.7}
+.ck-sum dl{display:grid;gap:.4rem;border-top:1px solid var(--line);padding-top:1rem;font-variant-numeric:tabular-nums}
+.ck-sum dl div{display:flex;justify-content:space-between}
+.ck-sum dl div:last-child{font-weight:600;font-size:1.1rem;padding-top:.5rem}
+.ck-sum .terms-note{font-size:.84rem;opacity:.75;margin-top:1.4rem}
+.ck-off{padding:6rem 4vw;min-height:50dvh}
+.ck-off h1{font-size:3.2rem;margin-bottom:1rem}
+.ck-off p{max-width:32rem;margin-bottom:1.6rem}
+@media (max-width:820px){
+  .ck{grid-template-columns:1fr}
+  .ck-sum{order:-1;padding:1.6rem 4vw}
+  .ck-sum>div{position:static}
+  .ck-main{padding:2rem 4vw 4rem}
+  .ck-main h1{font-size:2.6rem;margin-bottom:1.4rem}
+  .choice,.three,.two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script src="site.js?v=10"></script>
+<script src="checkout.js?v=1"></script>
+</body>
+</html>

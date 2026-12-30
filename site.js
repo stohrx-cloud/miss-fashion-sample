@@ -7,6 +7,14 @@ const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 const TENANT = 'ef5826b1-3a43-4eb7-93bd-46187cf34f98';
 const WHATSAPP = '16477816969';
 // Each department's own page. A department added in the dashboard shows in the menu once it has a page here.
+// Switched on when the dashboard serves Miss Fashion: forms needs the site's address allowed in the dashboard,
+// checkout also needs the shop's Stripe account (and its Canada Post key, for shipping). Off: both go to WhatsApp.
+const LIVE = { forms: false, checkout: false };
+const DASH = 'https://app.stohrx.ca';
+// JSON POST to the dashboard: resolves { ok, status, data }, rejects only when it can't be sent at all.
+const dashPost = (path, body) => fetch(DASH + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+  .then(async r => ({ ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) }));
+document.documentElement.dataset.live = Object.keys(LIVE).filter(k => LIVE[k]).join(' ');   // privacy.html shows the wording that matches
 const DEPT_PAGES = { women: 'women.html', mens: 'men.html', kids: 'kids.html', jewellery: 'jewellery.html' };
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -145,7 +153,7 @@ document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main">Ski
 document.body.insertAdjacentHTML('beforeend', `<footer>
   <div class="fcols">
     <div class="fbrand"><a class="mark" href="index.html"><img src="img/logo-light.png" alt="Miss Fashion Boutique" width="518" height="120" loading="lazy"></a></div>
-    <nav aria-label="Shop"><h2>Shop</h2>${STATIC_DEPTS.map(([k, n]) => `<a href="${DEPT_PAGES[k]}">${n}</a>`).join('')}</nav>
+    <nav aria-label="Shop"><h2>Shop</h2>${STATIC_DEPTS.map(([k, n]) => `<a href="${DEPT_PAGES[k]}">${n}</a>`).join('')}<a href="custom-order.html">Custom orders</a></nav>
     <div><h2>Visit</h2><p>Unit 15, 2275 Britannia Road West<br>Mississauga, Ontario L5M 2G6</p>
       <p>Tue to Thu, 12 to 8 pm<br>Fri, 2 to 8 pm<br>Sat and Sun, 12 to 8 pm<br>Closed Mondays</p></div>
     <div><h2>Contact</h2><a href="tel:+19058219886">905-821-9886</a><a href="${waLink()}" target="_blank" rel="noopener">WhatsApp 647-781-6969</a>
@@ -159,15 +167,15 @@ document.body.insertAdjacentHTML('beforeend', `<footer>
     <ul></ul>
     <div class="foot">
       <p class="sum"><span>Subtotal</span><span></span></p>
-      <a class="btn wide" target="_blank" rel="noopener">Order on WhatsApp</a>
-      <small>We reply on WhatsApp to confirm sizes, delivery and payment.</small>
+      ${LIVE.checkout ? '<a class="btn wide" href="checkout.html">Checkout</a><a class="wa-alt" target="_blank" rel="noopener">Or order on WhatsApp</a>'
+        : '<a class="btn wide wa-alt" target="_blank" rel="noopener">Order on WhatsApp</a><small>We reply on WhatsApp to confirm sizes, delivery and payment.</small>'}
     </div>
   </div>
 </aside>`);
 
 // Each department's categories drop down from the bar: photo tiles on a desktop, a list in the phone menu.
 const sheet = $('#sheet'), nav = $('.nav'), menuBtn = $('.menubtn');
-const plainSheet = () => { sheet.innerHTML = `<nav aria-label="Departments">${STATIC_DEPTS.map(([k, n]) => `<a class="sv" href="${DEPT_PAGES[k]}">${n}</a>`).join('')}</nav><a class="sv" href="index.html#visit">Visit the shop</a>`; };
+const plainSheet = () => { sheet.innerHTML = `<nav aria-label="Departments">${STATIC_DEPTS.map(([k, n]) => `<a class="sv" href="${DEPT_PAGES[k]}">${n}</a>`).join('')}</nav><a class="sv" href="custom-order.html">Custom orders</a><a class="sv" href="index.html#visit">Visit the shop</a>`; };
 plainSheet();
 catalog().then(({ depts }) => {
   if (!depts.some(d => d.href)) return;
@@ -222,7 +230,7 @@ function drawBag() {
   $('.sum span:last-child', bagEl).textContent = money(total);
   $('.foot', bagEl).hidden = !bag.length;
   const base = location.origin + location.pathname.replace(/[^/]*$/, '');
-  $('.foot .btn', bagEl).href = waLink(`Hello, I'd like to order:\n${bag.map(it =>
+  $('.foot .wa-alt', bagEl).href = waLink(`Hello, I'd like to order:\n${bag.map(it =>
     `- ${it.qty} x ${it.name}${it.size ? `, size ${it.size}` : ''}${it.code ? ` (${it.code})` : ''}, ${money(it.price * it.qty)}\n  ${base}${it.href}`).join('\n')}\nSubtotal ${money(total)}`);
 }
 function addToBag(p, size) {
