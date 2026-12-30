@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Miss Fashion Boutique</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='24' font-family='serif' font-size='21' text-anchor='middle' fill='%23ff2d8f'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- GitHub Pages serves this for any missing address. Its links are relative, so they work one folder deep
+     (the site's own pages); move to root-relative links once the site has its own domain. -->
+<link rel="stylesheet" href="site.css?v=19">
+<style>
+/* Not found: the reason on the left, the way back on the right as a list of the shop's departments */
+.lost{display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;align-items:center;min-height:calc(100dvh - var(--navh,4.4rem));padding-block:4rem}
+.lost .code{font-family:var(--serif);font-size:.95rem;letter-spacing:.3em;color:var(--accent);margin-bottom:1rem}
+.lost h1{font-size:4.2rem;max-width:11ch;margin-bottom:1.2rem}
+.lost .why{max-width:26rem;font-size:1.05rem;margin-bottom:2rem}
+.ways{list-style:none;padding:0;border-top:1px solid var(--line)}
+.ways a{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .35s var(--ease),color .25s}
+.ways b{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1.1}
+.ways span{font-size:.92rem;opacity:.75}
+.ways svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.5;grid-area:1/2/3/3;transition:transform .35s var(--ease)}
+@media (hover:hover){
+  .ways a:hover{padding-left:.8rem;color:var(--accent)}
+  .ways a:hover svg{transform:translateX(.3rem)}
+}
+@media (max-width:820px){
+  .lost{grid-template-columns:1fr;gap:2.4rem;min-height:0;padding-block:3rem 3.6rem}
+  .lost h1{font-size:2.8rem}
+  .ways b{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+<main id="main" class="lost wrap paper">
+  <div>
+    <p class="code">404</p>
+    <h1>This page isn't here</h1>
+    <p class="why">The link may be old, or the page may have moved. Everything in the shop is one step away.</p>
+    <a class="btn" href="index.html">Back to the shop</a>
+  </div>
+  <ul class="ways" aria-label="Departments">
+    <li><a href="women.html"><b>Women</b><span>Bridal, party wear, casual</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li><a href="men.html"><b>Men's</b><span>Kurta shalwar, waistcoats, sherwani</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li><a href="kids.html"><b>Kids</b><span>Girls and boys</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li><a href="jewellery.html"><b>Jewellery</b><span>Sets, bangles, earrings</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    <li><a href="custom-order.html"><b>Custom orders</b><span>Made to your measurements</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+  </ul>
+</main>
+<script src="site-analytics.js?v=1"></script>
+<script src="site.js?v=11"></script>
+</body>
+</html>

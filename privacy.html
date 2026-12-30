@@ -30,6 +30,8 @@ html[data-live~=forms] [data-when=off]{display:none}
 .toc a{text-decoration:none;padding:.3rem 0 .3rem .9rem;border-left:1px solid var(--line);transition:border-color .25s,color .25s}
 .toc a:hover{border-color:var(--ink)}
 .toc a.on{border-color:var(--accent);color:var(--accent);font-weight:500}
+.choice{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.6rem;margin:1.2rem 0;padding:1rem 1.2rem;border:1px solid var(--line)}
+.choice p{margin:0}
 .doc section{scroll-margin-top:calc(var(--navh,4.4rem) + 1.2rem);padding-bottom:2.6rem}
 .doc h2{font-size:2rem;margin-bottom:1rem}
 .doc h3{font-family:var(--sans);font-size:1rem;font-weight:600;letter-spacing:0;margin:1.4rem 0 .4rem}
@@ -60,7 +62,7 @@ html[data-live~=forms] [data-when=off]{display:none}
   <p class="when">In effect from December 29, 2026</p>
 </header>
 <div class="short wrap">
-  <div><h2>No tracking</h2><p>Our website sets no cookies, runs no analytics and shows no ads. It only asks for your details when you ask about a piece, send a custom order<span data-when="checkout"> or check out</span>.</p></div>
+  <div><h2>No cookies</h2><p>Our website sets no cookies and shows no ads. It counts visits so we can see what's working, and you can <a href="#choices">turn that off</a>. It only asks for your details when you ask about a piece, send a custom order<span data-when="checkout"> or check out</span>.</p></div>
   <div><h2>Your bag stays with you</h2><p>Your bag and saved pieces are kept in your own browser. They aren't sent to us until you choose to send us your order.</p></div>
   <div><h2>Only what you send us</h2><p>If you message or call us, we use what you tell us to answer you and fill your order. We never sell it.</p></div>
 </div>
@@ -79,23 +81,35 @@ html[data-live~=forms] [data-when=off]{display:none}
     <section id="who">
       <h2>Who we are</h2>
       <p>Miss Fashion Boutique ("we", "us") is a clothing and jewellery shop at Unit 15, 2275 Britannia Road West, Mississauga, Ontario L5M 2G6. This policy covers our website and the orders and messages that come to us through it. We follow Canada's Personal Information Protection and Electronic Documents Act (PIPEDA).</p>
-      <p>Our website and product catalogue are built and run for us by STOHRX, which acts as our service provider. STOHRX's dashboard is where we keep our product list: names, photos, prices, sizes and descriptions. <span data-when="off">It doesn't hold any information about the people who visit our site.</span><span data-when="forms">It also holds the questions, custom order requests<span data-when="checkout"> and orders</span> you send us through the site.</span></p>
+      <p>Our website and product catalogue are built and run for us by STOHRX, which acts as our service provider. STOHRX's dashboard is where we keep our product list: names, photos, prices, sizes and descriptions, and our <a href="#stats">visitor statistics</a>.<span data-when="forms">It also holds the questions, custom order requests<span data-when="checkout"> and orders</span> you send us through the site.</span></p>
     </section>
 
     <section id="site">
       <h2>Our website</h2>
       <h3>What it keeps in your browser</h3>
-      <p>To make the bag and the heart button work, the site saves a few things in your own browser's storage. They stay on your device and are never sent to us.</p>
+      <p>To make the bag and the heart button work, and to count visits, the site saves a few things in your own browser's storage (not cookies). The bag, saved pieces and catalogue stay on your device and are never sent to us; the visitor statistics codes go with the counts described below.</p>
       <table>
         <thead><tr><th>What</th><th>Why</th><th>How long</th></tr></thead>
         <tbody>
           <tr><td>Your bag (<code>mf-bag</code>)</td><td>The pieces, sizes and quantities you add, so your bag is still there on your next visit</td><td>Until you remove them or clear your browser's data</td></tr>
           <tr><td>Saved pieces (<code>mf-wish</code>)</td><td>The pieces you heart</td><td>Until you un-heart them or clear your browser's data</td></tr>
           <tr><td>The catalogue (<code>mf-cat-v1</code>)</td><td>A copy of our product list, so pages open faster as you move around</td><td>Until you close the tab. It is refreshed every two minutes</td></tr>
+          <tr><td>Visitor statistics for this tab (<code>mf_sid</code>, <code>mf_mode</code>, <code>mf_ref_sent</code>, <code>mf_campaign_sent</code>)</td><td>A random code for this tab, so the statistics count one visit rather than every page separately; whether fuller statistics apply to your visit (see below); and notes that the website you came from and any campaign tag have already been counted</td><td>Until you close the tab</td></tr>
+          <tr><td>Returning-browser code (<code>mf_vid</code>)</td><td>A random code for this browser and the date it was last seen, so we can tell when the same browser comes back. Only set for visitors in Canada outside Quebec</td><td>Until you clear your browser's site data, turn statistics off, or visit from outside that area; replaced after 12 months without a visit</td></tr>
+          <tr><td>Your choice (<code>mf_analytics_optout</code>)</td><td>That you turned visitor statistics off (only set if you do)</td><td>Until you turn them back on or clear your browser's site data</td></tr>
         </tbody>
       </table>
       <h3>What it doesn't do</h3>
-      <p>No cookies, no visitor statistics, and no advertising or social media trackers. We don't know who you are when you browse.</p>
+      <p>No cookies, and no advertising or social media trackers. We don't know who you are when you browse.</p>
+      <h3 id="stats">Visitor statistics</h3>
+      <p>Our site counts visits so we can see, in totals, what is working: which pages are viewed and for how long, the kind of device (phone, tablet or computer) and the website you came from. The counts are sent to STOHRX, our website provider. Nothing you type is recorded, and nothing is used for advertising or shared with anyone else. The statistics are off if your browser sends a Global Privacy Control or Do Not Track signal, and you can turn them off for this browser in <a href="#choices">Your choices</a>.</p>
+      <p><b>For everyone,</b> the counts are tied to a random code that lasts until you close the tab, and are not connected to your name, email address, phone number or IP address.</p>
+      <p><b>If you are in Canada outside Quebec,</b> our site asks STOHRX's server once per tab whether your visit appears to come from there. The country and province your connection appears to come from are checked to answer that, and are not stored. If it does, your browser also keeps a random code (not a cookie) so we can tell when the same browser comes back, and we count, as totals by page and part of the page: what is tapped or clicked and roughly where on it, how long each part stays on screen, how far down people scroll and how tall their screen is, and on computers, where the mouse moves. If your visit came from a link with a campaign tag (for example one of our emails), we note the campaign's name; the tag names the campaign, not you. Everywhere else, or if we can't tell, only the counts for this tab are kept.</p>
+      <p><b>Turning it off</b> stops anything about your browsing from being counted or sent and removes the random code from your browser. If your browser held a returning-browser code, one message is also sent to STOHRX asking it to delete what it holds for that code.</p>
+      <div class="choice" id="choices">
+        <p><b>Visitor statistics</b> <span id="statsState">On for this browser.</span></p>
+        <button type="button" class="btn line" id="statsBtn" hidden>Turn off</button>
+      </div>
       <h3>What the services behind the page can see</h3>
       <p>Like any website, loading our pages means your browser connects to the services that deliver them. Each of them receives your IP address and basic browser details as part of that connection, and handles them under its own privacy policy:</p>
       <ul>
@@ -123,7 +137,7 @@ html[data-live~=forms] [data-when=off]{display:none}
           <span data-when="forms">They are sent to us through STOHRX's dashboard, which stores them and emails us and you to say the request arrived. Before a photo is sent, your browser makes it smaller, which also removes hidden details such as where it was taken. A photo your browser can't read, such as some iPhone photos on a computer, is sent as it is.</span></li>
         <li data-when="checkout"><b>When you check out:</b> your name, email, phone number and the pieces you order, and for delivery, your address. You pay by card through Stripe, and we never see your card number. Your order is kept in STOHRX's dashboard, which emails you about it. If you choose to pay in the shop, nothing is charged online.</li>
       </ul>
-      <p>We use this only to answer you, confirm sizes, prices and availability, take payment, make or alter your piece, and get it to you. We don't add you to a mailing list and we don't send marketing messages.</p>
+      <p>We use this only to answer you, confirm sizes, prices and availability, take payment, make or alter your piece, and get it to you. We don't send you marketing messages unless you ask for them<span data-when="checkout">, or you buy from us online: then we may email you about new pieces and sales for up to two years after your purchase, and every email has a link to stop them</span>.</p>
       <p>Please don't send full card numbers on WhatsApp or by text.</p>
     </section>
 
@@ -133,7 +147,7 @@ html[data-live~=forms] [data-when=off]{display:none}
         <li><b>WhatsApp</b> (Meta) carries your messages, under <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">WhatsApp's privacy policy</a>.</li>
         <li><b>The courier</b> delivering your order receives your name, address and phone number.</li>
         <li><b>Your payment provider or bank</b> handles your payment, under its own terms.</li>
-        <li><b>STOHRX</b> runs our website and catalogue for us. <span data-when="off">It doesn't receive your messages or orders.</span><span data-when="forms">It receives your questions about pieces, your custom order requests<span data-when="checkout"> and orders</span> from the site, and uses Cloudflare to store photos and send emails. It doesn't receive your WhatsApp messages.</span></li>
+        <li><b>STOHRX</b> runs our website and catalogue for us. <span data-when="off">It doesn't receive your messages or orders.</span>It receives our <a href="#stats">visitor statistics</a>. <span data-when="forms">It also receives your questions about pieces, your custom order requests<span data-when="checkout"> and orders</span> from the site, and uses Cloudflare to store photos and send emails. It doesn't receive your WhatsApp messages.</span></li>
         <li data-when="checkout"><b>Stripe</b> handles card payments, under <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe's privacy policy</a>.</li>
         <li data-when="checkout"><b>Canada Post</b> gives us shipping prices for the address you enter, and carries parcels we send with it.</li>
       </ul>
@@ -142,6 +156,7 @@ html[data-live~=forms] [data-when=off]{display:none}
 
     <section id="keep">
       <h2>How long we keep it</h2>
+      <p>Visitor statistics: the visit records are kept for 90 days and the tap and scroll totals for 13 months. Each returning browser's summary (the day it was first seen, the days it visited, the first website and campaign that sent it) is kept for 13 months after that browser's last visit. Then they are deleted.</p>
       <p>We keep your messages and order details for as long as we need them to complete your order and handle any questions about it afterwards. We keep records of each sale for six years, as Canadian tax rules require. Measurements are kept so we can make you something again, unless you ask us to delete them.</p>
     </section>
 
@@ -149,6 +164,7 @@ html[data-live~=forms] [data-when=off]{display:none}
       <h2>Your choices and rights</h2>
       <ul>
         <li>Clear your bag and saved pieces at any time by removing them, or by clearing this site's data in your browser.</li>
+        <li>Turn visitor statistics off or on for this browser in <a href="#choices">Your choices</a>.</li>
         <li>Ask to see the information we hold about you, or to have it corrected.</li>
         <li>Ask us to delete your messages, photos and measurements, except where we have to keep a sale record.</li>
         <li>Withdraw your consent at any time, though we may then be unable to complete an order.</li>
@@ -168,6 +184,7 @@ html[data-live~=forms] [data-when=off]{display:none}
   </div>
 </div>
 </main>
+<script src="site-analytics.js?v=1"></script>
 <script src="site.js?v=11"></script>
 <script>
 // The contents on the left mark the section you are reading
@@ -176,6 +193,21 @@ const toc = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
 }), { rootMargin: '-30% 0px -60% 0px' });
 document.querySelectorAll('.doc section').forEach(s => toc.observe(s));
+
+// Your choices: the visitor statistics switch (site-analytics.js keeps the choice)
+(() => {
+  const a = window.mfAnalytics, state = document.getElementById('statsState'), btn = document.getElementById('statsBtn');
+  if (!a || !state || !btn) return;
+  const draw = () => {
+    if (a.signalOptOut()) { btn.hidden = true; state.textContent = 'Off: your browser is asking sites not to track it (Global Privacy Control or Do Not Track).'; return; }
+    const off = a.isOptedOut();
+    state.textContent = off ? 'Off for this browser.' : 'On for this browser.';
+    btn.textContent = off ? 'Turn on' : 'Turn off';
+    btn.hidden = false;
+  };
+  btn.addEventListener('click', () => { a.setOptOut(!a.isOptedOut()); draw(); });
+  draw();
+})();
 </script>
 </body>
 </html>

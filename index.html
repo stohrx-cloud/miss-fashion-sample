@@ -60,7 +60,7 @@
 .arrows button:hover{background:var(--ink);color:var(--bg)}
 .arrows svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.6}
 
-/* New: the shop's own photos, each one a product */
+/* Featured: the shop's own photos, each one a product */
 .floor{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem;padding-block:6rem}
 .floor .big{grid-column:1/6;grid-row:1/3}
 .floor .txt{grid-column:7/13;align-self:end;padding-bottom:1rem}
@@ -138,7 +138,7 @@
 </head>
 <body>
 <main id="main">
-<section class="hero">
+<section class="hero" data-heat="top">
   <div class="say wrap">
     <h1>Bridal, party and everyday Pakistani wear</h1>
     <p class="where"><a href="#visit">Unit 15, 2275 Britannia Rd W, Mississauga</a></p>
@@ -150,7 +150,7 @@
         <ul><li><a href="women.html#bridal">Bridal</a></li><li><a href="women.html#party-wear">Party wear</a></li><li><a href="women.html#casual">Casual</a></li><li><a href="women.html#accessories">Accessories</a></li><li><a href="women.html#unstitched">Unstitched</a></li></ul></div>
     </div>
     <div class="dept" data-dept="mens">
-      <a class="ph" href="men.html" tabindex="-1" aria-hidden="true"><video src="img/mens-kurta.mp4" poster="img/mens-kurta.webp" width="480" height="848" autoplay muted loop playsinline></video></a>
+      <a class="ph" href="men.html" tabindex="-1" aria-hidden="true"><img src="img/mens-kurta-brown.webp" alt="" width="1024" height="1536"></a>
       <div class="cap"><h2><a href="men.html">Men's</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h2>
         <ul><li><a href="men.html#kurta-shalwar-trouser">Kurta shalwar</a></li><li><a href="men.html#waistcoat">Waistcoat</a></li><li><a href="men.html#prince-coat">Prince coat</a></li><li><a href="men.html#sherwani">Sherwani</a></li><li><a href="men.html#shoes">Shoes</a></li><li><a href="men.html#accessories">Accessories</a></li></ul></div>
     </div>
@@ -167,22 +167,22 @@
   </div>
 </section>
 
-<section class="newin wrap tint" aria-labelledby="new-h" hidden>
+<section class="newin wrap tint" data-heat="new-in" aria-labelledby="new-h" hidden>
   <div class="sechead"><h2 id="new-h">New in</h2>
     <div class="arrows"><button type="button" data-dir="-1" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-dir="1" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </div>
   <div class="rail"></div>
 </section>
 
-<section class="floor wrap" aria-labelledby="floor-h">
+<section class="floor wrap" data-heat="featured" aria-labelledby="floor-h">
   <figure class="big rv" data-sku="MF-W-2613"><a href="women.html#party-wear"><span><img src="img/shop-haldi.webp" alt="Mehndi-yellow organza dress with pearl, sequin and gold thread work across the bodice" loading="lazy" width="1324" height="1400"></span></a></figure>
-  <div class="txt rv"><h2 id="floor-h">New</h2></div>
+  <div class="txt rv"><h2 id="floor-h">Featured</h2></div>
   <figure class="sm rv" data-sku="MF-W-2607"><a href="women.html#party-wear"><span><img src="img/shop-mustard.webp" alt="Mustard kameez with silver beadwork and a beaded dupatta border" loading="lazy" width="1319" height="1400"></span><figcaption>Mustard kameez, silver beadwork</figcaption></a></figure>
   <figure class="sm rv" data-sku="MF-W-2612"><a href="women.html#bridal"><span><img src="img/shop-emerald.webp" alt="Emerald net dupatta with a gold and pink embroidered border" loading="lazy" width="1360" height="1400"></span><figcaption>Emerald net, tilla border</figcaption></a></figure>
   <figure class="sm rv" data-sku="MF-W-2609"><a href="women.html#bridal"><span><img src="img/shop-silver.webp" alt="Ice-blue bridal dress covered in silver handwork" loading="lazy" width="1152" height="1400"></span><figcaption>Ice-blue bridal, silver handwork</figcaption></a></figure>
 </section>
 
-<section class="fit wrap deep" aria-labelledby="fit-h">
+<section class="fit wrap deep" data-heat="made-to-measure" aria-labelledby="fit-h">
   <div class="rv">
     <h2 id="fit-h">Made to measure</h2>
     <p>Send us a photo of the piece and your measurements, and we will arrange it.</p>
@@ -215,6 +215,7 @@
   </div>
 </section>
 </main>
+<script src="site-analytics.js?v=1"></script>
 <script src="site.js?v=11"></script>
 <script>
 // Home page: the departments' category links and the New in row come from the dashboard; the shop photos open their products.
