@@ -282,7 +282,17 @@ setNavH(); addEventListener('resize', setNavH);
 /* ---- Bag: kept in this browser, sent to the shop as a WhatsApp order ---- */
 let bag = [];
 try { bag = JSON.parse(localStorage.getItem('mf-bag')) || []; } catch (e) {}
-bag = Array.isArray(bag) ? bag.filter(it => it && it.id && it.qty > 0) : [];   // drops bags saved by the old sample
+bag = Array.isArray(bag) ? bag.filter(it => it && typeof it.id === 'string' && it.qty >= 1)   // drops bags saved by the old sample
+  .map(it => ({ ...it, qty: Math.min(Math.floor(it.qty), 99), href: 'product.html?id=' + encodeURIComponent(it.id) })) : [];
+// What's in the bag is only this browser's copy: names and prices are read again from the shop's list, so a stale or
+// edited copy never reaches the WhatsApp message. (Checkout prices everything again on the server either way.)
+catalog().then(({ items }) => {
+  bag = bag.flatMap(it => {
+    const p = items.find(p => p.id === it.id);
+    return p && p.price != null ? [{ ...it, name: p.name, price: p.price, img: p.images[0], code: p.code, href: p.href }] : [];
+  });
+  drawBag();
+}).catch(() => {});
 const bagEl = $('#bag');
 function drawBag() {
   try { localStorage.setItem('mf-bag', JSON.stringify(bag)); } catch (e) {}
