@@ -29,7 +29,8 @@
 .depts{display:grid;grid-template-columns:repeat(4,1fr);gap:.25rem}
 .dept{position:relative;overflow:hidden;aspect-ratio:3/4.3;background:var(--line);color:#fff;isolation:isolate}
 .dept>a.ph{position:absolute;inset:0;z-index:-1}
-.dept img{width:100%;height:100%;object-fit:cover;transform-origin:var(--ox,50%) var(--oy,50%);transition:transform 1.1s cubic-bezier(.2,.7,.2,1),transform-origin .7s cubic-bezier(.2,.7,.2,1),filter .6s}
+.dept video{object-position:50% 15%}   /* the face stays in a short tile (phones) */
+.dept :is(img,video){display:block;width:100%;height:100%;object-fit:cover;transform-origin:var(--ox,50%) var(--oy,50%);transition:transform 1.1s cubic-bezier(.2,.7,.2,1),transform-origin .7s cubic-bezier(.2,.7,.2,1),filter .6s}
 .dept::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.12) 45%,transparent 70%);transition:opacity .5s}
 .dept .cap{position:absolute;left:0;right:0;bottom:0;padding:1.4rem 1.4rem 1.3rem;transform:translateY(calc(100% - 4.4rem));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .dept h2{font-size:2.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.4rem}
@@ -40,7 +41,7 @@
 .dept li a{display:block;text-decoration:none;font-size:.88rem;padding:.3rem .75rem;border:1px solid rgba(255,255,255,.45);border-radius:99rem;backdrop-filter:blur(6px);background:rgba(0,0,0,.18);transition:background .25s,color .25s}
 .dept li a:hover{background:#fff;color:#000}
 @media (hover:hover){
-  .dept:hover img,.dept:focus-within img{transform:scale(1.22)}
+  .dept:hover :is(img,video),.dept:focus-within :is(img,video){transform:scale(1.22)}
   .dept:hover .cap,.dept:focus-within .cap{transform:none}
   .dept:hover ul,.dept:focus-within ul{opacity:1}
   .dept:hover::after{opacity:1.2}
@@ -144,12 +145,12 @@
   </div>
   <div class="depts">
     <div class="dept" data-dept="women">
-      <a class="ph" href="women.html" tabindex="-1" aria-hidden="true"><img src="https://images.pexels.com/photos/29460601/pexels-photo-29460601.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=1290&amp;fit=crop" alt="" width="900" height="1290" fetchpriority="high"></a>
+      <a class="ph" href="women.html" tabindex="-1" aria-hidden="true"><video src="img/womens-olive.mp4" poster="img/womens-olive.webp" width="480" height="848" autoplay muted loop playsinline></video></a>
       <div class="cap"><h2><a href="women.html">Women</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h2>
         <ul><li><a href="women.html#bridal">Bridal</a></li><li><a href="women.html#party-wear">Party wear</a></li><li><a href="women.html#casual">Casual</a></li><li><a href="women.html#accessories">Accessories</a></li><li><a href="women.html#unstitched">Unstitched</a></li></ul></div>
     </div>
     <div class="dept" data-dept="mens">
-      <a class="ph" href="men.html" tabindex="-1" aria-hidden="true"><img src="https://images.pexels.com/photos/12730010/pexels-photo-12730010.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=1290&amp;fit=crop" alt="" width="900" height="1290"></a>
+      <a class="ph" href="men.html" tabindex="-1" aria-hidden="true"><video src="img/mens-kurta.mp4" poster="img/mens-kurta.webp" width="480" height="848" autoplay muted loop playsinline></video></a>
       <div class="cap"><h2><a href="men.html">Men's</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h2>
         <ul><li><a href="men.html#kurta-shalwar-trouser">Kurta shalwar</a></li><li><a href="men.html#waistcoat">Waistcoat</a></li><li><a href="men.html#prince-coat">Prince coat</a></li><li><a href="men.html#sherwani">Sherwani</a></li><li><a href="men.html#shoes">Shoes</a></li><li><a href="men.html#accessories">Accessories</a></li></ul></div>
     </div>
@@ -196,7 +197,7 @@
 </section>
 
 <section class="visit wrap paper" id="visit" aria-labelledby="visit-h">
-  <div class="ph rv"><img src="img/shop-waistcoats.webp" alt="The waistcoat rail in the shop: brocade, velvet and embroidered waistcoats" loading="lazy" width="1400" height="590"></div>
+  <div class="ph rv"><img src="img/storefront.webp" alt="The Miss Fashion storefront at night, its sign lit above Unit 15" loading="lazy" width="1600" height="1200"></div>
   <div class="rv">
     <h2 id="visit-h">Visit the shop</h2>
     <address>Unit 15, 2275 Britannia Road West<br>Mississauga, Ontario L5M 2G6</address>
@@ -237,6 +238,9 @@ catalog().then(({ depts, items }) => {
     const cap = f.querySelector('figcaption'); if (cap) cap.insertAdjacentHTML('beforeend', `<b>${priceHTML(p)}</b>`);
   });
 }).catch(() => {});
+
+// Moving pictures only for those who haven't asked for less motion: the rest see each video's first frame.
+if (matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelectorAll('.dept video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
 
 if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
   document.querySelectorAll('.dept').forEach(d => d.addEventListener('pointermove', e => {
