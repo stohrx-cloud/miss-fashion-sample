@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://acbxdyvzyleinvbuqzdh.supabase.co" crossorigin>
 <link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=22">
+<link rel="stylesheet" href="site.css?v=23">
 <style>
 /* Hero: the headline and the shop's address, then the four departments as tall photos, wall to wall.
    Hovering one zooms its photo in toward the pointer (the zoom's centre follows it, so the photo always fills its tile)
@@ -25,7 +25,7 @@
 .status{display:inline-flex;align-items:center;gap:.5rem;margin-top:.4rem;font-weight:500}
 .status::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:currentColor;opacity:.45}
 .status.is-open::before{background:#1f9d55;opacity:1;box-shadow:0 0 0 .25rem rgba(31,157,85,.18)}
-.depts{display:grid;grid-template-columns:repeat(4,1fr);gap:.25rem}
+.depts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.25rem}   /* as many tiles as departments */
 .dept{position:relative;overflow:hidden;aspect-ratio:3/4.3;background:var(--line);color:#fff;isolation:isolate}
 .dept>a.ph{position:absolute;inset:0;z-index:-1}
 .dept video{object-position:50% 15%}   /* the face stays in a short tile (phones) */
@@ -92,6 +92,7 @@
 .visit .ph:hover img{transform:scale(1.04)}
 .visit h2{font-size:3rem;margin-bottom:1.4rem}
 .visit address{font-style:normal;margin-bottom:.6rem;font-size:1.05rem}
+.visit .vline{opacity:.8;margin-bottom:.4rem;max-width:30rem}
 .visit .status{margin-bottom:1.4rem}
 .hours{width:100%;max-width:23rem;border-collapse:collapse;margin-bottom:1.8rem}
 .hours td{padding:.45rem 0;border-bottom:1px solid var(--line)}
@@ -104,7 +105,7 @@
   .say{grid-template-columns:1fr;gap:1rem;margin-bottom:1.6rem}
   .say h1{font-size:2.7rem}
   .say .where{justify-self:start;text-align:left;font-size:.97rem}
-  .depts{grid-template-columns:1fr 1fr;gap:.25rem}
+  .depts{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:.25rem}
   .dept:first-child,.dept:last-child{grid-column:1/-1;aspect-ratio:4/3.4}
   .dept .cap{transform:none;padding:1rem}
   .dept h2{font-size:1.6rem}
@@ -137,11 +138,11 @@
 <body>
 <main id="main">
 <section class="hero" data-heat="top">
-  <div class="say wrap">
+  <div class="say wrap" data-block="intro">
     <h1>Bridal, party and everyday Pakistani wear</h1>
     <p class="where"><a href="#visit">Unit 15, 2275 Britannia Rd W, Mississauga</a></p>
   </div>
-  <div class="depts">
+  <div class="depts" data-block="shopGrid" data-dept-order>
     <div class="dept" data-dept="women">
       <a class="ph" href="women.html" tabindex="-1" aria-hidden="true"><video src="img/womens-olive.mp4" poster="img/womens-olive.webp" width="480" height="848" autoplay muted loop playsinline></video></a>
       <div class="cap"><h2><a href="women.html">Women</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h2>
@@ -165,28 +166,28 @@
   </div>
 </section>
 
-<section class="newin wrap tint" data-heat="new-in" aria-labelledby="new-h">
+<section class="newin wrap tint" data-heat="new-in" data-block="shop" aria-labelledby="new-h">
   <div class="sechead"><h2 id="new-h">New in</h2>
     <div class="arrows"><button type="button" data-dir="-1" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-dir="1" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </div>
   <div class="rail"><div class="pc sk"></div><div class="pc sk"></div><div class="pc sk"></div><div class="pc sk"></div></div>
 </section>
 
-<section class="floor wrap" data-heat="featured" aria-labelledby="floor-h">
+<section class="floor wrap" data-heat="featured" data-block="body" aria-labelledby="floor-h">
   <figure class="big rv" data-sku="MF-W-2613"><a href="women.html#party-wear"><span><img src="img/shop-haldi.webp" alt="Mehndi-yellow organza dress with pearl, sequin and gold thread work across the bodice" loading="lazy" width="1324" height="1400"></span></a></figure>
   <div class="txt rv"><h2 id="floor-h">Featured</h2></div>
-  <figure class="sm rv" data-sku="MF-W-2607"><a href="women.html#party-wear"><span><img src="img/shop-mustard.webp" alt="Mustard kameez with silver beadwork and a beaded dupatta border" loading="lazy" width="1319" height="1400"></span><figcaption>Mustard kameez, silver beadwork</figcaption></a></figure>
+  <figure class="sm rv" data-sku="MF-W-2607" data-block="gallery"><a href="women.html#party-wear"><span><img src="img/shop-mustard.webp" alt="Mustard kameez with silver beadwork and a beaded dupatta border" loading="lazy" width="1319" height="1400"></span><figcaption>Mustard kameez, silver beadwork</figcaption></a></figure>
   <figure class="sm rv" data-sku="MF-W-2612"><a href="women.html#bridal"><span><img src="img/shop-emerald.webp" alt="Emerald net dupatta with a gold and pink embroidered border" loading="lazy" width="1360" height="1400"></span><figcaption>Emerald net, tilla border</figcaption></a></figure>
   <figure class="sm rv" data-sku="MF-W-2609"><a href="women.html#bridal"><span><img src="img/shop-silver.webp" alt="Ice-blue bridal dress covered in silver handwork" loading="lazy" width="1152" height="1400"></span><figcaption>Ice-blue bridal, silver handwork</figcaption></a></figure>
 </section>
 
-<section class="fit wrap deep" data-heat="made-to-measure" aria-labelledby="fit-h">
+<section class="fit wrap deep" data-heat="made-to-measure" data-block="quote" aria-labelledby="fit-h">
   <div class="rv">
     <h2 id="fit-h">Made to measure</h2>
     <p>Send us a photo of the piece and your measurements, and we will arrange it.</p>
     <a class="btn" href="custom-order.html">Start a custom order</a>
   </div>
-  <dl class="rv">
+  <dl class="rv" data-block="faqs">
     <div><dt>Bridal</dt><dd>Fitted and priced in the shop.</dd></div>
     <div><dt>Larger sizes</dt><dd>Clothes come in XS to 7XL. Waistcoats go up to a 54 inch chest, and bigger is made to order.</dd></div>
     <div><dt>Delivery</dt><dd>Anywhere in Canada and the US, or pick up in store.</dd></div>
@@ -194,11 +195,12 @@
   </dl>
 </section>
 
-<section class="visit wrap paper" id="visit" aria-labelledby="visit-h">
-  <div class="ph rv"><img src="img/storefront.webp" alt="The Miss Fashion storefront at night, its sign lit above Unit 15" loading="lazy" width="1600" height="1200"></div>
+<section class="visit wrap paper" id="visit" data-block="closing" aria-labelledby="visit-h">
+  <div class="ph rv" data-block="introBg"><img src="img/storefront.webp" alt="The Miss Fashion storefront at night, its sign lit above Unit 15" loading="lazy" width="1600" height="1200"></div>
   <div class="rv">
     <h2 id="visit-h">Visit the shop</h2>
-    <address>Unit 15, 2275 Britannia Road West<br>Mississauga, Ontario L5M 2G6</address>
+    <address data-block="visit">Unit 15, 2275 Britannia Road West<br>Mississauga, Ontario L5M 2G6</address>
+    <p class="vline">Delivery across Canada and the US, or pick up in store.</p>
     <p class="status"></p>
     <table class="hours">
       <tr><td>Monday</td><td>Closed</td></tr>
@@ -214,9 +216,11 @@
 </section>
 </main>
 <script src="site-analytics.js?v=1"></script>
-<script src="site.js?v=13"></script>
+<script src="site.js?v=16"></script>
 <script>
 // Home page: the departments' category links and the New in row come from the dashboard; the shop photos open their products.
+// Each Featured photo's own link (its department) before a piece's link replaces it: where a new photo goes.
+document.querySelectorAll('.floor figure').forEach(f => { f.dataset.home = f.querySelector('a').getAttribute('href'); });
 catalog().then(({ depts, items }) => {
   depts.forEach(d => {
     const ul = document.querySelector(`.dept[data-dept="${d.key}"] ul`);
@@ -225,17 +229,93 @@ catalog().then(({ depts, items }) => {
   // The newest pieces; when fewer than four are new, the latest pieces in stock fill the row (and it says so).
   const sec = document.querySelector('.newin'), rail = sec.querySelector('.rail');
   let row = items.filter(p => p.isNew && !p.soldOut).slice(0, 12);
-  if (row.length < 4) { row = items.filter(p => !p.soldOut).slice(0, 12); sec.querySelector('h2').textContent = 'Latest pieces'; }
+  if (row.length < 4) { row = items.filter(p => !p.soldOut).slice(0, 12); sec.querySelector('h2').textContent = 'Latest pieces'; sec.dataset.latest = 1; }
   rail.innerHTML = row.map(card).join('');
   sec.querySelector('.arrows').addEventListener('click', e => {
     const b = e.target.closest('button'); if (b) rail.scrollBy({ left: b.dataset.dir * rail.clientWidth * .75, behavior: 'smooth' });
   });
-  document.querySelectorAll('.floor [data-sku]').forEach(f => {
-    const p = items.find(p => p.code === f.dataset.sku); if (!p) return;
-    f.querySelector('a').href = p.href;
-    const cap = f.querySelector('figcaption'); if (cap) cap.insertAdjacentHTML('beforeend', `<b>${priceHTML(p)}</b>`);
-  });
+  linkFeatured(items);
 }).catch(() => {});
+
+// A Featured photo shows its piece (data-sku: the product's code): the link and the price under the caption.
+function linkFeatured(items) {
+  document.querySelectorAll('.floor figure').forEach(f => {
+    const p = f.dataset.sku && items.find(p => p.code === f.dataset.sku), cap = f.querySelector('figcaption');
+    if (cap) cap.querySelectorAll('b').forEach(b => b.remove());
+    if (!p) return;
+    f.querySelector('a').href = p.href;
+    if (cap) cap.insertAdjacentHTML('beforeend', `<b>${priceHTML(p)}</b>`);
+  });
+}
+
+/* The home page's boxes in the Site Editor (page "home"):
+     Intro Text        intro { heading, body }           the big heading and the address line under it
+     Shop Preview Grid shopGrid [{ dept, image, cap }]   the department tiles (photo and name; dept says which)
+     Shop Intro        shop { eyebrow, heading, body }    the New in row's heading
+     Text & Photo      body { eyebrow, heading, paragraphs, mainImage }   Featured: its heading and the big photo
+     Photo Gallery     gallery [url]                     Featured's three smaller photos
+     (photoLinks)      { "<photo>": { sku, href, caption, alt } }  which piece each Featured photo shows; set with
+                       the seed, not in the editor, so a new photo links to its department until a piece is named
+     Request a Quote   quote { heading, body }           Made to measure
+     FAQs              faqs [{ question, answer }]       Made to measure's list
+     Come Find Us      closing { eyebrow, heading, body } Visit the shop's heading and its line (also the footer's)
+     Visit Info        visit { address, phone, hours }    on every page's footer too; hours one line per day group
+     Intro Background  introBg url                       the storefront photo */
+onContent((home, c) => {
+  if (c.intro) { put($('.hero h1'), c.intro.heading); put($('.hero .where a'), c.intro.body); }
+  (Array.isArray(c.shopGrid) ? c.shopGrid : []).forEach(cell => {
+    const tile = cell && cell.dept && $(`.dept[data-dept="${CSS.escape(cell.dept)}"]`); if (!tile) return;
+    put($('h2 a', tile), cell.cap);
+    const u = local(cell.image), ph = $('.ph', tile), video = $('video', ph);
+    if (!u || (video ? video.getAttribute('poster') === u : $('img', ph).getAttribute('src') === u)) return;
+    ph.innerHTML = `<img src="${esc(u)}" alt="" width="900" height="1290">`;   // a new photo in place of the video too
+  });
+  if (c.shop) {
+    const sec = $('.newin'), head = $('.sechead', sec);
+    if (!sec.dataset.latest) put($('h2', head), c.shop.heading);
+    extra(head, 'eyebrow', c.shop.eyebrow, 'beforebegin');
+    extra(head, 'lede', c.shop.body);
+  }
+  const meta = u => (c.photoLinks || {})[local(u)] || null;
+  const showPiece = (fig, u) => {   // a photo, and what it says and links to
+    const m = meta(u), a = $('a', fig);
+    pic($('img', fig), u);
+    $('img', fig).alt = m && m.alt || '';
+    a.href = m && m.href || fig.dataset.home;
+    fig.dataset.sku = m && m.sku || '';
+    let cap = $('figcaption', fig);
+    if (m && filled(m.caption)) { if (!cap) { a.insertAdjacentHTML('beforeend', '<figcaption></figcaption>'); cap = $('figcaption', fig); } cap.textContent = m.caption; }
+    else if (cap) cap.remove();   // a caption belongs to its photo
+  };
+  if (c.body) {
+    const h = $('#floor-h');
+    put(h, c.body.heading);
+    extra(h, 'eyebrow', c.body.eyebrow, 'beforebegin');
+    $('.floor .txt').querySelectorAll('.lede').forEach(p => p.remove());
+    [...(c.body.paragraphs || [])].filter(filled).reverse().forEach(t => h.insertAdjacentHTML('afterend', `<p class="lede">${esc(t)}</p>`));
+    if (local(c.body.mainImage)) showPiece($('.floor .big'), c.body.mainImage);
+  }
+  if (Array.isArray(c.gallery)) document.querySelectorAll('.floor .sm').forEach((f, i) => {
+    const u = c.gallery[i]; f.hidden = !local(u);
+    if (local(u)) showPiece(f, u);
+  });
+  if (c.quote) { put($('#fit-h'), c.quote.heading); put($('.fit .rv > p'), c.quote.body); }
+  const rows = (Array.isArray(c.faqs) ? c.faqs : []).filter(r => r && filled(r.question));
+  if (rows.length) $('.fit dl').innerHTML = rows.map(r => `<div><dt>${esc(r.question)}</dt><dd>${esc(r.answer || '')}</dd></div>`).join('');
+  if (c.closing) {
+    const h = $('#visit-h');
+    put(h, c.closing.heading);
+    extra(h, 'eyebrow', c.closing.eyebrow, 'beforebegin');
+    if (filled(c.closing.body)) $('.visit .vline').textContent = c.closing.body.trim();
+  }
+  const v = c.visit || {}, hrs = parseHours(v.hours);
+  if (filled(v.address)) $('.visit address').innerHTML = lines2(v.address);
+  extra($('.visit address'), 'eyebrow', v.eyebrow, 'beforebegin');
+  if (filled(v.phone)) { const a = $('.visit .acts a[href^="tel:"]'); a.textContent = 'Call ' + v.phone.trim(); a.href = telHref(v.phone); }
+  if (hrs) $('.visit .hours').innerHTML = hrs.lines.map(([d, t]) => `<tr><td>${esc(d)}</td><td>${esc(t)}</td></tr>`).join('');
+  pic($('.visit .ph img'), c.introBg);
+  catalog().then(({ items }) => linkFeatured(items)).catch(() => {});
+});
 
 // Moving pictures only for those who haven't asked for less motion: the rest see each video's first frame.
 if (matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelectorAll('.dept video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });

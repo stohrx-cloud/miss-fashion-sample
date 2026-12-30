@@ -9,6 +9,22 @@ const LETTERS = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', '3XL', '4XL', '5XL', '
 const sizeRank = s => LETTERS.includes(s) ? LETTERS.indexOf(s) : isFinite(s) ? 100 + +s : 1000;
 const sortSizes = list => [...list].sort((a, b) => sizeRank(a) - sizeRank(b) || a.localeCompare(b));
 
+/* A department page's boxes in the Site Editor (page women, men, kids or jewellery):
+     Intro Text    intro { heading, body }   the page's heading, and a line under it
+     Text & Photo  body { eyebrow, heading, paragraphs, mainImage, ctaText }   the Made to measure tile in the grid */
+onContent((home, c) => {
+  if (c.intro) { const h = $('.band h1'); put(h, c.intro.heading); extra(h, 'lede', c.intro.body); }
+  if (c.body) [$('#promo').content.querySelector('.promo'), ...document.querySelectorAll('.grid .promo')].forEach(tile => {
+    const h = $('h2', tile), b = c.body;
+    put(h, b.heading);
+    extra(h, 'eyebrow', b.eyebrow, 'beforebegin');
+    const paras = (b.paragraphs || []).filter(filled);
+    if (paras.length) { tile.querySelectorAll('div > p').forEach(p => p.remove()); h.insertAdjacentHTML('afterend', paras.map(t => `<p>${esc(t)}</p>`).join('')); }
+    put($('.btn', tile), b.ctaText);
+    pic($('img', tile), b.mainImage);
+  });
+});
+
 (function shop() {
   const main = $('main[data-dept]'), grid = $('.grid'), chips = $('.chips'), subs = $('.subs'), aside = $('.facets');
   const state = { cat: 'all', type: 'all', sort: 'Featured', f: { sizes: new Set(), colours: new Set(), band: new Set() } };
@@ -27,7 +43,8 @@ const sortSizes = list => [...list].sort((a, b) => sizeRank(a) - sizeRank(b) || 
 
     chips.innerHTML = [{ key: 'all', label: 'All', n: items.length }, ...cats.map(c => ({ ...c, n: items.filter(p => p.cat === c).length }))].map(c => {
       const pic = c.key === 'all' ? `<i class="all">${c.n}</i>`
-        : `<i><img src="${esc(img(c.image || (items.find(p => p.cat === c) || {}).images?.[0], 300))}" alt="" width="300" height="400"></i>`;
+        : `<i><img src="${esc(img(c.image || (items.find(p => p.cat === c) || {}).images?.[0], 300))}" alt="" width="300" height="400">${
+          c.hover ? `<img class="alt" src="${esc(img(c.hover, 300))}" alt="" width="300" height="400" loading="lazy">` : ''}</i>`;   // the cover's second photo (Products > category cover), shown on hover
       return `<button type="button" data-k="${c.key}" aria-pressed="false">${pic}<b>${esc(c.label)}</b>${c.key === 'all' ? '' : `<span>${c.n}</span>`}</button>`;
     }).join('');
     $('#sort').innerHTML = sorts.map(s => `<option>${s}</option>`).join('');

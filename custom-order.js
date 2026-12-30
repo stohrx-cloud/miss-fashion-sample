@@ -1,3 +1,12 @@
+/* The page's boxes in the Site Editor (page custom-order):
+     Request a Quote     quote { heading, body }      the heading and the line under it
+     How It Works Steps  process [{ title, body }]    the numbered steps (a step's body follows its title) */
+onContent((home, c) => {
+  if (c.quote) { put($('.co-side h1'), c.quote.heading); put($('.co-side h1 + p'), c.quote.body); }
+  const steps = (Array.isArray(c.process) ? c.process : []).filter(s => s && filled(s.title));
+  if (steps.length) $('.co-side ol').innerHTML = steps.map(s => `<li>${esc(s.title.trim())}${filled(s.body) ? ' ' + esc(s.body.trim()) : ''}</li>`).join('');
+});
+
 // Custom order form. With LIVE.forms on it goes to the dashboard (photos to /api/site-upload, then
 // /api/quote-request, which emails the shop and the customer); off, it opens WhatsApp with the message filled in.
 const MAX_PHOTOS = 3;

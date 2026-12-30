@@ -124,7 +124,10 @@ body{padding-top:4.4rem}
 .chips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(4.4rem,6.6rem);gap:1.1rem;align-items:start;padding:.4rem;margin:-.4rem}
 .chips button{display:grid;justify-items:center;gap:.6rem;text-align:center;font-size:.92rem;line-height:1.25}
 .chips i{display:block;width:100%;aspect-ratio:3/4;border-radius:50% 50% 0 0/37.5% 37.5% 0 0;overflow:hidden;background:var(--line);font-style:normal;transition:border-radius .2s var(--ease)}   /* the arch as exactly half the width (not 99rem), so it eases back on the way out too */
-.chips i img{width:100%;height:100%;object-fit:cover;transition:transform .25s var(--ease)}
+.chips i{position:relative}
+.chips i img{width:100%;height:100%;object-fit:cover;transition:transform .25s var(--ease),opacity .25s}
+.chips i img.alt{position:absolute;inset:0;opacity:0}
+@media (hover:hover){.chips button:hover i img.alt{opacity:1}}
 @media (hover:hover){.chips button:hover img{transform:scale(1.08)}.chips button:hover i{border-radius:1.2rem 1.2rem 0 0}}
 .chips i.all{display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font-family:var(--serif);font-size:2rem;padding-top:.4rem}
 .chips b{font-weight:500;min-height:2.5em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}   /* always two lines tall: the row is one height whatever the names */
@@ -338,6 +341,10 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 
 /* Fade in as it scrolls into view */
 .rv{opacity:0;transition:opacity .45s ease}
+.in-editor .rv{opacity:1;transition:none}   /* in the Site Editor's preview: everything shows at once */
+/* Lines the Site Editor can add: a small heading above a heading, a line under one */
+.eyebrow{display:block;font-size:.76rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-bottom:.7rem}
+.lede{max-width:34rem;opacity:.85;margin-top:.8rem}
 .rv.in{opacity:1;transform:none}
 .rv+.rv{transition-delay:.05s}
 

@@ -1,3 +1,11 @@
+/* The page's box in the Site Editor (page inquiry): Request a Quote, quote { heading, body }, the heading and the line
+   under it, while the page is about one piece (with no piece named it says "Ask us about a piece"). */
+onContent((home, c) => {
+  if (!c.quote) return;
+  if (!$('#main').classList.contains('solo')) put($('.iq-form h1'), c.quote.heading);
+  put($('.iq-form > p'), c.quote.body);
+});
+
 // Inquiry page: inquiry.html?id=<product id>. With LIVE.forms on, it goes to the dashboard (/api/contact-lead,
 // source 'inquiry') with the piece and a link to it, and shows under Orders > Messages there.
 // Off, it opens WhatsApp with the same details filled in.

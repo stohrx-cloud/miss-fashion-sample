@@ -16,6 +16,17 @@ const dashPost = (path, body) => fetch(DASH + path, { method: 'POST', headers: {
   .then(async r => ({ ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) }));
 document.documentElement.dataset.live = Object.keys(LIVE).filter(k => LIVE[k]).join(' ');   // privacy.html shows the wording that matches
 const DEPT_PAGES = { women: 'women.html', mens: 'men.html', kids: 'kids.html', jewellery: 'jewellery.html' };
+// Which department category each page shows, by its id, so renaming one in the dashboard keeps its page.
+// One added later is matched by its name instead (Women -> women, Men's -> mens).
+const DEPT_IDS = { '13e58934-1d00-49ff-ac56-6391008df422': 'women', 'cc1d2948-ddcc-49ed-9156-015aefea644a': 'mens',
+  'd04b85af-9116-4d99-b7b0-2767ca9db90c': 'kids', '2c034e74-3b3e-4312-9cfd-0a5f358ab50e': 'jewellery' };
+// The site's own address (site.js sits at its root), this page's name in the dashboard's Site Editor (index = home),
+// and whether that editor is showing it (in its frame, or ?_preview): then nothing comes from the browser's saved copies.
+const SITE_BASE = new URL('.', document.currentScript.src).href;
+const PAGE = location.href.split(/[?#]/)[0].slice(SITE_BASE.length).replace(/\.html$/, '').replace(/^(index)?$/, 'home');
+const FRAMED = window.parent !== window;
+const PREVIEW = FRAMED || /[?&]_preview\b/.test(location.search);
+if (FRAMED) document.documentElement.classList.add('in-editor');
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -46,13 +57,13 @@ function priced(price, sale) {
 function shape(cats, rows) {
   const visible = cats.filter(c => c.visible !== false).sort((a, b) => a.sort_order - b.sort_order);
   const depts = visible.filter(c => !c.parent_id).map(d => {
-    const key = slug(d.name), stem = d.name.replace(/'s$/i, '');
+    const key = DEPT_IDS[d.id] || slug(d.name), stem = d.name.replace(/'s$/i, '');
     return {
       id: d.id, name: d.name, key, href: DEPT_PAGES[key], image: d.image_url,
       cats: visible.filter(c => c.parent_id === d.id).map(c => {
         // "Women's Accessories" reads "Accessories" on the Women page
         const label = sentence(c.name.replace(new RegExp(`^${stem}('s)?\\s+`, 'i'), ''));
-        return { id: c.id, name: c.name, label, key: slug(label), image: c.image_url };
+        return { id: c.id, name: c.name, label, key: slug(label), image: c.image_url, hover: c.hover_image_url };
       }),
     };
   });
@@ -87,13 +98,13 @@ function shape(cats, rows) {
 let _catalog;
 function catalog() {
   if (_catalog) return _catalog;
-  const key = 'mf-cat-v1';
-  try {
+  const key = 'mf-cat-v2';
+  if (!PREVIEW) try {
     const c = JSON.parse(sessionStorage.getItem(key));
     if (c && Date.now() - c.at < 120e3) return (_catalog = Promise.resolve(shape(c.cats, c.rows)));
   } catch (e) {}
   return (_catalog = Promise.all([
-    sb(`categories?tenant_id=eq.${TENANT}&select=id,name,parent_id,sort_order,image_url,visible&order=sort_order`),
+    sb(`categories?tenant_id=eq.${TENANT}&select=id,name,parent_id,sort_order,image_url,hover_image_url,visible&order=sort_order`),
     sb(`items?tenant_id=eq.${TENANT}&visible=eq.true&catalog_id=is.null&select=id,name,description,price,category,images,image_url,sku,stock,in_stock,attributes,created_at&order=sort_order.asc,created_at.desc`),
   ]).then(([cats, rows]) => {
     try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), cats, rows })); } catch (e) {}
@@ -144,12 +155,22 @@ document.addEventListener('click', e => {
 
 /* ---- Menu bar, mobile menu, footer: drawn here once for every page ---- */
 const here = location.pathname.split('/').pop() || 'index.html';
+const ddHTML = (k, n) => `<div class="dd" data-dept="${k}"><a class="go" href="${DEPT_PAGES[k]}"${here === DEPT_PAGES[k] ? ' aria-current="page"' : ''}>${esc(n)}</a></div>`;
+const footShop = list => list.map(([k, n]) => `<a href="${DEPT_PAGES[k]}">${esc(n)}</a>`).join('') + '<a href="custom-order.html">Custom orders</a>';
+function sortDeptBoxes(list) {
+  document.querySelectorAll('[data-dept-order]').forEach(box => {
+    box.querySelectorAll(':scope > [data-dept]').forEach(el => { if (!list.some(([k]) => k === el.dataset.dept)) el.remove(); });
+    list.forEach(([k]) => { const el = box.querySelector(`:scope > [data-dept="${k}"]`); if (el) box.append(el); });
+  });
+}
+// The departments in the dashboard's order (Products > categories), drawn at once from the last visit's list.
 const STATIC_DEPTS = [['women', 'Women'], ['mens', "Men's"], ['kids', 'Kids'], ['jewellery', 'Jewellery']];
+let DEPTS = STATIC_DEPTS;
+try { const m = JSON.parse(localStorage.getItem('mf-depts')); if (Array.isArray(m) && m.length) DEPTS = m.filter(([k]) => DEPT_PAGES[k]); } catch (e) {}
 document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="mark" href="index.html"${here === 'index.html' ? ' aria-current="page"' : ''}><img src="img/logo-light.png" alt="Miss Fashion Boutique, home" width="518" height="120"></a>
-  <nav class="links" aria-label="Main">${STATIC_DEPTS.map(([k, n]) =>
-    `<div class="dd" data-dept="${k}"><a class="go" href="${DEPT_PAGES[k]}"${here === DEPT_PAGES[k] ? ' aria-current="page"' : ''}>${n}</a></div>`).join('')}<a class="go" href="custom-order.html"${here === 'custom-order.html' ? ' aria-current="page"' : ''}>Custom orders</a></nav>
+  <nav class="links" aria-label="Main">${DEPTS.map(([k, n]) => ddHTML(k, n)).join('')}<a class="go" href="custom-order.html"${here === 'custom-order.html' ? ' aria-current="page"' : ''}>Custom orders</a></nav>
   <button type="button" class="bagbtn" aria-label="Bag, 0 items"><span class="bl" aria-hidden="true">Bag</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="n">0</span></button>
   <button type="button" class="menubtn" aria-expanded="false" aria-controls="sheet"><span></span><span></span><b class="vh">Menu</b></button>
 </header>
@@ -157,11 +178,11 @@ document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main">Ski
 document.body.insertAdjacentHTML('beforeend', `<footer>
   <div class="fcols">
     <div class="fbrand"><a class="mark" href="index.html"><img src="img/logo-light.png" alt="Miss Fashion Boutique" width="518" height="120" loading="lazy"></a></div>
-    <nav aria-label="Shop"><h2>Shop</h2>${STATIC_DEPTS.map(([k, n]) => `<a href="${DEPT_PAGES[k]}">${n}</a>`).join('')}<a href="custom-order.html">Custom orders</a></nav>
-    <div><h2>Visit</h2><p>Unit 15, 2275 Britannia Road West<br>Mississauga, Ontario L5M 2G6</p>
-      <p>Tue to Thu, 12 to 8 pm<br>Fri, 2 to 8 pm<br>Sat and Sun, 12 to 8 pm<br>Closed Mondays</p></div>
-    <div><h2>Contact</h2><a href="tel:+19058219886">905-821-9886</a><a href="${waLink()}" target="_blank" rel="noopener">WhatsApp 647-781-6969</a>
-      <p>Delivery across Canada and the US, or pick up in store.</p></div>
+    <nav aria-label="Shop" class="f-shop"><h2>Shop</h2>${footShop(DEPTS)}</nav>
+    <div><h2>Visit</h2><p class="f-addr">Unit 15, 2275 Britannia Road West<br>Mississauga, Ontario L5M 2G6</p>
+      <p class="f-hours">Tue to Thu, 12 to 8 pm<br>Fri, 2 to 8 pm<br>Sat and Sun, 12 to 8 pm<br>Closed Mondays</p></div>
+    <div><h2>Contact</h2><a class="f-phone" href="tel:+19058219886">905-821-9886</a><a href="${waLink()}" target="_blank" rel="noopener">WhatsApp 647-781-6969</a>
+      <p class="f-line">Delivery across Canada and the US, or pick up in store.</p></div>
   </div>
   <p class="fine"><span>&copy; ${new Date().getFullYear()} Miss Fashion Boutique</span><span class="legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://www.stohrx.ca/">Site by STOHRX</a></span></p>
 </footer>
@@ -184,10 +205,14 @@ document.body.insertAdjacentHTML('beforeend', `<footer>
 
 // Each department's categories drop down from the bar: photo tiles on a desktop, a list in the phone menu.
 const sheet = $('#sheet'), nav = $('.nav'), menuBtn = $('.menubtn');
-const plainSheet = () => { sheet.innerHTML = `<nav aria-label="Departments">${STATIC_DEPTS.map(([k, n]) => `<a class="sv" href="${DEPT_PAGES[k]}">${n}</a>`).join('')}</nav><a class="sv" href="custom-order.html">Custom orders</a><a class="sv" href="index.html#visit">Visit the shop</a>`; };
+const plainSheet = () => { sheet.innerHTML = `<nav aria-label="Departments">${DEPTS.map(([k, n]) => `<a class="sv" href="${DEPT_PAGES[k]}">${n}</a>`).join('')}</nav><a class="sv" href="custom-order.html">Custom orders</a><a class="sv" href="index.html#visit">Visit the shop</a>`; };
 plainSheet();
+if (DEPTS !== STATIC_DEPTS) sortDeptBoxes(DEPTS);
 catalog().then(({ depts }) => {
   if (!depts.some(d => d.href)) return;
+  const list = depts.filter(d => d.href).map(d => [d.key, d.name]);
+  try { localStorage.setItem('mf-depts', JSON.stringify(list)); } catch (e) {}
+  if (JSON.stringify(list) !== JSON.stringify(DEPTS)) orderDepts(list);
   depts.forEach(d => {
     const box = $(`.dd[data-dept="${d.key}"]`, nav);
     if (!box || !d.cats.length) return;
@@ -210,7 +235,7 @@ sheet.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false)
 // cross the gap), or while a key has moved focus into it. A click shuts it at once and it stays shut until the
 // pointer has left that department, so it never pops back under a pointer that has moved on.
 const shutAll = () => nav.querySelectorAll('.dd.open').forEach(dd => dd.classList.remove('open'));
-nav.querySelectorAll('.dd').forEach(dd => {
+function wireDD(dd) {
   let t = 0;
   const set = on => { clearTimeout(t); if (on) shutAll(); dd.classList.toggle('open', on); };
   dd.addEventListener('pointerenter', e => { clearTimeout(t); if (e.pointerType === 'mouse' && !dd.dataset.shut) t = setTimeout(() => set(true), 40); });
@@ -218,7 +243,25 @@ nav.querySelectorAll('.dd').forEach(dd => {
   dd.addEventListener('click', e => { if (!e.target.closest('a')) return; set(false); dd.dataset.shut = 1; e.target.blur(); });
   dd.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) set(true); });
   dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget)) set(false); });
-});
+}
+nav.querySelectorAll('.dd').forEach(wireDD);
+// Puts the departments in the dashboard's order wherever they are listed (and drops any it has hidden): the bar, the
+// footer, and any [data-dept-order] box of [data-dept] pieces (the home page's tiles).
+function orderDepts(list) {
+  DEPTS = list;
+  const links = $('.links', nav), custom = links.querySelector(':scope > a.go');
+  links.querySelectorAll('.dd').forEach(dd => { if (!list.some(([k]) => k === dd.dataset.dept)) dd.remove(); });
+  list.forEach(([k, n]) => {
+    let dd = $(`.dd[data-dept="${k}"]`, links);
+    if (!dd) { custom.insertAdjacentHTML('beforebegin', ddHTML(k, n)); dd = $(`.dd[data-dept="${k}"]`, links); wireDD(dd); }
+    $('a.go', dd).textContent = n;
+    links.insertBefore(dd, custom);
+  });
+  $('footer .f-shop').innerHTML = '<h2>Shop</h2>' + footShop(list);
+  if (sheet.querySelector('.sg') === null) plainSheet();
+  sortDeptBoxes(list);
+}
+
 
 // The bar is clear at the very top and frosted once the page is under it; it slides away while scrolling down and
 // comes back on the way up.
@@ -322,10 +365,49 @@ const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es
 const reveal = root => io && root.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el));
 reveal(document);
 
-/* ---- Shop hours, as [open, close] in 24h Toronto time, Sunday first. null = closed. ---- */
-const HOURS = [[12, 20], null, [12, 20], [12, 20], [12, 20], [14, 20], [12, 20]];
+/* ---- Shop hours, as [open, close] in 24h Toronto time (12.5 = 12:30), Sunday first. null = closed.
+   The Site Editor's Visit Info > Hours replaces them (parseHours below). ---- */
+let HOURS = [[12, 20], null, [12, 20], [12, 20], [12, 20], [14, 20], [12, 20]];
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const clock = h => (h % 12 || 12) + (h < 12 ? ' am' : ' pm');
+const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const clock = h => { const H = Math.floor(h), m = Math.round((h - H) * 60); return (H % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (H < 12 ? ' am' : ' pm'); };
+// "Tuesday to Thursday: 12 pm to 8 pm", one line per group of days ("Monday: Closed", "Sat and Sun: 11:30 am to 6 pm"):
+// the lines as typed ([days, times]) and the week they describe. null when nothing in it reads as hours.
+function parseHours(text) {
+  const day = w => { const i = DAYS.findIndex(d => w.trim().toLowerCase().startsWith(d.toLowerCase())); return i < 0 ? null : i; };
+  const week = Array(7).fill(null), lines = [];
+  let any = false;
+  for (const line of String(text || '').split('\n').map(l => l.trim()).filter(Boolean)) {
+    const cut = line.indexOf(':'); if (cut < 0) continue;
+    const days = line.slice(0, cut).trim(), times = line.slice(cut + 1).trim();
+    const set = new Set();
+    for (const part of days.split(/\s*(?:,|&|\band\b)\s*/i)) {
+      const [a, b] = part.split(/\s*(?:\bto\b|-|–|—)\s*/i).map(day);
+      if (a == null) continue;
+      if (b == null) set.add(a); else for (let d = a; ; d = (d + 1) % 7) { set.add(d); if (d === b) break; }
+    }
+    if (!set.size) continue;
+    lines.push([days, times]);
+    let span = null;
+    if (!/closed/i.test(times)) {
+      const t = [...times.matchAll(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/gi)].slice(0, 2);
+      if (t.length === 2) {
+        const h = ([, H, M, ap], fallback) => { const x = (+H % 12) + (+M || 0) / 60; return (ap || fallback || '').toLowerCase() === 'pm' ? x + 12 : x; };
+        let open = h(t[0], t[1][3]); const close = h(t[1]);
+        if (open >= close && !t[0][3]) open = h(t[0], 'am');
+        if (open < close) span = [open, close];
+      }
+    }
+    set.forEach(d => { week[d] = span; });
+    any = true;
+  }
+  return any ? { lines, week } : null;
+}
+// The footer's short form: "Tue to Thu, 12 to 8 pm", closed days last ("Closed Mondays").
+const shortDays = s => s.replace(/\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)[a-z]*\b/gi, '$1');
+const shortTimes = s => s.replace(/(\d)\s*(am|pm)\s*(to|-|–)\s*(\d[\d:]*)\s*\2/i, '$1 $3 $4 $2');
+const footHours = lines => [...lines.filter(([, t]) => !/closed/i.test(t)).map(([d, t]) => `${esc(shortDays(d))}, ${esc(shortTimes(t))}`),
+  ...lines.filter(([, t]) => /closed/i.test(t)).map(([d]) => 'Closed ' + esc(/\bto\b|-|–/.test(d) ? d : d.replace(/\b(Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day\b/gi, '$&s')))].join('<br>');   // "Closed Mondays", "Closed Monday to Wednesday"
 function hoursStatus(day, hour) {
   const t = HOURS[day];
   if (t && hour >= t[0] && hour < t[1]) return { open: true, text: `Open until ${clock(t[1])}` };
@@ -335,12 +417,90 @@ function hoursStatus(day, hour) {
     if (HOURS[d]) return { open: false, text: `Opens ${i === 1 ? 'tomorrow' : DAYS[d]} at ${clock(HOURS[d][0])}` };
   }
 }
-{
-  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+function drawStatus() {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
   const get = t => parts.find(p => p.type === t).value;
-  const s = hoursStatus(DAYS.indexOf(get('weekday')), +get('hour'));
-  document.querySelectorAll('.status').forEach(el => { el.textContent = s.text; el.classList.toggle('is-open', s.open); });
+  const s = hoursStatus(DAYS.indexOf(get('weekday')), +get('hour') + +get('minute') / 60);
+  document.querySelectorAll('.status').forEach(el => { el.textContent = s ? s.text : ''; el.classList.toggle('is-open', !!(s && s.open)); });
 }
+drawStatus();
+
+/* ---- Words and photos from the dashboard's Site Editor ----
+   Each page of the site is a row in pages (slug home, women, men, kids, jewellery, custom-order, inquiry) with its
+   boxes in page_sections 'content' rows, in the Site Editor's own block shapes (see the comments below). A box or
+   field left empty keeps what this page's HTML says. The last copy is kept in this browser and put on at once, then
+   the fresh one replaces it if anything changed. Products, categories and their order come from the catalogue. */
+const EDITOR_ORIGINS = ['https://app.stohrx.ca', 'http://localhost:3000'];
+// The site's own photos are saved in the editor by their full address (so its thumbnails show); here they're local.
+const local = u => String(u || '').trim().replace(/^https:\/\/stohrx-cloud\.github\.io\/miss-fashion-sample\//, '');
+const contentKey = 'mf-content-v1';
+let savedContent = null;
+if (!PREVIEW) try { savedContent = JSON.parse(localStorage.getItem(contentKey)); } catch (e) {}
+const freshContent = Promise.all([
+  sb(`pages?tenant_id=eq.${TENANT}&enabled=eq.true&select=id,slug`),
+  sb(`page_sections?tenant_id=eq.${TENANT}&section_key=eq.content&enabled=eq.true&select=page_id,config&order=display_order`),
+]).then(([pages, rows]) => {
+  const by = {};
+  pages.forEach(p => { by[p.slug] = Object.assign({}, ...rows.filter(r => r.page_id === p.id).map(r => r.config || {})); });
+  try { localStorage.setItem(contentKey, JSON.stringify(by)); } catch (e) {}
+  return by;
+});
+// fn(home's boxes, this page's boxes): now from the saved copy, and again when the fresh one differs.
+function onContent(fn) {
+  let seen = null;
+  const run = by => { const s = JSON.stringify(by || {}); if (s === seen) return; seen = s; fn((by || {}).home || {}, (by || {})[PAGE] || {}); };
+  if (savedContent) run(savedContent);
+  freshContent.then(run).catch(() => {});
+}
+const filled = v => typeof v === 'string' && v.trim() !== '';
+const put = (el, v) => { if (el && filled(v)) el.textContent = v.trim(); };
+const pic = (el, v) => { const u = local(v); if (el && u && el.getAttribute('src') !== u) { el.removeAttribute('srcset'); el.src = u; } };
+// An optional line (an eyebrow above a heading, a line under it): there while it has words, gone when emptied.
+function extra(anchor, cls, text, where = 'afterend', tag = 'p') {
+  if (!anchor) return;
+  const sib = where === 'afterend' ? anchor.nextElementSibling : anchor.previousElementSibling;
+  let el = sib && sib.classList.contains(cls) ? sib : null;
+  if (!filled(text)) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement(tag); el.className = cls; anchor.insertAdjacentElement(where, el); }
+  el.textContent = text.trim();
+}
+const lines2 = address => {   // "Unit 15, 2275 Britannia Road West, Mississauga, Ontario L5M 2G6" on two lines
+  const p = String(address).split(',').map(s => s.trim()).filter(Boolean);
+  return p.length > 2 ? esc(p.slice(0, -2).join(', ')) + '<br>' + esc(p.slice(-2).join(', ')) : esc(p.join(', '));
+};
+const telHref = phone => 'tel:+1' + String(phone).replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+
+// Every page: the footer and the shop hours, from the home page's Visit Info (address, phone, hours) and Come Find Us (its line).
+onContent(home => {
+  const v = home.visit || {}, hrs = parseHours(v.hours);
+  if (filled(v.address)) $('footer .f-addr').innerHTML = lines2(v.address);
+  if (filled(v.phone)) { const a = $('footer .f-phone'); a.textContent = v.phone.trim(); a.href = telHref(v.phone); }
+  if (hrs) { HOURS = hrs.week; $('footer .f-hours').innerHTML = footHours(hrs.lines); drawStatus(); }
+  put($('footer .f-line'), (home.closing || {}).body);
+});
+
+// Messages from the Site Editor's frame: which page this is, reload in place after a save, and scroll to a box.
+if (FRAMED) {
+  const path = '/' + location.href.split('#')[0].slice(SITE_BASE.length).replace(/([?&])_preview=[^&]*&?/, '$1').replace(/[?&]$/, '');
+  for (const origin of EDITOR_ORIGINS) try { window.parent.postMessage({ type: 'stohrx-page', path }, origin); } catch (e) {}
+  try {   // back where the editor was after its reload
+    const y = +sessionStorage.getItem('mf-preview-y'); sessionStorage.removeItem('mf-preview-y');
+    if (y > 0) { const until = Date.now() + 2500; (function go() { scrollTo({ top: y, behavior: 'instant' }); if (Math.abs(scrollY - y) > 2 && Date.now() < until) setTimeout(go, 100); })(); }
+  } catch (e) {}
+}
+addEventListener('message', e => {
+  if (!FRAMED || e.source !== window.parent || !EDITOR_ORIGINS.includes(e.origin) || !e.data) return;
+  if (e.data.type === 'stohrx-reload') {
+    e.source.postMessage({ type: 'stohrx-reloading' }, e.origin);
+    try { sessionStorage.setItem('mf-preview-y', String(Math.round(scrollY))); } catch (e2) {}
+    return location.reload();
+  }
+  if (e.data.type === 'stohrx-scroll-to' && typeof e.data.blockId === 'string') {
+    const id = CSS.escape(e.data.blockId);
+    const el = $(`[data-block="${id}"]`) || $(`[data-block="${CSS.escape(e.data.blockId.replace(/-\d+$/, ''))}"]`);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
 // Self-check: open any page with #selftest and look at the console.
 // The page's scrollbar, floating over the page (site.css hides the real one where there is a mouse). It shows while the
 // page scrolls or the mouse is near the right edge, and can be dragged; wheel, keys and touch scroll the page as ever.

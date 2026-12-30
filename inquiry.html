@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://acbxdyvzyleinvbuqzdh.supabase.co" crossorigin>
 <link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=22">
+<link rel="stylesheet" href="site.css?v=23">
 <style>
 /* Inquiry: the piece as a tag pinned beside a short form, on one card in the middle of the page */
 .iq{padding:4rem 4vw 6rem;display:grid;place-items:center}
@@ -47,7 +47,7 @@
 <main id="main" class="iq">
   <div class="iq-card">
     <aside class="iq-piece" aria-label="The piece you are asking about"><span class="ph"></span><div class="tag"><b>&nbsp;</b><small>&nbsp;</small><a>&nbsp;</a></div></aside>
-    <div class="iq-form">
+    <div class="iq-form" data-block="quote">
       <h1>Ask about this piece</h1>
       <p>Leave your details and we will get back to you about it.</p>
       <form id="iq" class="form" novalidate>
@@ -66,7 +66,7 @@
     document.querySelector('label[for=iq-msg]').textContent = 'Which piece, and what would you like to know?'; }</script>
 </main>
 <script src="site-analytics.js?v=1"></script>
-<script src="site.js?v=13"></script>
-<script src="inquiry.js?v=1"></script>
+<script src="site.js?v=16"></script>
+<script src="inquiry.js?v=2"></script>
 </body>
 </html>
