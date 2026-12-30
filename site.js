@@ -342,6 +342,45 @@ function hoursStatus(day, hour) {
   document.querySelectorAll('.status').forEach(el => { el.textContent = s.text; el.classList.toggle('is-open', s.open); });
 }
 // Self-check: open any page with #selftest and look at the console.
+// The page's scrollbar, floating over the page (site.css hides the real one where there is a mouse). It shows while the
+// page scrolls or the mouse is near the right edge, and can be dragged; wheel, keys and touch scroll the page as ever.
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  const de = document.documentElement, bar = document.createElement('div');
+  bar.className = 'sbar'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<i></i>';
+  document.body.append(bar);
+  const th = bar.firstChild;
+  let hideT = 0, size = 0, room = 0;
+  const draw = () => {
+    const h = innerHeight, H = de.scrollHeight, tall = bar.clientHeight || h;
+    bar.hidden = H <= h + 1;
+    size = Math.max(tall * h / H, 40); room = tall - size;
+    th.style.height = size + 'px';
+    th.style.transform = `translateY(${H > h ? scrollY / (H - h) * room : 0}px)`;
+  };
+  const show = () => { draw(); bar.classList.add('on'); clearTimeout(hideT); hideT = setTimeout(() => bar.matches(':hover') || bar.classList.remove('on'), 1000); };
+  addEventListener('scroll', show, { passive: true });
+  addEventListener('resize', draw);
+  new ResizeObserver(draw).observe(document.body);
+  addEventListener('pointermove', e => { if (e.clientX > innerWidth - 24) show(); }, { passive: true });
+  bar.addEventListener('pointerleave', show);
+  bar.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    const H = de.scrollHeight - innerHeight;
+    if (e.target !== th) {   // on the bar beside the thumb: a page up or down, like a real one
+      const y = th.getBoundingClientRect();
+      return scrollBy({ top: (e.clientY < y.top ? -1 : 1) * innerHeight * .9 });
+    }
+    const y0 = e.clientY, s0 = scrollY;
+    bar.setPointerCapture(e.pointerId); bar.classList.add('drag'); de.style.scrollBehavior = 'auto';
+    const move = ev => scrollTo(0, s0 + (ev.clientY - y0) * (H / (room || 1)));
+    const up = () => { bar.removeEventListener('pointermove', move); bar.classList.remove('drag'); de.style.scrollBehavior = ''; show(); };
+    bar.addEventListener('pointermove', move);
+    bar.addEventListener('pointerup', up, { once: true });
+    bar.addEventListener('pointercancel', up, { once: true });
+  });
+  draw();
+}
+
 if (location.hash === '#selftest') {
   console.assert(hoursStatus(2, 13).text === 'Open until 8 pm', 'Tue 1 pm');
   console.assert(hoursStatus(5, 13).text === 'Opens today at 2 pm', 'Fri 1 pm');
