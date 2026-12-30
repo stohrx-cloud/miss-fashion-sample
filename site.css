@@ -115,8 +115,8 @@ body{padding-top:4.4rem}
 .band h1{font-size:5rem}
 .chips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(4.4rem,6.6rem);gap:1.1rem;align-items:start;padding:.4rem;margin:-.4rem}
 .chips button{display:grid;justify-items:center;gap:.6rem;text-align:center;font-size:.92rem;line-height:1.25}
-.chips i{display:block;width:100%;aspect-ratio:3/4;border-radius:99rem 99rem 0 0;overflow:hidden;background:var(--line);font-style:normal;transition:border-radius .3s var(--ease)}
-.chips i img{width:100%;height:100%;object-fit:cover;transition:transform .35s var(--ease)}
+.chips i{display:block;width:100%;aspect-ratio:3/4;border-radius:50% 50% 0 0/37.5% 37.5% 0 0;overflow:hidden;background:var(--line);font-style:normal;transition:border-radius .2s var(--ease)}   /* the arch as exactly half the width (not 99rem), so it eases back on the way out too */
+.chips i img{width:100%;height:100%;object-fit:cover;transition:transform .25s var(--ease)}
 @media (hover:hover){.chips button:hover img{transform:scale(1.08)}.chips button:hover i{border-radius:1.2rem 1.2rem 0 0}}
 .chips i.all{display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font-family:var(--serif);font-size:2rem;padding-top:.4rem}
 .chips b{font-weight:500;min-height:2.5em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}   /* always two lines tall: the row is one height whatever the names */
@@ -143,7 +143,7 @@ body{padding-top:4.4rem}
 .promo{grid-column:span 2;display:grid;grid-template-columns:1fr auto;gap:1.8rem;align-items:center;padding:2.2rem 2.4rem}
 .promo h2{font-size:2.3rem;margin-bottom:.8rem}
 .promo p{max-width:21rem;margin-bottom:1.5rem}
-.promo img{width:11.5rem;aspect-ratio:3/4;object-fit:cover;border-radius:99rem 99rem 0 0;transition:border-radius .6s var(--ease)}
+.promo img{width:11.5rem;aspect-ratio:3/4;object-fit:cover;border-radius:50% 50% 0 0/37.5% 37.5% 0 0;transition:border-radius .25s var(--ease)}
 .promo:hover img{border-radius:1.4rem 1.4rem 0 0}
 @media (max-width:1100px){.promo{grid-column:1/-1}}
 .empty{grid-column:1/-1;padding:3rem 0;font-size:1.05rem}

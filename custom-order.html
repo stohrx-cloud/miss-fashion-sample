@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='24' font-family='serif' font-size='21' text-anchor='middle' fill='%23ff2d8f'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20">
+<link rel="stylesheet" href="site.css?v=21">
 <style>
 /* Custom orders: the pitch stays put on the left while the form scrolls on the right */
 .co{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:calc(100dvh - var(--navh,4.4rem))}
@@ -27,7 +27,7 @@
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
 .shots:empty::before{content:"";aspect-ratio:3/4}
 #co-note:empty::before{content:"\a0"}
-.shot{position:relative;aspect-ratio:3/4;border-radius:99rem 99rem 0 0;overflow:hidden;background:var(--tint);border:1px dashed var(--line);display:grid;place-items:center;text-align:center;font-size:.85rem;transition:border-color .3s,background .3s,border-radius .5s var(--ease)}
+.shot{position:relative;aspect-ratio:3/4;border-radius:50% 50% 0 0/37.5% 37.5% 0 0;overflow:hidden;background:var(--tint);border:1px dashed var(--line);display:grid;place-items:center;text-align:center;font-size:.85rem;transition:border-color .2s,background .2s,border-radius .25s var(--ease)}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot button{position:absolute;top:auto;bottom:.5rem;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.94);color:#111;font-size:.78rem;padding:.3rem .7rem;transition:background .12s,color .12s}
 .shot button:hover{background:#000;color:#fff}
