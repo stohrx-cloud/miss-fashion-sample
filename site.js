@@ -79,6 +79,8 @@ function shape(cats, rows) {
       href: 'product.html?id=' + r.id,
     };
   }).filter(p => p.dept);
+  // How many pieces each department has, so its page can show that many grey cards while it loads
+  try { localStorage.setItem('mf-counts', JSON.stringify(Object.fromEntries(depts.map(d => [d.key, items.filter(p => p.dept === d).length])))); } catch (e) {}
   return { depts, items };
 }
 
@@ -131,6 +133,7 @@ document.addEventListener('click', e => {
     wish.has(b.dataset.id) ? wish.delete(b.dataset.id) : wish.add(b.dataset.id);
     b.setAttribute('aria-pressed', wish.has(b.dataset.id));
     try { localStorage.setItem('mf-wish', JSON.stringify([...wish])); } catch (e) {}
+    drawSaved();
     return;
   }
   catalog().then(({ items }) => {
@@ -147,7 +150,7 @@ document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main">Ski
   <a class="mark" href="index.html"${here === 'index.html' ? ' aria-current="page"' : ''}><img src="img/logo-light.png" alt="Miss Fashion Boutique, home" width="518" height="120"></a>
   <nav class="links" aria-label="Main">${STATIC_DEPTS.map(([k, n]) =>
     `<div class="dd" data-dept="${k}"><a class="go" href="${DEPT_PAGES[k]}"${here === DEPT_PAGES[k] ? ' aria-current="page"' : ''}>${n}</a></div>`).join('')}<a class="go" href="custom-order.html"${here === 'custom-order.html' ? ' aria-current="page"' : ''}>Custom orders</a></nav>
-  <button type="button" class="bagbtn" aria-label="Bag, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="n">0</span></button>
+  <button type="button" class="bagbtn" aria-label="Bag, 0 items"><span class="bl" aria-hidden="true">Bag</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="n">0</span></button>
   <button type="button" class="menubtn" aria-expanded="false" aria-controls="sheet"><span></span><span></span><b class="vh">Menu</b></button>
 </header>
 <div class="sheet" id="sheet" hidden></div>`);
@@ -164,8 +167,13 @@ document.body.insertAdjacentHTML('beforeend', `<footer>
 </footer>
 <aside class="bag" id="bag" aria-labelledby="bag-h" hidden>
   <div class="bag-in">
-    <header><h2 id="bag-h">Bag</h2><button type="button" class="x" aria-label="Close bag">&times;</button></header>
-    <ul></ul>
+    <header><h2 id="bag-h">Your bag</h2><button type="button" class="x" aria-label="Close bag">&times;</button></header>
+    <div class="tabs" role="tablist" aria-label="Bag or saved pieces">
+      <button type="button" role="tab" id="t-bag" aria-controls="p-bag" aria-selected="true">Bag <span></span></button>
+      <button type="button" role="tab" id="t-saved" aria-controls="p-saved" aria-selected="false" tabindex="-1">Saved <span></span></button>
+    </div>
+    <ul id="p-bag" role="tabpanel" aria-labelledby="t-bag"></ul>
+    <ul id="p-saved" role="tabpanel" aria-labelledby="t-saved" hidden></ul>
     <div class="foot">
       <p class="sum"><span>Subtotal</span><span></span></p>
       ${LIVE.checkout ? '<a class="btn wide" href="checkout.html">Checkout</a><a class="wa-alt" target="_blank" rel="noopener">Or order on WhatsApp</a>'
@@ -183,14 +191,13 @@ catalog().then(({ depts }) => {
   depts.forEach(d => {
     const box = $(`.dd[data-dept="${d.key}"]`, nav);
     if (!box || !d.cats.length) return;
-    box.insertAdjacentHTML('beforeend', `<div class="mega"><div class="mega-in">
-      <a class="mall" href="${d.href}"><span>All ${esc(d.name.toLowerCase())}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      ${d.cats.map(c => `<a class="mt" href="${d.href}#${c.key}"><span>${c.image ? `<img src="${esc(img(c.image, 360))}" alt="" loading="lazy" width="360" height="480">` : ''}</span>${esc(c.label)}</a>`).join('')}
-    </div></div>`);
+    box.insertAdjacentHTML('beforeend', `<div class="drop"><a class="dall" href="${d.href}">All ${esc(d.name.toLowerCase())}</a>${
+      d.cats.map(c => `<a href="${d.href}#${c.key}">${esc(c.label)}</a>`).join('')}</div>`);
   });
-  sheet.innerHTML = `<nav aria-label="Departments">${depts.filter(d => d.href).map(d => `<details${here === d.href ? ' open' : ''}><summary>${esc(d.name)}</summary>
-    <a href="${d.href}">All ${esc(d.name.toLowerCase())}</a>${d.cats.map(c => `<a href="${d.href}#${c.key}">${esc(c.label)}</a>`).join('')}</details>`).join('')}</nav>
-    <a class="sv" href="index.html#visit">Visit the shop</a>`;
+  // Every department with its categories showing: nothing folds open, so nothing below it moves.
+  sheet.innerHTML = `<nav aria-label="Departments">${depts.filter(d => d.href).map(d => `<div class="sg"><a class="sv" href="${d.href}">${esc(d.name)}</a>
+    <div class="sl">${d.cats.map(c => `<a href="${d.href}#${c.key}">${esc(c.label)}</a>`).join('')}</div></div>`).join('')}</nav>
+    <a class="sv" href="custom-order.html">Custom orders</a><a class="sv" href="index.html#visit">Visit the shop</a>`;
 }).catch(() => {});   // the plain menu stays
 const setMenu = open => {
   sheet.hidden = !open; menuBtn.setAttribute('aria-expanded', open);
@@ -199,13 +206,31 @@ const setMenu = open => {
 menuBtn.addEventListener('click', () => setMenu(sheet.hidden));
 sheet.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 
-// The bar slides away while scrolling down and comes back on the way up
+// A department's card opens while the pointer is on its name or the card (a short grace period lets the pointer
+// cross the gap), or while a key has moved focus into it. A click shuts it at once and it stays shut until the
+// pointer has left that department, so it never pops back under a pointer that has moved on.
+const shutAll = () => nav.querySelectorAll('.dd.open').forEach(dd => dd.classList.remove('open'));
+nav.querySelectorAll('.dd').forEach(dd => {
+  let t = 0;
+  const set = on => { clearTimeout(t); if (on) shutAll(); dd.classList.toggle('open', on); };
+  dd.addEventListener('pointerenter', e => { clearTimeout(t); if (e.pointerType === 'mouse' && !dd.dataset.shut) t = setTimeout(() => set(true), 40); });
+  dd.addEventListener('pointerleave', () => { delete dd.dataset.shut; clearTimeout(t); t = setTimeout(() => set(false), 140); });
+  dd.addEventListener('click', e => { if (!e.target.closest('a')) return; set(false); dd.dataset.shut = 1; e.target.blur(); });
+  dd.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) set(true); });
+  dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget)) set(false); });
+});
+
+// The bar is clear at the very top and frosted once the page is under it; it slides away while scrolling down and
+// comes back on the way up.
 let lastY = scrollY;
+nav.classList.toggle('solid', scrollY > 4);
 addEventListener('scroll', () => {
   const y = scrollY, h = nav.offsetHeight;
+  nav.classList.toggle('solid', y > 4);
   if (Math.abs(y - lastY) < 6) return;
-  nav.classList.toggle('away', y > lastY && y > h * 2 && sheet.hidden && !nav.matches(':focus-within'));
-  nav.classList.toggle('solid', y > 8);
+  const away = y > lastY && y > h * 2 && sheet.hidden && !nav.querySelector(':focus-visible');
+  if (away) shutAll();
+  nav.classList.toggle('away', away);
   lastY = y;
 }, { passive: true });
 const setNavH = () => document.documentElement.style.setProperty('--navh', nav.offsetHeight + 'px');
@@ -222,14 +247,15 @@ function drawBag() {
   $('.bagbtn .n').textContent = n;
   $('.bagbtn').setAttribute('aria-label', `Bag, ${n} item${n === 1 ? '' : 's'}`);
   $('.bagbtn').classList.toggle('has', n > 0);
-  $('ul', bagEl).innerHTML = bag.length ? bag.map((it, i) => `<li>
+  $('#p-bag').innerHTML = bag.length ? bag.map((it, i) => `<li>
       <a href="${it.href}"><img src="${esc(img(it.img, 160))}" alt="" width="160" height="213"></a>
       <div><a href="${it.href}">${esc(it.name)}</a>${it.size ? `<small>Size ${esc(it.size)}</small>` : ''}
         <span class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="One fewer">&minus;</button>${it.qty}<button type="button" data-i="${i}" data-d="1" aria-label="One more">+</button></span></div>
       <span>${money(it.price * it.qty)}</span></li>`).join('')
     : '<li class="empty">Nothing here yet.</li>';
   $('.sum span:last-child', bagEl).textContent = money(total);
-  $('.foot', bagEl).hidden = !bag.length;
+  $('#t-bag span').textContent = n || '';
+  $('.foot', bagEl).hidden = !bag.length || $('#p-bag').hidden;
   const base = location.origin + location.pathname.replace(/[^/]*$/, '');
   $('.foot .wa-alt', bagEl).href = waLink(`Hello, I'd like to order:\n${bag.map(it =>
     `- ${it.qty} x ${it.name}${it.size ? `, size ${it.size}` : ''}${it.code ? ` (${it.code})` : ''}, ${money(it.price * it.qty)}\n  ${base}${it.href}`).join('\n')}\nSubtotal ${money(total)}`);
@@ -240,18 +266,54 @@ function addToBag(p, size) {
   else bag.push({ id: p.id, name: p.name, price: p.price, img: p.images[0], size, code: p.code, href: p.href, qty: 1 });
   drawBag(); openBag();
 }
+// Saved: the pieces hearted on this browser, with a way to buy or ask about each one.
+function drawSaved() {
+  $('#t-saved span').textContent = wish.size || '';
+  catalog().then(({ items }) => {
+    const saved = [...wish].map(id => items.find(p => p.id === id)).filter(Boolean);
+    $('#p-saved').innerHTML = saved.length ? saved.map(p => {
+      const act = p.soldOut || p.price == null ? `<a class="sbtn" href="${inquiryHref(p)}">Ask about it</a>`
+        : p.sizes.length > 1 ? `<a class="sbtn" href="${p.href}">Choose a size</a>`
+        : `<button type="button" class="sbtn" data-add="${p.id}" data-size="${esc(p.sizes[0] || '')}">Add to bag</button>`;
+      return `<li>
+      <a href="${p.href}"><img src="${esc(img(p.images[0], 160))}" alt="" width="160" height="213"></a>
+      <div><a href="${p.href}">${esc(p.name)}</a><small>${p.soldOut ? 'Sold out' : priceHTML(p)}</small>${act}</div>
+      <button type="button" class="unsave" data-unsave="${p.id}" aria-label="Remove ${esc(p.name)} from saved">&times;</button></li>`;
+    }).join('') : '<li class="empty">Nothing saved yet. Tap the heart on a piece to keep it here.</li>';
+  }).catch(() => {});
+}
+const showTab = tab => {
+  const saved = tab === 'saved';
+  $('#t-bag').setAttribute('aria-selected', !saved); $('#t-saved').setAttribute('aria-selected', saved);
+  $('#t-bag').tabIndex = saved ? -1 : 0; $('#t-saved').tabIndex = saved ? 0 : -1;
+  $('#p-bag').hidden = saved; $('#p-saved').hidden = !saved;
+  $('.tabs', bagEl).classList.toggle('on-saved', saved);
+  $('#bag-h').textContent = saved ? 'Saved pieces' : 'Your bag';
+  $('.foot', bagEl).hidden = saved || !bag.length;
+};
 const openBag = () => { bagEl.hidden = false; requestAnimationFrame(() => bagEl.classList.add('on')); document.documentElement.classList.add('locked'); };
 const closeBag = () => { bagEl.classList.remove('on'); document.documentElement.classList.remove('locked'); setTimeout(() => { bagEl.hidden = true; }, 300); };
 bagEl.addEventListener('click', e => {
   if (e.target === bagEl || e.target.closest('.x')) return closeBag();
+  const tab = e.target.closest('[role=tab]'); if (tab) return showTab(tab.id === 't-saved' ? 'saved' : 'bag');
+  const un = e.target.closest('[data-unsave]');
+  if (un) {
+    wish.delete(un.dataset.unsave);
+    try { localStorage.setItem('mf-wish', JSON.stringify([...wish])); } catch (e2) {}
+    document.querySelectorAll(`.wish[data-id="${un.dataset.unsave}"]`).forEach(w => w.setAttribute('aria-pressed', 'false'));
+    return drawSaved();
+  }
+  const add = e.target.closest('[data-add]');
+  if (add) return catalog().then(({ items }) => { const p = items.find(p => p.id === add.dataset.add); if (p) { addToBag(p, add.dataset.size); showTab('bag'); } });
   const b = e.target.closest('[data-d]'); if (!b) return;
   const it = bag[+b.dataset.i]; it.qty += +b.dataset.d;
   if (it.qty < 1) bag.splice(+b.dataset.i, 1);
   drawBag();
 });
 $('.bagbtn').addEventListener('click', openBag);
+$('.tabs', bagEl).addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const to = $('#t-bag').tabIndex === 0 ? 'saved' : 'bag'; showTab(to); $(to === 'saved' ? '#t-saved' : '#t-bag').focus(); } });
 addEventListener('keydown', e => { if (e.key === 'Escape') { if (!bagEl.hidden) closeBag(); if (!sheet.hidden) setMenu(false); } });
-drawBag();
+drawBag(); drawSaved();
 
 /* ---- Fade sections in as they scroll into view ---- */
 const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => {

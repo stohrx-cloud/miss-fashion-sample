@@ -1,3 +1,9 @@
+/* The two fonts, served from here and preloaded by every page. "optional": a font that isn't in by first paint
+   waits for the next page instead of swapping in and pushing the text about. */
+@font-face{font-family:"Jost";font-weight:400 600;font-display:optional;src:url(fonts/jost-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Jost";font-weight:400 600;font-display:optional;src:url(fonts/jost-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Marcellus";font-weight:400;font-display:optional;src:url(fonts/marcellus-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Marcellus";font-weight:400;font-display:optional;src:url(fonts/marcellus-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 /* Sizes are rem/vw so the page keeps its proportions at any browser zoom.
    The colours, four grounds and what sits on them:
      --bg     the page, a faded pink          --tint   a pastel step deeper, for alternate sections
@@ -9,7 +15,7 @@
   --bg:#fbe5ea; --tint:#f6d3dc; --paper:#fffaf8; --ink:#2a2420; --line:rgba(42,36,32,.13);
   --accent:#a03f5a; --on-accent:#fff;
   --deep:#f1bccb; --deep-ink:#2a2420; --deep-accent:#2a2420; --deep-line:rgba(42,36,32,.16);
-  --btn:#2a2420; --btn-ink:#fff; --btn-hover:var(--accent); --btn-hover-ink:var(--on-accent);
+  --btn:#2a2420; --btn-ink:#fff; --btn-hover:#000; --btn-hover-ink:#fff;
   --pop:var(--deep); --pop-ink:var(--deep-ink); --pop-accent:var(--deep-accent); --pop-line:var(--deep-line);
   --serif:"Marcellus","Times New Roman",serif;
   --sans:"Jost",system-ui,sans-serif;
@@ -17,14 +23,14 @@
 .tint{--bg:var(--tint)}
 .paper{--bg:var(--paper)}
 .deep{--bg:var(--deep);--ink:var(--deep-ink);--accent:var(--deep-accent);--on-accent:var(--deep);--line:var(--deep-line);
-  --btn:var(--deep-accent);--btn-ink:var(--deep);--btn-hover:#fff;--btn-hover-ink:#000}
+  --btn:var(--deep-accent);--btn-ink:var(--deep);--btn-hover:#000;--btn-hover-ink:#fff}
 .pop{--bg:var(--pop);--ink:var(--pop-ink);--accent:var(--pop-accent);--on-accent:var(--pop);--line:var(--pop-line);
-  --btn:var(--pop-accent);--btn-ink:var(--pop);--btn-hover:#fff;--btn-hover-ink:#000}
+  --btn:var(--pop-accent);--btn-ink:var(--pop);--btn-hover:#000;--btn-hover-ink:#fff}
 body,.tint,.paper,.deep,.pop{background:var(--bg);color:var(--ink)}
 footer,.mark{--bg:#000;--ink:#fff;--accent:#fff;--line:rgba(255,255,255,.24)}
 
 *{box-sizing:border-box;margin:0}
-html{font-size:max(15px,1.11vw);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{font-size:max(15px,1.11vw);scroll-behavior:smooth;scroll-padding-top:5.4rem;-webkit-text-size-adjust:100%}
 html.locked{overflow:hidden}
 a,button,label,summary{-webkit-tap-highlight-color:transparent}
 /* Scrollbars in the site's colours: an accent thumb on the page's own ground. Only where there is a mouse; phones keep their own. */
@@ -47,69 +53,58 @@ p{text-wrap:pretty}
 .skip:focus{left:1rem;top:1rem;background:var(--paper);color:var(--ink);padding:.6rem 1rem}
 :root{--ease:cubic-bezier(.2,.7,.2,1)}
 
-/* Menu bar. On the page's own colour, the shop's logo always in its black box.
-   It slides up out of the way while scrolling down and returns on the way back up. */
-.nav{--nav-accent:var(--accent);--nav-on-accent:var(--on-accent);position:sticky;top:0;z-index:40;display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;gap:0 1.8rem;
-  padding-right:4vw;height:4.4rem;background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);
-  backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
-  transition:transform .45s var(--ease),box-shadow .3s,background .3s}
-/* A soft fade below the bar, so the page slides under it instead of meeting a hard edge. */
-.nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:1.6rem;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--bg) 88%,transparent),transparent);transition:opacity .3s}
+/* Menu bar, after My Back Shed's: fixed over the top of the page (the body keeps its room from the first paint, so
+   nothing moves when site.js draws it), clear at the very top and frosted glass once the page scrolls under it, with a
+   soft fade below. Small capitals in the middle, the bag on the right, the logo in its black box. It slides away while
+   scrolling down and comes back on the way up. */
+body{padding-top:4.4rem}
+.nav{--nav-accent:var(--accent);--nav-on-accent:var(--on-accent);position:fixed;top:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;gap:0 1.8rem;
+  padding-right:4vw;height:4.4rem;color:var(--ink);transition:transform .3s var(--ease)}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(255,252,251,.72);
+  -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);opacity:0;transition:opacity .2s}
+.nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:1.6rem;pointer-events:none;background:linear-gradient(rgba(255,252,251,.72),transparent);opacity:0;transition:opacity .2s}
+.nav.solid::before,.nav.solid::after{opacity:1}
 .nav.away{transform:translateY(-100%)}
 .nav.away::after{opacity:0}
-.nav .mark{display:flex;align-items:center;background:#000;padding:0 1.5rem 0 4vw;line-height:0;position:relative;overflow:hidden}
-.nav .mark img{height:2.2rem;width:auto;transition:transform .5s var(--ease)}
-.nav .mark:hover img{transform:scale(1.03)}
+.nav .mark{display:flex;align-items:center;justify-content:center;background:#000;padding:0 2rem;line-height:0;position:relative;overflow:hidden}
+.nav .mark img{height:2.2rem;width:auto}
 .links{display:flex;justify-content:center;align-items:stretch;gap:.4rem}
-.dd{display:flex;align-items:stretch}
-.nav a.go{position:relative;display:flex;align-items:center;padding:0 1rem;text-decoration:none;font-size:1rem;letter-spacing:.01em;transition:opacity .3s}
-.nav a.go::after{content:"";position:absolute;left:1rem;right:1rem;bottom:1.15rem;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
-.nav a.go[aria-current]::after{background:var(--accent);height:2px;transform:none}
-@media (hover:hover){
-  .links:hover a.go{opacity:.5}
-  .links .dd:hover a.go{opacity:1}
-  .dd:hover a.go::after{transform:none;transform-origin:left}
-}
-/* The drop-down: one row of the department's categories as photos */
-.mega{position:absolute;left:0;right:0;top:100%;background:var(--paper);color:var(--ink);border-top:1px solid var(--line);
-  box-shadow:0 1.6rem 3rem -1.6rem color-mix(in srgb,var(--ink) 40%,transparent);
-  opacity:0;visibility:hidden;transform:translateY(-.6rem);transition:opacity .3s,transform .4s var(--ease),visibility 0s .4s}
-.dd:hover .mega,.dd:focus-within .mega{opacity:1;visibility:visible;transform:none;transition-delay:.08s,.08s,0s}
-/* always one row: the tiles share the width, up to 10rem each */
-.mega-in{display:grid;grid-auto-flow:column;grid-template-columns:11rem;grid-auto-columns:minmax(0,10rem);gap:1.2rem;padding:1.6rem 4vw 1.8rem}
-.mall{display:flex;flex-direction:column;justify-content:space-between;padding:.2rem 0 1.9rem;font-family:var(--serif);font-size:1.7rem;line-height:1.1;text-decoration:none}
-.mall svg{width:1.6rem;height:1.6rem;fill:none;stroke:currentColor;stroke-width:1.4;transition:transform .4s var(--ease)}
-.mall:hover svg{transform:translateX(.4rem)}
-.mt{text-decoration:none;font-size:.92rem;line-height:1.3}
-.mt span{display:block;aspect-ratio:4/5;overflow:hidden;background:var(--line);margin-bottom:.55rem}
-.mt img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
-.mt:hover img{transform:scale(1.07)}
-.mt:hover{color:var(--accent)}
-.bagbtn{position:relative;align-self:center;display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:50%;transition:background .25s,color .25s}
-.bagbtn:hover{background:var(--ink);color:var(--bg)}
+.dd{position:relative;display:flex;align-items:stretch}
+.nav a.go{position:relative;display:flex;align-items:center;padding:0 1.1rem;text-decoration:none;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.nav a.go::after{content:"";position:absolute;left:1.1rem;bottom:1.5rem;width:0;height:1px;background:var(--accent);transition:width .2s ease}
+.nav a.go[aria-current]::after{width:calc(100% - 2.2rem)}
+@media (hover:hover){.nav a.go:hover::after,.dd.open a.go::after{width:calc(100% - 2.2rem)}}
+/* A department's categories: a frosted card under its name. Opened by site.js (hover, or keyboard focus), shut at once
+   by a click; while shut it can't be hovered, so it never comes back under a pointer that is off the bar. */
+.drop{position:absolute;top:calc(100% - .9rem);left:50%;min-width:13rem;padding:.5rem;border-radius:1.25rem;color:var(--ink);
+  background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:0 1.25rem 2.5rem -1rem rgba(42,36,32,.38),0 .125rem .375rem rgba(42,36,32,.06);
+  opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,.35rem);transition:opacity .14s,transform .14s,visibility 0s .14s}
+.drop::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:1rem}
+.dd.open .drop{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0);transition:opacity .14s,transform .14s}
+.drop a{display:block;padding:.56rem .9rem;border-radius:.75rem;font-size:.92rem;font-weight:500;white-space:nowrap;text-decoration:none;transition:background .12s,color .12s}
+.drop a.dall{font-weight:600}
+.drop a:hover,.drop a:focus-visible{background:color-mix(in srgb,var(--accent) 16%,transparent);outline:none}
+.bagbtn{position:relative;align-self:center;display:flex;align-items:center;gap:.55rem;height:2.6rem;padding:0 .95rem;border-radius:99rem;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:background .15s,color .15s}
+@media (hover:hover){.bagbtn:hover{background:#000;color:#fff}}
 .bagbtn svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:1.5}
-.bagbtn .n{position:absolute;top:.15rem;right:.05rem;min-width:1.15rem;height:1.15rem;padding:0 .25rem;border-radius:99rem;background:var(--nav-accent);color:var(--nav-on-accent);font-size:.7rem;font-weight:600;line-height:1.15rem;text-align:center;transform:scale(0);transition:transform .35s var(--ease)}
+.bagbtn .n{position:absolute;top:.05rem;right:.2rem;min-width:1.15rem;height:1.15rem;padding:0 .25rem;border-radius:99rem;background:var(--nav-accent);color:var(--nav-on-accent);font-size:.7rem;font-weight:600;line-height:1.15rem;text-align:center;transform:scale(0);transition:transform .2s var(--ease)}
 .bagbtn.has .n{transform:none}
 .menubtn{display:none}
-.sheet{position:fixed;inset:var(--navh,4rem) 0 0;z-index:39;background:var(--bg);color:var(--ink);overflow:auto;padding:1.2rem 4vw 2rem;animation:sheet .35s var(--ease)}
+.sheet{position:fixed;inset:var(--navh,4rem) 0 0;z-index:39;background:var(--bg);color:var(--ink);overflow:auto;padding:1.2rem 4vw 2rem;animation:sheet .2s var(--ease)}
 @keyframes sheet{from{opacity:0;transform:translateY(-.8rem)}}
-.sheet details{border-bottom:1px solid var(--line)}
-.sheet summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:var(--serif);font-size:2.1rem;padding:.7rem 0}
-.sheet summary::-webkit-details-marker{display:none}
-.sheet summary::after{content:"+";font-family:var(--sans);font-size:1.4rem;transition:transform .3s}
-.sheet details[open] summary::after{transform:rotate(45deg)}
-.sheet details a{display:block;padding:.45rem 0;text-decoration:none;font-size:1.05rem}
-.sheet details a:last-child{padding-bottom:1.1rem}
+.sheet .sg{border-bottom:1px solid var(--line);padding-bottom:.9rem}
+.sheet .sg .sv{border-bottom:0;padding-bottom:.35rem}
+.sheet .sl{display:flex;flex-wrap:wrap;gap:.35rem}
+.sheet .sl a{padding:.4rem .85rem;border-radius:99rem;background:color-mix(in srgb,var(--ink) 7%,transparent);text-decoration:none;font-size:.95rem}
 .sheet .sv{display:block;font-family:var(--serif);font-size:2.1rem;padding:.7rem 0;text-decoration:none;border-bottom:1px solid var(--line)}
 
 /* Buttons: the hover colour sweeps in from the left */
-.btn{position:relative;display:inline-block;overflow:hidden;isolation:isolate;background:var(--btn);color:var(--btn-ink);font-weight:600;text-decoration:none;padding:.85rem 1.6rem;text-align:center;transition:color .35s,transform .15s}
-.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--btn-hover);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
-@media (hover:hover){.btn:hover{color:var(--btn-hover-ink)}.btn:hover::before{transform:none}}
+.btn{position:relative;display:inline-block;background:var(--btn);color:var(--btn-ink);font-weight:600;text-decoration:none;padding:.85rem 1.6rem;text-align:center;transition:background .15s,color .15s,transform .15s}
+@media (hover:hover){.btn:hover{background:var(--btn-hover);color:var(--btn-hover-ink)}}
 .btn:active{transform:scale(.98)}
-.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
-.btn.line::before{background:var(--ink)}
-@media (hover:hover){.btn.line:hover{color:var(--bg)}}
+.btn.line{background:color-mix(in srgb,var(--ink) 9%,transparent);color:inherit}
+@media (hover:hover){.btn.line:hover{background:#000;color:#fff}}
 .btn.wide{display:block;width:100%}
 
 /* Collection pages: a band in the theme's loudest colour with the page title and the categories as arch-topped photo tiles (they are the tabs). */
@@ -120,24 +115,25 @@ p{text-wrap:pretty}
 .band h1{font-size:5rem}
 .chips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(4.4rem,6.6rem);gap:1.1rem;align-items:start;padding:.4rem;margin:-.4rem}
 .chips button{display:grid;justify-items:center;gap:.6rem;text-align:center;font-size:.92rem;line-height:1.25}
-.chips i{display:block;width:100%;aspect-ratio:3/4;border-radius:99rem 99rem 0 0;overflow:hidden;background:var(--line);font-style:normal;transition:border-radius .5s var(--ease)}
-.chips i img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.chips i{display:block;width:100%;aspect-ratio:3/4;border-radius:99rem 99rem 0 0;overflow:hidden;background:var(--line);font-style:normal;transition:border-radius .3s var(--ease)}
+.chips i img{width:100%;height:100%;object-fit:cover;transition:transform .35s var(--ease)}
 @media (hover:hover){.chips button:hover img{transform:scale(1.08)}.chips button:hover i{border-radius:1.2rem 1.2rem 0 0}}
 .chips i.all{display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font-family:var(--serif);font-size:2rem;padding-top:.4rem}
-.chips b{font-weight:500}
+.chips b{font-weight:500;min-height:2.5em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}   /* always two lines tall: the row is one height whatever the names */
 .chips span{display:block;font-size:.8rem;opacity:.75}
 .chips button[aria-pressed=true] i{outline:2px solid var(--accent);outline-offset:3px}
 .chips button[aria-pressed=true] b{font-weight:600;color:var(--accent)}
 .subs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.3rem}
-.subs[hidden]{display:none}
-.subs button{font-size:.92rem;padding:.35rem 1rem;border:1px solid var(--line);border-radius:99rem;transition:border-color .25s,background .25s,color .25s}
+.subs[hidden]{display:flex;visibility:hidden}   /* keeps its row, so the grid below never moves */
+.subs{min-height:2.2rem}
+.subs button{font-size:.92rem;padding:.35rem 1rem;border-radius:99rem;background:color-mix(in srgb,var(--ink) 7%,transparent);transition:background .15s,color .15s}
 .subs button span{font-size:.78rem;opacity:.7;margin-left:.2rem}
-@media (hover:hover){.subs button:hover{border-color:currentColor}}
-.subs button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+@media (hover:hover){.subs button:hover{background:#000;color:#fff}}
+.subs button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
 .sbody{padding:1.8rem 4vw 5.5rem}
 .tools{display:flex;align-items:center;gap:1rem;margin-bottom:1.4rem;font-size:.95rem}
-.tools .fbtn{box-shadow:inset 0 0 0 1px currentColor;padding:.45rem 1.15rem;font-weight:600;transition:background .25s,color .25s}
-@media (hover:hover){.tools .fbtn:hover{background:var(--ink);color:var(--bg)}}
+.tools .fbtn{background:color-mix(in srgb,var(--ink) 9%,transparent);padding:.45rem 1.15rem;font-weight:600;transition:background .15s,color .15s}
+@media (hover:hover){.tools .fbtn:hover{background:#000;color:#fff}}
 .tools .fbtn[hidden]{display:none}
 .tools .count{opacity:.75}
 .tools label{margin-left:auto;display:flex;align-items:center;gap:.5rem}
@@ -179,7 +175,7 @@ p{text-wrap:pretty}
 
 /* Product card. Hover: the photo eases in (or turns to the second photo) and the sizes rise from the bottom for a quick add. */
 .pc h3{font-family:var(--sans);font-weight:500;font-size:1rem;line-height:1.3;margin-top:.8rem;letter-spacing:0}
-.pc h3 a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease)}
+.pc h3 a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .2s var(--ease)}
 .pc:hover h3 a{background-size:100% 1px}
 .pc .pr{margin-top:.2rem;font-size:1rem;font-variant-numeric:tabular-nums}
 .pr b,.price b{font-weight:600;color:var(--accent)}
@@ -187,7 +183,7 @@ p{text-wrap:pretty}
 .pr .ask,.price .ask{opacity:.8}
 .pi{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--line)}
 .pi>a{display:block;width:100%;height:100%}
-.pi img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),opacity .6s}
+.pi img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease),opacity .35s}
 .pi img.alt{position:absolute;inset:0;opacity:0}
 @media (hover:hover){
   .pc:hover .pi img{transform:scale(1.05)}
@@ -202,14 +198,16 @@ p{text-wrap:pretty}
 .wish:active{transform:scale(.9)}
 .wish svg{width:1.1rem;height:1.1rem;fill:none;stroke:#111;stroke-width:1.8;transition:fill .2s,stroke .2s}
 .wish[aria-pressed=true] svg{fill:var(--accent);stroke:var(--accent)}
-.qa{position:absolute;left:.5rem;right:.5rem;bottom:.5rem;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);color:#111;padding:.45rem;transform:translateY(calc(100% + .6rem));transition:transform .45s var(--ease)}
+.qa{position:absolute;left:.5rem;right:.5rem;bottom:.5rem;transform:translateY(calc(100% + .6rem));transition:transform .22s var(--ease)}
 .pc:hover .qa,.pc:focus-within .qa{transform:none}
-.qa div{display:flex;flex-wrap:wrap;gap:.3rem}
-.qa div button{flex:1;min-width:2.2rem;border:1px solid #111;font-size:.82rem;padding:.3rem 0;text-align:center;transition:background .2s,color .2s}
-.qa div button:hover,.qa .ask:hover{background:#000;color:#fff}
-.qa .ask{width:100%;text-align:center;font-weight:600;font-size:.88rem;padding:.35rem 0;border:1px solid #111;transition:background .2s,color .2s}
+.qa div{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem}
+.qa button,.qa a{display:block;background:rgba(255,255,255,.94);color:#111;text-align:center;text-decoration:none;font-size:.82rem;padding:.5rem 0;transition:background .12s,color .12s}
+.qa div button{flex:1;min-width:2.2rem}
+.qa .ask{width:100%;font-weight:600;font-size:.88rem;padding:.65rem 0}
+@media (hover:hover){.qa button:hover,.qa a:hover{background:#000;color:#fff}}
 @media (hover:none){.qa{display:none}}
 /* Loading: grey shapes where the cards will be */
+.grid:empty,main:empty{min-height:100dvh}   /* before the page script fills them, so the footer starts out of view */
 .pc.sk{aspect-ratio:3/4.6;background:linear-gradient(100deg,var(--line) 40%,color-mix(in srgb,var(--line) 40%,transparent) 50%,var(--line) 60%) 0 0/300% 100%;animation:sk 1.4s linear infinite}
 @keyframes sk{to{background-position:-150% 0}}
 
@@ -217,7 +215,7 @@ p{text-wrap:pretty}
 .pd{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 4vw;padding:0 4vw 5rem 0}
 .gal{display:grid;gap:.5rem}
 .gal figure{overflow:hidden;background:var(--line);aspect-ratio:3/4}
-.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease);cursor:zoom-in}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease);cursor:zoom-in}
 .gal figure:hover img{transform:scale(1.06)}
 .gal figure:first-child:last-child{aspect-ratio:auto;min-height:calc(100dvh - var(--navh,4.4rem))}
 .buy{position:sticky;top:calc(var(--navh,4.4rem) + 1.6rem);align-self:start;padding-top:2.4rem;display:grid;gap:1.3rem;max-width:30rem}
@@ -239,7 +237,8 @@ p{text-wrap:pretty}
 .opts .out span{opacity:.4;text-decoration:line-through}
 .opts .out input{cursor:not-allowed}
 .err{color:var(--accent);font-size:.9rem;font-weight:500}
-.err[hidden]{display:none}
+.err{min-height:1.45em}
+.err[hidden]{display:block;visibility:hidden}
 .perks{list-style:none;padding:0;font-size:.92rem;display:grid;gap:.35rem}
 .perks li{display:flex;gap:.6rem;align-items:baseline}
 .perks li::before{content:"";flex:none;width:.4rem;height:.4rem;background:var(--accent);transform:translateY(-.1rem) rotate(45deg)}
@@ -282,14 +281,27 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .btn:disabled{opacity:.6;pointer-events:none}
 
 /* Bag: slides in from the right */
-.bag{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,0);transition:background .3s}
+.bag{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,0);transition:background .2s}
 .bag.on{background:rgba(0,0,0,.45)}
-.bag-in{--bg:var(--paper);position:absolute;top:0;right:0;bottom:0;width:28rem;max-width:100vw;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .4s var(--ease)}
+.bag-in{--bg:var(--paper);position:absolute;top:0;right:0;bottom:0;width:28rem;max-width:100vw;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .28s var(--ease)}
 .bag.on .bag-in{transform:none}
 .bag header{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 1.6rem 1rem;position:relative}
 .bag h2{font-size:1.9rem}
 .bag header .x{position:static}
 .bag ul{list-style:none;padding:0 1.6rem;overflow:auto;flex:1}
+.bag ul[hidden]{display:none}
+/* Bag or Saved: one pill slides between the two (after My Back Shed's cart) */
+.bag .tabs{position:relative;isolation:isolate;display:flex;gap:.25rem;margin:0 1.6rem 1rem;padding:.25rem;border-radius:99rem;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.bag .tabs::before{content:"";position:absolute;z-index:-1;top:.25rem;bottom:.25rem;left:.25rem;width:calc((100% - .75rem) / 2);border-radius:99rem;background:#000;transition:transform .25s var(--ease)}
+.bag .tabs.on-saved::before{transform:translateX(calc(100% + .25rem))}
+.bag .tabs button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.6rem .75rem;border-radius:99rem;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+.bag .tabs button[aria-selected=true]{color:#fff}
+.bag .tabs span:empty{display:none}
+.bag .tabs span{min-width:1.25rem;height:1.25rem;padding:0 .35rem;border-radius:99rem;background:var(--accent);color:var(--on-accent);font-size:.68rem;letter-spacing:0;display:inline-grid;place-items:center}
+.bag .sbtn{justify-self:start;margin-top:.45rem;padding:.45rem .9rem;border-radius:99rem;background:color-mix(in srgb,var(--ink) 9%,transparent);font-size:.82rem;font-weight:600;text-decoration:none;text-align:center;transition:background .15s,color .15s}
+@media (hover:hover){.bag .sbtn:hover{background:#000;color:#fff}}
+.bag .unsave{font-size:1.3rem;line-height:1;width:2rem;height:2rem;border-radius:50%;transition:background .15s,color .15s}
+@media (hover:hover){.bag .unsave:hover{background:#000;color:#fff}}
 .bag li{display:grid;grid-template-columns:4.2rem 1fr auto;gap:1rem;align-items:start;padding:1rem 0;border-top:1px solid var(--line);font-size:.95rem}
 .bag li.empty{display:block;padding:2rem 0;opacity:.75}
 .bag li img{width:4.2rem;height:5.6rem;object-fit:cover}
@@ -311,16 +323,15 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .mtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
 .mtiles a{position:relative;display:block;text-decoration:none;color:#fff;overflow:hidden}
 .mtiles span{display:block;aspect-ratio:4/3;background:var(--line)}
-.mtiles img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.mtiles img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .mtiles a::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),transparent 55%)}
-.mtiles b{position:absolute;left:1.3rem;bottom:1.1rem;z-index:1;font-family:var(--serif);font-weight:400;font-size:2rem;transition:transform .5s var(--ease)}
+.mtiles b{position:absolute;left:1.3rem;bottom:1.1rem;z-index:1;font-family:var(--serif);font-weight:400;font-size:2rem}
 .mtiles a:hover img{transform:scale(1.06)}
-.mtiles a:hover b{transform:translateX(.5rem)}
 
 /* Fade in as it scrolls into view */
-.rv{opacity:0;transform:translateY(1.6rem);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv{opacity:0;transition:opacity .45s ease}
 .rv.in{opacity:1;transform:none}
-.rv+.rv{transition-delay:.08s}
+.rv+.rv{transition-delay:.05s}
 
 /* Footer, always black */
 footer{padding:4rem 4vw 1.6rem;font-size:.95rem;background:var(--bg);color:var(--ink)}
@@ -343,16 +354,21 @@ footer .legal{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
   .chips::-webkit-scrollbar{display:none}
   .nav{gap:0 1.1rem}
   .nav a.go{padding:0 .7rem}
+  .nav a.go::after{left:.7rem}
+  .nav a.go[aria-current]::after,.nav a.go:hover::after,.dd.open a.go::after{width:calc(100% - 1.4rem)}
   }
 @media (max-width:820px){
   /* Menu bar: the logo box, the bag and a menu button. The departments open in a sheet below the bar. */
+  body{padding-top:3.7rem}
   .nav{grid-template-columns:auto 1fr auto auto;height:3.7rem;padding-right:2vw;gap:0 .2rem}
-  .nav .mark{padding:0 1rem 0 4vw}
+  .nav .mark{padding:0 1.2rem}
+  .bagbtn{padding:0;width:2.8rem;justify-content:center}
+  .bagbtn .bl{display:none}
   .nav .mark img{height:1.8rem}
   .links{display:none}
   .nav .bagbtn{grid-column:3}
   .menubtn{grid-column:4;display:grid;align-content:center;justify-items:center;gap:.4rem;width:2.8rem;align-self:center;height:2.8rem}
-  .menubtn span{display:block;width:1.35rem;height:1.5px;background:currentColor;transition:transform .35s var(--ease)}
+  .menubtn span{display:block;width:1.35rem;height:1.5px;background:currentColor;transition:transform .2s var(--ease)}
   .nav.menu-open .menubtn span:first-child{transform:translateY(.24rem) rotate(45deg)}
   .nav.menu-open .menubtn span:nth-child(2){transform:translateY(-.24rem) rotate(-45deg)}
   .btn{padding:.95rem 1.3rem}
@@ -391,7 +407,8 @@ footer .legal{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
   .gal{grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0}
   .gal::-webkit-scrollbar{display:none}
   .gal figure{scroll-snap-align:start;aspect-ratio:4/5}
-  .gal figure:first-child:last-child{min-height:0;aspect-ratio:4/5}
+  .gal figure:first-child:last-child,.sk-pd .gal figure{min-height:0;aspect-ratio:4/5}
+  .sk-pd{min-height:100dvh}   /* loading: keeps the footer out of view until the piece is in */
   .buy{position:static;padding:1.3rem 4vw 0;max-width:none;gap:1.1rem}
   .buy h1{font-size:2.3rem}
   .pick .btn{position:sticky;bottom:.8rem;z-index:1;box-shadow:0 0 0 .8rem var(--bg)}
@@ -404,6 +421,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
   .bag-in{width:100vw}
   .bag header{padding:1.2rem 1.2rem .9rem}
   .bag ul{padding:0 1.2rem}
+  .bag .tabs{margin:0 1.2rem .9rem}
   .bag .foot{padding:1.1rem 1.2rem 1.3rem}
   .facets{width:100vw;max-width:100vw;padding:1.2rem 1.2rem 0}
   .facets .show{margin:0 -1.2rem;width:calc(100% + 2.4rem)}

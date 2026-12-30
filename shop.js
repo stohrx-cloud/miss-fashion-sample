@@ -12,7 +12,10 @@ const sortSizes = list => [...list].sort((a, b) => sizeRank(a) - sizeRank(b) || 
 (function shop() {
   const main = $('main[data-dept]'), grid = $('.grid'), chips = $('.chips'), subs = $('.subs'), aside = $('.facets');
   const state = { cat: 'all', type: 'all', sort: 'Featured', f: { sizes: new Set(), colours: new Set(), band: new Set() } };
-  grid.innerHTML = '<div class="pc sk"></div>'.repeat(8);   // loading: the shape of the grid
+  // Loading: grey cards as many as the pieces (counted on the last visit, 8 the first time; the promo tile joins after
+  // the sixth), so nothing moves when they arrive. The page itself holds a stand-in category chip and an empty grid's height.
+  let n = 8; try { n = JSON.parse(localStorage.getItem('mf-counts'))[main.dataset.dept] ?? 8; } catch (e) {}
+  grid.innerHTML = '<div class="pc sk"></div>'.repeat(Math.min(n + (n >= 7), 16));
 
   catalog().then(({ depts, items: all }) => {
     const dept = depts.find(d => d.key === main.dataset.dept);

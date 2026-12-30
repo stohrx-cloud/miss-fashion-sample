@@ -8,11 +8,10 @@
 <meta property="og:title" content="Miss Fashion Boutique, Mississauga">
 <meta property="og:image" content="https://stohrx-cloud.github.io/miss-fashion-sample/img/shop-haldi.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='24' font-family='serif' font-size='21' text-anchor='middle' fill='%23ff2d8f'%3EM%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://acbxdyvzyleinvbuqzdh.supabase.co" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=19">
+<link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=20">
 <style>
 /* Hero: the headline and the shop's address, then the four departments as tall photos, wall to wall.
    Hovering one zooms its photo in toward the pointer (the zoom's centre follows it, so the photo always fills its tile)
@@ -30,16 +29,16 @@
 .dept{position:relative;overflow:hidden;aspect-ratio:3/4.3;background:var(--line);color:#fff;isolation:isolate}
 .dept>a.ph{position:absolute;inset:0;z-index:-1}
 .dept video{object-position:50% 15%}   /* the face stays in a short tile (phones) */
-.dept :is(img,video){display:block;width:100%;height:100%;object-fit:cover;transform-origin:var(--ox,50%) var(--oy,50%);transition:transform 1.1s cubic-bezier(.2,.7,.2,1),transform-origin .7s cubic-bezier(.2,.7,.2,1),filter .6s}
-.dept::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.12) 45%,transparent 70%);transition:opacity .5s}
-.dept .cap{position:absolute;left:0;right:0;bottom:0;padding:1.4rem 1.4rem 1.3rem;transform:translateY(calc(100% - 4.4rem));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.dept :is(img,video){display:block;width:100%;height:100%;object-fit:cover;transform-origin:var(--ox,50%) var(--oy,50%);transition:transform .55s cubic-bezier(.2,.7,.2,1),transform-origin .35s cubic-bezier(.2,.7,.2,1),filter .3s}
+.dept::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.12) 45%,transparent 70%);transition:opacity .25s}
+.dept .cap{position:absolute;left:0;right:0;bottom:0;padding:1.4rem 1.4rem 1.3rem;transform:translateY(calc(100% - 4.4rem));transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 .dept h2{font-size:2.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.4rem}
 .dept h2 a{text-decoration:none}
 .dept h2 a::after{content:"";position:absolute;inset:0}   /* the whole tile opens the department */
-.dept h2 svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.dept ul{list-style:none;padding:1rem 0 0;display:flex;flex-wrap:wrap;gap:.35rem;position:relative;opacity:0;transition:opacity .4s .05s}
-.dept li a{display:block;text-decoration:none;font-size:.88rem;padding:.3rem .75rem;border:1px solid rgba(255,255,255,.45);border-radius:99rem;backdrop-filter:blur(6px);background:rgba(0,0,0,.18);transition:background .25s,color .25s}
-.dept li a:hover{background:#fff;color:#000}
+.dept h2 svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.dept ul{list-style:none;padding:1rem 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem;position:relative;opacity:0;transition:opacity .2s}
+.dept li a{display:block;text-decoration:none;font-size:.88rem;padding:.35rem .8rem;border-radius:99rem;background:rgba(255,255,255,.92);color:#111;text-align:center;transition:background .12s,color .12s}
+.dept li a:hover{background:#000;color:#fff}
 @media (hover:hover){
   .dept:hover :is(img,video),.dept:focus-within :is(img,video){transform:scale(1.22)}
   .dept:hover .cap,.dept:focus-within .cap{transform:none}
@@ -56,8 +55,8 @@
 .rail::-webkit-scrollbar{display:none}
 .rail>*{scroll-snap-align:start}
 .arrows{display:flex;gap:.5rem}
-.arrows button{width:2.9rem;height:2.9rem;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;transition:background .25s,color .25s}
-.arrows button:hover{background:var(--ink);color:var(--bg)}
+.arrows button{width:2.9rem;height:2.9rem;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 9%,transparent);transition:background .15s,color .15s}
+.arrows button:hover{background:#000;color:#fff}
 .arrows svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.6}
 
 /* Featured: the shop's own photos, each one a product */
@@ -69,7 +68,7 @@
 .floor .txt+.sm{grid-column:7/9}
 .floor figure a{display:block;text-decoration:none;color:inherit}
 .floor figure span{display:block;overflow:hidden;height:100%}
-.floor img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;aspect-ratio:3/4;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.floor img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;aspect-ratio:3/4;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .floor .big img{aspect-ratio:auto;object-position:50% 50%}
 .floor .big,.floor .big a{height:100%}
 .floor figure a:hover img{transform:scale(1.05)}
@@ -81,16 +80,15 @@
 .fit h2{font-size:3rem;margin-bottom:1.1rem}
 .fit p{max-width:30rem;margin-bottom:1.8rem;font-size:1.05rem}
 .fit dl{display:grid;gap:0}
-.fit dl div{padding:1.2rem 0;border-top:1px solid var(--line);display:grid;grid-template-columns:9rem 1fr;gap:1rem;transition:padding .3s}
+.fit dl div{padding:1.2rem 0;border-top:1px solid var(--line);display:grid;grid-template-columns:9rem 1fr;gap:1rem}
 .fit dl div:last-child{border-bottom:1px solid var(--line)}
-.fit dl div:hover{padding-left:.6rem}
 .fit dt{font-family:var(--serif);font-size:1.35rem;color:var(--accent);line-height:1.2}
 .fit dd{opacity:.9}
 
 /* Visit, on paper */
 .visit{display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;padding-block:6rem 6.4rem}
 .visit .ph{overflow:hidden}
-.visit img{width:100%;height:100%;object-fit:cover;min-height:24rem;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.visit img{width:100%;height:100%;object-fit:cover;min-height:24rem;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .visit .ph:hover img{transform:scale(1.04)}
 .visit h2{font-size:3rem;margin-bottom:1.4rem}
 .visit address{font-style:normal;margin-bottom:.6rem;font-size:1.05rem}
@@ -152,7 +150,7 @@
     <div class="dept" data-dept="mens">
       <a class="ph" href="men.html" tabindex="-1" aria-hidden="true"><img src="img/mens-kurta-brown.webp" alt="" width="1024" height="1536"></a>
       <div class="cap"><h2><a href="men.html">Men's</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h2>
-        <ul><li><a href="men.html#kurta-shalwar-trouser">Kurta shalwar</a></li><li><a href="men.html#waistcoat">Waistcoat</a></li><li><a href="men.html#prince-coat">Prince coat</a></li><li><a href="men.html#sherwani">Sherwani</a></li><li><a href="men.html#shoes">Shoes</a></li><li><a href="men.html#accessories">Accessories</a></li></ul></div>
+        <ul><li><a href="men.html#kurta-shalwar-trouser">Kurta shalwar / trouser</a></li><li><a href="men.html#waistcoat">Waistcoat</a></li><li><a href="men.html#prince-coat">Prince coat</a></li><li><a href="men.html#sherwani">Sherwani</a></li><li><a href="men.html#shoes">Shoes</a></li><li><a href="men.html#accessories">Accessories</a></li></ul></div>
     </div>
     <div class="dept" data-dept="kids">
       <a class="ph" href="kids.html" tabindex="-1" aria-hidden="true"><img src="https://images.pexels.com/photos/38438949/pexels-photo-38438949.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=1290&amp;fit=crop" alt="" width="900" height="1290"></a>
@@ -162,16 +160,16 @@
     <div class="dept" data-dept="jewellery">
       <a class="ph" href="jewellery.html" tabindex="-1" aria-hidden="true"><img src="https://images.pexels.com/photos/28347073/pexels-photo-28347073.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900&amp;h=1290&amp;fit=crop" alt="" width="900" height="1290"></a>
       <div class="cap"><h2><a href="jewellery.html">Jewellery</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h2>
-        <ul><li><a href="jewellery.html#bridal-sets">Bridal sets</a></li><li><a href="jewellery.html#bangles">Bangles</a></li><li><a href="jewellery.html#necklaces">Necklaces</a></li><li><a href="jewellery.html#rings">Rings</a></li><li><a href="jewellery.html#earrings">Earrings</a></li></ul></div>
+        <ul><li><a href="jewellery.html#bangles">Bangles</a></li><li><a href="jewellery.html#bridal-sets">Bridal sets</a></li><li><a href="jewellery.html#necklaces">Necklaces</a></li><li><a href="jewellery.html#rings">Rings</a></li><li><a href="jewellery.html#earrings">Earrings</a></li></ul></div>
     </div>
   </div>
 </section>
 
-<section class="newin wrap tint" data-heat="new-in" aria-labelledby="new-h" hidden>
+<section class="newin wrap tint" data-heat="new-in" aria-labelledby="new-h">
   <div class="sechead"><h2 id="new-h">New in</h2>
     <div class="arrows"><button type="button" data-dir="-1" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-dir="1" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </div>
-  <div class="rail"></div>
+  <div class="rail"><div class="pc sk"></div><div class="pc sk"></div><div class="pc sk"></div><div class="pc sk"></div></div>
 </section>
 
 <section class="floor wrap" data-heat="featured" aria-labelledby="floor-h">
@@ -216,7 +214,7 @@
 </section>
 </main>
 <script src="site-analytics.js?v=1"></script>
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 <script>
 // Home page: the departments' category links and the New in row come from the dashboard; the shop photos open their products.
 catalog().then(({ depts, items }) => {
@@ -224,15 +222,14 @@ catalog().then(({ depts, items }) => {
     const ul = document.querySelector(`.dept[data-dept="${d.key}"] ul`);
     if (ul && d.cats.length) ul.innerHTML = d.cats.map(c => `<li><a href="${d.href}#${c.key}">${esc(c.label)}</a></li>`).join('');
   });
-  const fresh = items.filter(p => p.isNew && !p.soldOut).slice(0, 12);
-  if (fresh.length >= 4) {
-    const sec = document.querySelector('.newin'), rail = sec.querySelector('.rail');
-    rail.innerHTML = fresh.map(card).join('');
-    sec.hidden = false;
-    sec.querySelector('.arrows').addEventListener('click', e => {
-      const b = e.target.closest('button'); if (b) rail.scrollBy({ left: b.dataset.dir * rail.clientWidth * .75, behavior: 'smooth' });
-    });
-  }
+  // The newest pieces; when fewer than four are new, the latest pieces in stock fill the row (and it says so).
+  const sec = document.querySelector('.newin'), rail = sec.querySelector('.rail');
+  let row = items.filter(p => p.isNew && !p.soldOut).slice(0, 12);
+  if (row.length < 4) { row = items.filter(p => !p.soldOut).slice(0, 12); sec.querySelector('h2').textContent = 'Latest pieces'; }
+  rail.innerHTML = row.map(card).join('');
+  sec.querySelector('.arrows').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (b) rail.scrollBy({ left: b.dataset.dir * rail.clientWidth * .75, behavior: 'smooth' });
+  });
   document.querySelectorAll('.floor [data-sku]').forEach(f => {
     const p = items.find(p => p.code === f.dataset.sku); if (!p) return;
     f.querySelector('a').href = p.href;

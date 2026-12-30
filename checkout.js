@@ -30,7 +30,7 @@ const CHECKOUT_ID = (crypto.randomUUID ? crypto.randomUUID() : String(Math.rando
       <label><input type="radio" name="pay" value="in_shop"><b>Pay in the shop</b><small>When you collect it</small></label>
     </div>
   </fieldset>
-  <fieldset class="step ship" hidden><legend>Where to</legend>
+  <fieldset class="step ship" disabled><legend>Where to <small class="ship-note">Only for shipping</small></legend>
     <p class="field"><label for="a-name">Name on the parcel</label><input id="a-name" name="aname" autocomplete="name" maxlength="100"></p>
     <p class="field"><label for="a-line1">Address</label><input id="a-line1" name="line1" autocomplete="address-line1" maxlength="100"></p>
     <p class="field"><label for="a-line2">Apartment or unit <small>Optional</small></label><input id="a-line2" name="line2" autocomplete="address-line2" maxlength="100"></p>
@@ -41,7 +41,7 @@ const CHECKOUT_ID = (crypto.randomUUID ? crypto.randomUUID() : String(Math.rando
     </div>
     <p class="field"><label for="a-country">Country</label><select id="a-country" name="country" autocomplete="country"><option value="CA">Canada</option><option value="US">United States</option></select></p>
     <button class="btn line" type="button" id="quote">Show shipping prices</button>
-    <div class="rates" id="rates"></div>
+    <div class="rates" id="rates"><p class="rates-hint">Prices show here once the address is in.</p></div>
   </fieldset>
   <fieldset class="step"><legend>Your details</legend>
     <div class="two">
@@ -58,20 +58,22 @@ const CHECKOUT_ID = (crypto.randomUUID ? crypto.randomUUID() : String(Math.rando
 </form></div>
 <aside class="ck-sum paper" aria-labelledby="sum-h"><div><h2 id="sum-h">Your bag</h2>
   <ul>${bag.map(it => `<li><img src="${esc(img(it.img, 160))}" alt="" width="160" height="213"><div>${esc(it.name)}<small>${[it.size && `Size ${esc(it.size)}`, it.qty > 1 && `${it.qty} pieces`].filter(Boolean).join(', ')}</small></div><span>${money(it.price * it.qty)}</span></li>`).join('')}</ul>
-  <dl><div><dt>Subtotal</dt><dd>${money(subtotal)}</dd></div><div class="ship-row" hidden><dt>Shipping</dt><dd></dd></div><div><dt>Total</dt><dd class="total">${money(subtotal)}</dd></div></dl>
+  <dl><div><dt>Subtotal</dt><dd>${money(subtotal)}</dd></div><div class="ship-row"><dt>Shipping</dt><dd></dd></div><div><dt>Total</dt><dd class="total">${money(subtotal)}</dd></div></dl>
   <p class="terms-note">Online orders are final sale: no refunds or exchanges. See our <a href="terms.html">terms</a>.</p>
 </div></aside>`;
 
   const form = $('#ck'), err = $('.err', form), go = $('#go'), rates = $('#rates');
   let shipCents = 0;
+  const HINT = rates.innerHTML;
   const fail = text => { err.textContent = text; err.hidden = false; go.disabled = false; draw(); };
   const how = () => form.how.value, pay = () => form.pay.value;
   function draw() {
     const ship = how() === 'ship';
-    $('.step.ship').hidden = !ship;
-    $('.choice.pay').hidden = ship;
-    $('.ship-row').hidden = !ship;
-    $('.ship-row dd').textContent = form.rate ? money(shipCents / 100) : 'Not chosen yet';
+    // Nothing appears or disappears here (that would push the page about): what doesn't apply is greyed out.
+    $('.step.ship').disabled = !ship;
+    form.pay[1].disabled = ship;
+    if (ship) form.pay[0].checked = true;
+    $('.ship-row dd').textContent = !ship ? 'Pickup, free' : form.rate ? money(shipCents / 100) : 'Not chosen yet';
     const total = subtotal + (ship ? shipCents / 100 : 0);
     $('.total').textContent = money(total);
     go.textContent = !ship && pay() === 'in_shop' ? 'Place order' : `Pay ${money(total)}`;
@@ -79,7 +81,7 @@ const CHECKOUT_ID = (crypto.randomUUID ? crypto.randomUUID() : String(Math.rando
   form.addEventListener('change', e => {
     err.hidden = true;
     if (e.target.name === 'rate') shipCents = +e.target.dataset.cents;
-    if (e.target.closest('.step.ship') && e.target.name !== 'rate') { rates.innerHTML = ''; shipCents = 0; }
+    if (e.target.closest('.step.ship') && e.target.name !== 'rate') { rates.innerHTML = HINT; shipCents = 0; }
     draw();
   });
 
@@ -103,7 +105,7 @@ const CHECKOUT_ID = (crypto.randomUUID ? crypto.randomUUID() : String(Math.rando
     rates.innerHTML = '<p>Getting prices…</p>';
     const r = await dashPost('/api/shipping/quote', { tenantSlug: SHOP, items, address: a }).catch(() => ({ ok: false, data: {} }));
     const opts = r.data.options || [];
-    if (!r.ok || !opts.length) { rates.innerHTML = ''; return fail(r.data.reason === 'invalid_address' ? 'Please check the address.' : 'Canada Post has no prices for this address. Try pickup.'); }
+    if (!r.ok || !opts.length) { rates.innerHTML = HINT; return fail(r.data.reason === 'invalid_address' ? 'Please check the address.' : 'Canada Post has no prices for this address. Try pickup.'); }
     rates.innerHTML = opts.map((o, i) => `<label><span><input type="radio" name="rate" value="${esc(o.code)}" data-cents="${o.cents}"${i ? '' : ' checked'}>${esc(o.name)}${o.days ? `, about ${o.days} business day${o.days > 1 ? 's' : ''}` : ''}</span><b>${o.cents ? money(o.cents / 100) : 'Free'}</b></label>`).join('');
     shipCents = opts[0].cents; draw();
   });
@@ -122,7 +124,7 @@ const CHECKOUT_ID = (crypto.randomUUID ? crypto.randomUUID() : String(Math.rando
       // Paying in the shop: the order is placed from the link the dashboard emails them (order-success.html?confirm=).
       if (r.ok && r.data.confirmSent) return location.assign('order-success.html?pay=check');
       if (r.ok && r.data.url) return location.assign(r.data.url);   // Stripe's page; it comes back to order-success.html
-      if (r.data.reason === 'rate_changed') rates.innerHTML = '';
+      if (r.data.reason === 'rate_changed') rates.innerHTML = HINT;
       fail(r.data.error || 'Checkout didn\'t go through. Please try again, or call us on 905-821-9886.');
     } catch (e2) {
       console.error(e2);
