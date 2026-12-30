@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=17">
+<link rel="stylesheet" href="site.css?v=18">
 <style>
 /* Privacy: a short version up top, then the full policy with its contents kept in view on the left */
 /* Wording that depends on a feature being switched on (site.js LIVE sets html[data-live]) */
@@ -60,7 +60,7 @@ html[data-live~=forms] [data-when=off]{display:none}
   <p class="when">In effect from December 29, 2026</p>
 </header>
 <div class="short wrap">
-  <div><h2>No tracking</h2><p>Our website sets no cookies, runs no analytics and shows no ads. It only asks for your details when you send a custom order<span data-when="checkout"> or check out</span>.</p></div>
+  <div><h2>No tracking</h2><p>Our website sets no cookies, runs no analytics and shows no ads. It only asks for your details when you ask about a piece, send a custom order<span data-when="checkout"> or check out</span>.</p></div>
   <div><h2>Your bag stays with you</h2><p>Your bag and saved pieces are kept in your own browser. They aren't sent to us until you choose to send us your order.</p></div>
   <div><h2>Only what you send us</h2><p>If you message or call us, we use what you tell us to answer you and fill your order. We never sell it.</p></div>
 </div>
@@ -79,7 +79,7 @@ html[data-live~=forms] [data-when=off]{display:none}
     <section id="who">
       <h2>Who we are</h2>
       <p>Miss Fashion Boutique ("we", "us") is a clothing and jewellery shop at Unit 15, 2275 Britannia Road West, Mississauga, Ontario L5M 2G6. This policy covers our website and the orders and messages that come to us through it. We follow Canada's Personal Information Protection and Electronic Documents Act (PIPEDA).</p>
-      <p>Our website and product catalogue are built and run for us by STOHRX, which acts as our service provider. STOHRX's dashboard is where we keep our product list: names, photos, prices, sizes and descriptions. <span data-when="off">It doesn't hold any information about the people who visit our site.</span><span data-when="forms">It also holds the custom order requests<span data-when="checkout"> and orders</span> you send us through the site.</span></p>
+      <p>Our website and product catalogue are built and run for us by STOHRX, which acts as our service provider. STOHRX's dashboard is where we keep our product list: names, photos, prices, sizes and descriptions. <span data-when="off">It doesn't hold any information about the people who visit our site.</span><span data-when="forms">It also holds the questions, custom order requests<span data-when="checkout"> and orders</span> you send us through the site.</span></p>
     </section>
 
     <section id="site">
@@ -115,6 +115,9 @@ html[data-live~=forms] [data-when=off]{display:none}
         <li><b>For delivery:</b> your name, delivery address and phone number.</li>
         <li><b>For made-to-measure pieces:</b> your measurements and any photos you send us.</li>
         <li><b>By phone:</b> your number and what you tell us.</li>
+        <li><b>When you ask about a piece:</b> your name, phone number, email and anything you add, with the name of the piece and a link to it.
+          <span data-when="off">The page puts these into a WhatsApp message for you to read and send. Nothing is sent until you press send in WhatsApp.</span>
+          <span data-when="forms">They are sent to us through STOHRX's dashboard, which keeps them with our orders and emails us and you to say the message arrived.</span></li>
         <li><b>On our custom order page:</b> your name, phone number, email, what you would like made, and up to three photos.
           <span data-when="off">The page puts these into a WhatsApp message for you to read and send. Nothing is sent until you press send in WhatsApp, and you attach any photos in the chat yourself.</span>
           <span data-when="forms">They are sent to us through STOHRX's dashboard, which stores them and emails us and you to say the request arrived. Before a photo is sent, your browser makes it smaller, which also removes hidden details such as where it was taken. A photo your browser can't read, such as some iPhone photos on a computer, is sent as it is.</span></li>
@@ -130,7 +133,7 @@ html[data-live~=forms] [data-when=off]{display:none}
         <li><b>WhatsApp</b> (Meta) carries your messages, under <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">WhatsApp's privacy policy</a>.</li>
         <li><b>The courier</b> delivering your order receives your name, address and phone number.</li>
         <li><b>Your payment provider or bank</b> handles your payment, under its own terms.</li>
-        <li><b>STOHRX</b> runs our website and catalogue for us. <span data-when="off">It doesn't receive your messages or orders.</span><span data-when="forms">It receives your custom order requests<span data-when="checkout"> and orders</span> from the site, and uses Cloudflare to store photos and send emails. It doesn't receive your WhatsApp messages.</span></li>
+        <li><b>STOHRX</b> runs our website and catalogue for us. <span data-when="off">It doesn't receive your messages or orders.</span><span data-when="forms">It receives your questions about pieces, your custom order requests<span data-when="checkout"> and orders</span> from the site, and uses Cloudflare to store photos and send emails. It doesn't receive your WhatsApp messages.</span></li>
         <li data-when="checkout"><b>Stripe</b> handles card payments, under <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe's privacy policy</a>.</li>
         <li data-when="checkout"><b>Canada Post</b> gives us shipping prices for the address you enter, and carries parcels we send with it.</li>
       </ul>
@@ -165,7 +168,7 @@ html[data-live~=forms] [data-when=off]{display:none}
   </div>
 </div>
 </main>
-<script src="site.js?v=10"></script>
+<script src="site.js?v=11"></script>
 <script>
 // The contents on the left mark the section you are reading
 const links = [...document.querySelectorAll('.toc a')];

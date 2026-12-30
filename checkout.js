@@ -119,10 +119,8 @@ const CHECKOUT_ID = (crypto.randomUUID ? crypto.randomUUID() : String(Math.rando
       ...(ship ? { address: address(), serviceCode: form.rate.value } : pay() === 'in_shop' ? { pay: 'in_shop' } : {}) };
     try {
       const r = await dashPost('/api/checkout', body);
-      if (r.ok && r.data.payInShop) {
-        bag.length = 0; drawBag();
-        return location.assign(`order-success.html?pay=shop${r.data.orderNumber ? '&order=' + encodeURIComponent(r.data.orderNumber) : ''}`);
-      }
+      // Paying in the shop: the order is placed from the link the dashboard emails them (order-success.html?confirm=).
+      if (r.ok && r.data.confirmSent) return location.assign('order-success.html?pay=check');
       if (r.ok && r.data.url) return location.assign(r.data.url);   // Stripe's page; it comes back to order-success.html
       if (r.data.reason === 'rate_changed') rates.innerHTML = '';
       fail(r.data.error || 'Checkout didn\'t go through. Please try again, or call us on 905-821-9886.');

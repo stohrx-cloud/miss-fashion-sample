@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=17">
+<link rel="stylesheet" href="site.css?v=18">
 <style>
 /* Thank you: one large line and the order number, set like a ticket stub */
 .ty{min-height:calc(100dvh - var(--navh,4.4rem));display:grid;place-content:center;justify-items:center;text-align:center;padding:4rem 4vw;gap:1.4rem}
@@ -27,10 +27,11 @@
   <p class="say">Checking your order…</p>
   <a class="btn" href="index.html">Back to the shop</a>
 </main>
-<script src="site.js?v=10"></script>
+<script src="site.js?v=11"></script>
 <script>
 // Where checkout ends: Stripe comes back here with ?session_id= (the dashboard records the order and emails both of you),
-// and a pay-in-the-shop order with ?pay=shop. The bag is emptied once the order is in.
+// a pay-in-the-shop order with ?pay=check (we emailed you a link) and that link with ?confirm= (it places the order).
+// The bag is emptied once the order is in.
 (async () => {
   const q = new URLSearchParams(location.search), main = $('#main'), say = $('.say'), num = $('.num');
   const show = (order, text, keepBag) => {
@@ -39,7 +40,15 @@
     if (order) { num.textContent = `Order ${order}`; num.hidden = false; }
     say.textContent = text;
   };
-  if (q.get('pay') === 'shop') return show(q.get('order'), 'We have your order and will email you when it is ready to collect. You pay in the shop when you pick it up.');
+  if (q.get('pay') === 'check') { $('h1', main).textContent = 'Check your email'; return show(null, 'We sent you a link to confirm your order. Nothing is ordered until you open it, within the hour.', true); }
+  const confirm = q.get('confirm');
+  if (confirm) {
+    const r = await dashPost('/api/checkout', { tenantSlug: 'miss-fashion', confirm }).catch(() => ({ ok: false, data: {} }));
+    if (r.ok && r.data.payInShop) return show(r.data.orderNumber, 'We have your order and will email you when it is ready to collect. You pay in the shop when you pick it up.');
+    $('h1', main).textContent = 'Not confirmed';
+    $('.btn', main).href = 'checkout.html'; $('.btn', main).textContent = 'Back to checkout';
+    return show(null, (r.data && r.data.error) || 'We couldn\'t confirm your order. Please try again, or call us on 905-821-9886.', true);
+  }
   const sessionId = q.get('session_id');
   if (!sessionId) return show(q.get('order'), 'Your order is in. We will email you when it is ready.');
   const r = await dashPost('/api/checkout/confirm', { tenantSlug: 'miss-fashion', sessionId }).catch(() => ({ ok: false, data: {} }));

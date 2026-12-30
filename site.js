@@ -102,12 +102,14 @@ function catalog() {
 /* ---- Product card, used by the collection pages, the product page and the home page ---- */
 let wish = new Set();
 try { wish = new Set(JSON.parse(localStorage.getItem('mf-wish')) || []); } catch (e) {}
+// Asking about a piece (price on request, sold out): the inquiry page, which sends it to the shop's dashboard.
+const inquiryHref = p => 'inquiry.html?id=' + encodeURIComponent(p.id);
 const priceHTML = p => p.price == null ? '<span class="ask">Price on request</span>'
   : (p.was ? `<s>${money(p.was)}</s> ` : '') + `<b>${money(p.price)}</b>`;
 function card(p) {
   const badge = p.soldOut ? '<span class="badge out">Sold out</span>'
     : p.was ? `<span class="badge sale">${Math.round((1 - p.price / p.was) * 100)}% off</span>` : p.isNew ? '<span class="badge">New in</span>' : '';
-  const quick = p.soldOut ? '' : p.price == null ? `<button type="button" class="ask" data-id="${p.id}">Ask on WhatsApp</button>`
+  const quick = p.soldOut ? '' : p.price == null ? `<a class="ask" href="${inquiryHref(p)}">Ask about this piece</a>`
     : p.sizes.length > 1 ? `<div>${p.sizes.map(s => `<button type="button" data-id="${p.id}" data-size="${esc(s)}" aria-label="Add ${esc(p.name)}, size ${esc(s)}">${esc(s)}</button>`).join('')}</div>`
     : `<button type="button" class="ask" data-id="${p.id}" data-size="${esc(p.sizes[0] || '')}">Add to bag</button>`;
   const [a, b] = p.images;
@@ -133,10 +135,9 @@ document.addEventListener('click', e => {
   }
   catalog().then(({ items }) => {
     const p = items.find(p => p.id === b.dataset.id); if (!p) return;
-    if (b.dataset.size == null) askWhatsApp(p); else addToBag(p, b.dataset.size);
+    addToBag(p, b.dataset.size);
   });
 });
-const askWhatsApp = p => window.open(waLink(`Hello, I'm interested in the ${p.name}${p.code ? ` (${p.code})` : ''}. ${location.origin}${location.pathname.replace(/[^/]*$/, '')}${p.href}`), '_blank', 'noopener');
 
 /* ---- Menu bar, mobile menu, footer: drawn here once for every page ---- */
 const here = location.pathname.split('/').pop() || 'index.html';
@@ -145,7 +146,7 @@ document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main">Ski
 <header class="nav">
   <a class="mark" href="index.html"${here === 'index.html' ? ' aria-current="page"' : ''}><img src="img/logo-light.png" alt="Miss Fashion Boutique, home" width="518" height="120"></a>
   <nav class="links" aria-label="Main">${STATIC_DEPTS.map(([k, n]) =>
-    `<div class="dd" data-dept="${k}"><a class="go" href="${DEPT_PAGES[k]}"${here === DEPT_PAGES[k] ? ' aria-current="page"' : ''}>${n}</a></div>`).join('')}</nav>
+    `<div class="dd" data-dept="${k}"><a class="go" href="${DEPT_PAGES[k]}"${here === DEPT_PAGES[k] ? ' aria-current="page"' : ''}>${n}</a></div>`).join('')}<a class="go" href="custom-order.html"${here === 'custom-order.html' ? ' aria-current="page"' : ''}>Custom orders</a></nav>
   <button type="button" class="bagbtn" aria-label="Bag, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="n">0</span></button>
   <button type="button" class="menubtn" aria-expanded="false" aria-controls="sheet"><span></span><span></span><b class="vh">Menu</b></button>
 </header>

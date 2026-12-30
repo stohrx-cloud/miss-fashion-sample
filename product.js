@@ -44,8 +44,8 @@
         const out = !p.sizes.includes(s);
         return `<label${out ? ' class="out"' : ''}><input type="radio" name="size" value="${esc(s)}" required${out ? ' disabled' : ''}><span>${esc(s)}</span></label>`;
       }).join('')}</div>${waistcoat ? '<p class="sz-note">Up to a 54 inch chest. Bigger is a <a href="custom-order.html">custom order</a>.</p>' : ''}</fieldset>` : ''}
-      ${p.soldOut ? `<a class="btn wide line" href="${waLink(`Hello, will the ${p.name}${p.code ? ` (${p.code})` : ''} be back in stock?`)}" target="_blank" rel="noopener">Sold out. Ask about a restock</a>`
-        : p.price == null ? `<button class="btn wide" type="button" data-ask>Ask for price on WhatsApp</button>`
+      ${p.soldOut ? `<a class="btn wide line" href="${inquiryHref(p)}">Sold out. Ask about it</a>`
+        : p.price == null ? `<a class="btn wide" href="${inquiryHref(p)}">Ask about this piece</a>`
         : `<button class="btn wide">Add to bag</button>`}
       <p class="err" role="alert" hidden>Pick a size first.</p>
     </form>
@@ -74,7 +74,6 @@
     });
     form.addEventListener('change', () => { err.hidden = true; });
     form.addEventListener('invalid', e => { e.preventDefault(); err.hidden = false; }, true);
-    const ask = $('[data-ask]'); if (ask) ask.addEventListener('click', () => askWhatsApp(p));
   }).catch(e => {
     console.error(e);
     main.innerHTML = `<section class="gone wrap"><h1>This page didn't load</h1><p>Check your connection and <a href="">try again</a>.</p></section>`;
