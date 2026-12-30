@@ -11,20 +11,20 @@
 <link rel="preconnect" href="https://acbxdyvzyleinvbuqzdh.supabase.co" crossorigin>
 <link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=23">
+<link rel="stylesheet" href="site.css?v=24">
 <style>
 /* Hero: the headline and the shop's address, then the four departments as tall photos, wall to wall.
    Hovering one zooms its photo in toward the pointer (the zoom's centre follows it, so the photo always fills its tile)
    and lifts its categories over it. */
 .hero{padding-block:2.6rem 5rem}
 .say{display:grid;grid-template-columns:1.6fr 1fr;gap:4vw;align-items:end;margin-bottom:2.6rem}
-.say h1{font-size:4.4rem;max-width:14ch}
+.say h1{font-size:4.4rem;max-width:15ch;line-height:1.32}
+/* The heading on wine, line by line like a marker, so it stands out from the pink page */
+.say h1 span{background:var(--accent);color:#fff;padding:0 .22em .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .say .where{font-size:1.02rem;line-height:1.5;justify-self:end;text-align:right}
 .say .where a{text-decoration:none;border-bottom:1px solid var(--line)}
 .say .where a:hover{border-color:currentColor}
-.status{display:inline-flex;align-items:center;gap:.5rem;margin-top:.4rem;font-weight:500}
-.status::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:currentColor;opacity:.45}
-.status.is-open::before{background:#1f9d55;opacity:1;box-shadow:0 0 0 .25rem rgba(31,157,85,.18)}
+.status{margin-top:.4rem;font-weight:500}
 .depts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.25rem}   /* as many tiles as departments */
 .dept{position:relative;overflow:hidden;aspect-ratio:3/4.3;background:var(--line);color:#fff;isolation:isolate}
 .dept>a.ph{position:absolute;inset:0;z-index:-1}
@@ -139,7 +139,7 @@
 <main id="main">
 <section class="hero" data-heat="top">
   <div class="say wrap" data-block="intro">
-    <h1>Bridal, party and everyday Pakistani wear</h1>
+    <h1><span>Bridal, party and everyday Pakistani wear</span></h1>
     <p class="where"><a href="#visit">Unit 15, 2275 Britannia Rd W, Mississauga</a></p>
   </div>
   <div class="depts" data-block="shopGrid" data-dept-order>
@@ -262,7 +262,7 @@ function linkFeatured(items) {
      Visit Info        visit { address, phone, hours }    on every page's footer too; hours one line per day group
      Intro Background  introBg url                       the storefront photo */
 onContent((home, c) => {
-  if (c.intro) { put($('.hero h1'), c.intro.heading); put($('.hero .where a'), c.intro.body); }
+  if (c.intro) { put($('.hero h1 span'), c.intro.heading); put($('.hero .where a'), c.intro.body); }
   (Array.isArray(c.shopGrid) ? c.shopGrid : []).forEach(cell => {
     const tile = cell && cell.dept && $(`.dept[data-dept="${CSS.escape(cell.dept)}"]`); if (!tile) return;
     put($('h2 a', tile), cell.cap);

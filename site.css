@@ -75,7 +75,7 @@ body{padding-top:4.4rem}
 .nav.away{transform:translateY(-100%)}
 .nav.away::after{opacity:0}
 .nav .mark{display:flex;align-items:center;justify-content:center;background:#000;padding:0 2rem;line-height:0;position:relative;overflow:hidden}
-.nav .mark img{height:2.2rem;width:auto}
+.nav .mark img{height:2.2rem;width:auto;transform:translateY(-23%)}   /* the lettering is the lower half of the picture, under the pink flame: this puts the words on the box's middle */
 .links{display:flex;justify-content:center;align-items:stretch;gap:.4rem}
 .dd{position:relative;display:flex;align-items:stretch}
 .nav a.go{position:relative;display:flex;align-items:center;padding:0 1.1rem;text-decoration:none;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
