@@ -12,9 +12,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://acbxdyvzyleinvbuqzdh.supabase.co" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=18">
+<link rel="stylesheet" href="site.css?v=19">
 <style>
-/* Hero: the headline and the shop's address, then the four departments as tall photos. Hovering one lifts its categories over the photo. */
+/* Hero: the headline and the shop's address, then the four departments as tall photos, wall to wall.
+   Hovering one zooms its photo in toward the pointer (the zoom's centre follows it, so the photo always fills its tile)
+   and lifts its categories over it. */
 .hero{padding-block:2.6rem 5rem}
 .say{display:grid;grid-template-columns:1.6fr 1fr;gap:4vw;align-items:end;margin-bottom:2.6rem}
 .say h1{font-size:4.4rem;max-width:14ch}
@@ -24,10 +26,10 @@
 .status{display:inline-flex;align-items:center;gap:.5rem;margin-top:.4rem;font-weight:500}
 .status::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:currentColor;opacity:.45}
 .status.is-open::before{background:#1f9d55;opacity:1;box-shadow:0 0 0 .25rem rgba(31,157,85,.18)}
-.depts{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.depts{display:grid;grid-template-columns:repeat(4,1fr);gap:.25rem}
 .dept{position:relative;overflow:hidden;aspect-ratio:3/4.3;background:var(--line);color:#fff;isolation:isolate}
 .dept>a.ph{position:absolute;inset:0;z-index:-1}
-.dept img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .6s}
+.dept img{width:100%;height:100%;object-fit:cover;transform-origin:var(--ox,50%) var(--oy,50%);transition:transform 1.1s cubic-bezier(.2,.7,.2,1),transform-origin .7s cubic-bezier(.2,.7,.2,1),filter .6s}
 .dept::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.12) 45%,transparent 70%);transition:opacity .5s}
 .dept .cap{position:absolute;left:0;right:0;bottom:0;padding:1.4rem 1.4rem 1.3rem;transform:translateY(calc(100% - 4.4rem));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .dept h2{font-size:2.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.4rem}
@@ -38,7 +40,7 @@
 .dept li a{display:block;text-decoration:none;font-size:.88rem;padding:.3rem .75rem;border:1px solid rgba(255,255,255,.45);border-radius:99rem;backdrop-filter:blur(6px);background:rgba(0,0,0,.18);transition:background .25s,color .25s}
 .dept li a:hover{background:#fff;color:#000}
 @media (hover:hover){
-  .dept:hover img,.dept:focus-within img{transform:scale(1.06)}
+  .dept:hover img,.dept:focus-within img{transform:scale(1.22)}
   .dept:hover .cap,.dept:focus-within .cap{transform:none}
   .dept:hover ul,.dept:focus-within ul{opacity:1}
   .dept:hover::after{opacity:1.2}
@@ -57,7 +59,7 @@
 .arrows button:hover{background:var(--ink);color:var(--bg)}
 .arrows svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.6}
 
-/* On the rails: the shop's own photos, each one a product */
+/* New: the shop's own photos, each one a product */
 .floor{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem;padding-block:6rem}
 .floor .big{grid-column:1/6;grid-row:1/3}
 .floor .txt{grid-column:7/13;align-self:end;padding-bottom:1rem}
@@ -103,7 +105,7 @@
   .say{grid-template-columns:1fr;gap:1rem;margin-bottom:1.6rem}
   .say h1{font-size:2.7rem}
   .say .where{justify-self:start;text-align:left;font-size:.97rem}
-  .depts{grid-template-columns:1fr 1fr;gap:.7rem}
+  .depts{grid-template-columns:1fr 1fr;gap:.25rem}
   .dept:first-child,.dept:last-child{grid-column:1/-1;aspect-ratio:4/3.4}
   .dept .cap{transform:none;padding:1rem}
   .dept h2{font-size:1.6rem}
@@ -135,8 +137,8 @@
 </head>
 <body>
 <main id="main">
-<section class="hero wrap">
-  <div class="say">
+<section class="hero">
+  <div class="say wrap">
     <h1>Bridal, party and everyday Pakistani wear</h1>
     <p class="where"><a href="#visit">Unit 15, 2275 Britannia Rd W, Mississauga</a></p>
   </div>
@@ -173,7 +175,7 @@
 
 <section class="floor wrap" aria-labelledby="floor-h">
   <figure class="big rv" data-sku="MF-W-2613"><a href="women.html#party-wear"><span><img src="img/shop-haldi.webp" alt="Mehndi-yellow organza dress with pearl, sequin and gold thread work across the bodice" loading="lazy" width="1324" height="1400"></span></a></figure>
-  <div class="txt rv"><h2 id="floor-h">On the rails this week</h2></div>
+  <div class="txt rv"><h2 id="floor-h">New</h2></div>
   <figure class="sm rv" data-sku="MF-W-2607"><a href="women.html#party-wear"><span><img src="img/shop-mustard.webp" alt="Mustard kameez with silver beadwork and a beaded dupatta border" loading="lazy" width="1319" height="1400"></span><figcaption>Mustard kameez, silver beadwork</figcaption></a></figure>
   <figure class="sm rv" data-sku="MF-W-2612"><a href="women.html#bridal"><span><img src="img/shop-emerald.webp" alt="Emerald net dupatta with a gold and pink embroidered border" loading="lazy" width="1360" height="1400"></span><figcaption>Emerald net, tilla border</figcaption></a></figure>
   <figure class="sm rv" data-sku="MF-W-2609"><a href="women.html#bridal"><span><img src="img/shop-silver.webp" alt="Ice-blue bridal dress covered in silver handwork" loading="lazy" width="1152" height="1400"></span><figcaption>Ice-blue bridal, silver handwork</figcaption></a></figure>
@@ -186,15 +188,15 @@
     <a class="btn" href="custom-order.html">Start a custom order</a>
   </div>
   <dl class="rv">
-    <div><dt>Bridal</dt><dd>Fitted and priced in the shop. We send photos and a quote before you visit.</dd></div>
+    <div><dt>Bridal</dt><dd>Fitted and priced in the shop.</dd></div>
     <div><dt>Larger sizes</dt><dd>Clothes come in XS to 7XL. Waistcoats go up to a 54 inch chest, and bigger is made to order.</dd></div>
     <div><dt>Delivery</dt><dd>Anywhere in Canada and the US, or pick up in store.</dd></div>
-    <div><dt>Jewellery</dt><dd>Sold in the shop. We can hold a piece for you.</dd></div>
+    <div><dt>Jewellery</dt><dd>Sold in the shop.</dd></div>
   </dl>
 </section>
 
 <section class="visit wrap paper" id="visit" aria-labelledby="visit-h">
-  <div class="ph rv"><img src="img/shop-waistcoats.webp" alt="The waistcoat rail in the shop: brocade, velvet and embroidered waistcoats in two dozen colours" loading="lazy" width="1400" height="590"></div>
+  <div class="ph rv"><img src="img/shop-waistcoats.webp" alt="The waistcoat rail in the shop: brocade, velvet and embroidered waistcoats" loading="lazy" width="1400" height="590"></div>
   <div class="rv">
     <h2 id="visit-h">Visit the shop</h2>
     <address>Unit 15, 2275 Britannia Road West<br>Mississauga, Ontario L5M 2G6</address>
@@ -235,6 +237,14 @@ catalog().then(({ depts, items }) => {
     const cap = f.querySelector('figcaption'); if (cap) cap.insertAdjacentHTML('beforeend', `<b>${priceHTML(p)}</b>`);
   });
 }).catch(() => {});
+
+if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
+  document.querySelectorAll('.dept').forEach(d => d.addEventListener('pointermove', e => {
+    const r = d.getBoundingClientRect();
+    d.style.setProperty('--ox', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+    d.style.setProperty('--oy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+  }));
+}
 </script>
 </body>
 </html>
