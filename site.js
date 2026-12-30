@@ -205,7 +205,7 @@ document.body.insertAdjacentHTML('beforeend', `<footer>
 
 // Each department's categories drop down from the bar: photo tiles on a desktop, a list in the phone menu.
 const sheet = $('#sheet'), nav = $('.nav'), menuBtn = $('.menubtn');
-const plainSheet = () => { sheet.innerHTML = `<nav aria-label="Departments">${DEPTS.map(([k, n]) => `<a class="sv" href="${DEPT_PAGES[k]}">${n}</a>`).join('')}</nav><a class="sv" href="custom-order.html">Custom orders</a><a class="sv" href="index.html#visit">Visit the shop</a>`; };
+const plainSheet = () => { sheet.innerHTML = `<nav aria-label="Departments">${DEPTS.map(([k, n]) => `<a class="sv" href="${DEPT_PAGES[k]}">${esc(n)}</a>`).join('')}</nav><a class="sv" href="custom-order.html">Custom orders</a><a class="sv" href="index.html#visit">Visit the shop</a>`; };
 plainSheet();
 if (DEPTS !== STATIC_DEPTS) sortDeptBoxes(DEPTS);
 catalog().then(({ depts }) => {
@@ -454,6 +454,8 @@ function onContent(fn) {
 }
 const filled = v => typeof v === 'string' && v.trim() !== '';
 const put = (el, v) => { if (el && filled(v)) el.textContent = v.trim(); };
+// A link from saved content: only pages of this site, never javascript: or another site.
+const safeHref = v => { try { const u = new URL(v, location.href); return u.origin === location.origin ? u.href : null; } catch (e) { return null; } };
 const pic = (el, v) => { const u = local(v); if (el && u && el.getAttribute('src') !== u) { el.removeAttribute('srcset'); el.src = u; } };
 // An optional line (an eyebrow above a heading, a line under it): there while it has words, gone when emptied.
 function extra(anchor, cls, text, where = 'afterend', tag = 'p') {

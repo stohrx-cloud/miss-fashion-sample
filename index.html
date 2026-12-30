@@ -216,7 +216,7 @@
 </section>
 </main>
 <script src="site-analytics.js?v=1"></script>
-<script src="site.js?v=16"></script>
+<script src="site.js?v=17"></script>
 <script>
 // Home page: the departments' category links and the New in row come from the dashboard; the shop photos open their products.
 // Each Featured photo's own link (its department) before a piece's link replaces it: where a new photo goes.
@@ -281,7 +281,7 @@ onContent((home, c) => {
     const m = meta(u), a = $('a', fig);
     pic($('img', fig), u);
     $('img', fig).alt = m && m.alt || '';
-    a.href = m && m.href || fig.dataset.home;
+    a.href = m && filled(m.href) && safeHref(m.href) || fig.dataset.home;
     fig.dataset.sku = m && m.sku || '';
     let cap = $('figcaption', fig);
     if (m && filled(m.caption)) { if (!cap) { a.insertAdjacentHTML('beforeend', '<figcaption></figcaption>'); cap = $('figcaption', fig); } cap.textContent = m.caption; }
